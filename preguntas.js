@@ -16,37 +16,36 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v2)
+   CONTENIDO ACTUAL (edición preparat-v3)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
    - Chile: PAES. México: EXANI-II. Brasil: ENEM.
    - España: PAU. Estados Unidos: SAT.
 
-   Cada área de selección múltiple tiene 5 preguntas (Matemáticas
-   de Saber 11 tiene 20), repartidas entre sus temas. Las áreas de
-   escritura (Comunicación Escrita de Saber TyT y Saber Pro, y
-   Redacción del ENEM) no tienen preguntas aquí: su ejercicio y su
-   lista de autoevaluación están más abajo, en EJERCICIOS_ESCRITURA.
+   Todas las preguntas son de selección múltiple con única
+   respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
+   5 preguntas, salvo las áreas de Saber 11 que tienen más
+   preguntas según su temario (por ejemplo, Biología tiene 20).
+   No hay ejercicios de escritura.
 
    CAMPOS DE CADA PREGUNTA
    -----------------------
         tema:        id del tema del área (debe existir en datos.js).
-                     Ejemplos: "algebra", "comprension", "biologia".
+                     Ejemplos: "algebra", "comprension", "celula".
         habilidad:   texto corto que se muestra como etiqueta en la
                      pregunta (ej: "Porcentajes", "Idea principal").
         dificultad:  "Fácil", "Medio" o "Difícil".
         pregunta:    el enunciado de la pregunta.
-        texto:       (OPCIONAL) lectura o texto que acompaña a la
-                     pregunta (para Lectura Crítica o Inglés). Usa
-                     \n para separar párrafos.
-        opciones:    4 respuestas posibles (3 en el EXANI-II, donde
-                     el examen oficial usa A, B y C).
+        texto:       (OPCIONAL) lectura, situación o contexto que
+                     acompaña a la pregunta. Usa \n para separar
+                     párrafos.
+        opciones:    4 respuestas posibles (A, B, C y D).
         correcta:    cuál es la correcta:
                      0 = A, 1 = B, 2 = C, 3 = D.
         explicacion: por qué esa es la correcta, paso a paso.
         tabla:       (OPCIONAL) si la pregunta necesita una tabla,
-                     como una de las preguntas de Matemáticas.
+                     como varias de Biología o Matemáticas.
 
    CÓMO AGREGAR PREGUNTAS A UN ÁREA Y UN TEMA QUE YA EXISTEN
    ---------------------------------------------------------
@@ -75,7 +74,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v1 a preparat-v2) para que
+     en sw.js (por ejemplo, de preparat-v2 a preparat-v3) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -376,51 +375,378 @@ const BANCO_PREGUNTAS = {
     }
   ],
 
-  "colombia/saber11/ciencias-naturales": [
+  "colombia/saber11/biologia": [
     {
-      tema: "biologia",
-      habilidad: "Célula",
+      tema: "celula",
+      habilidad: "Explicación de fenómenos · Estructura celular",
       dificultad: "Fácil",
-      pregunta: "¿Cuál es la función principal de los cloroplastos en las células de las plantas?",
-      opciones: ["Almacenar agua y desechos.", "Controlar la entrada y salida de sustancias.", "Realizar la fotosíntesis para producir glucosa a partir de la luz, el agua y el dióxido de carbono.", "Dirigir la división celular."],
-      correcta: 2,
-      explicacion: "Los cloroplastos contienen clorofila y en ellos ocurre la fotosíntesis: captan la energía de la luz para transformar agua y dióxido de carbono en glucosa y oxígeno. La vacuola almacena agua y sustancias, la membrana controla el paso de sustancias y el núcleo dirige las actividades de la célula, incluida la división."
-    },
-    {
-      tema: "biologia",
-      habilidad: "Genética",
-      dificultad: "Medio",
-      pregunta: "En una especie de mariposas, el color oscuro de las alas (A) es dominante sobre el color claro (a). Si una mariposa heterocigota (Aa) se cruza con una de alas claras (aa), ¿qué proporción de la descendencia se espera que tenga alas oscuras?",
-      opciones: ["50 %", "100 %", "25 %", "0 %"],
+      texto: "En el laboratorio, un estudiante observa al microscopio dos muestras: células de la epidermis de una cebolla y células de una hoja de elodea. Ambos tipos de células tienen pared celular, membrana, citoplasma y núcleo. Las células de la hoja de elodea se ven verdes y, al iluminarlas, producen burbujas de oxígeno; las de la cebolla no producen burbujas.",
+      pregunta: "¿Cuál es la mejor explicación de por qué las células de la cebolla no producen oxígeno aunque reciban luz?",
+      opciones: [
+        "Carecen de cloroplastos, que son los orgánulos donde ocurre la fotosíntesis.",
+        "No tienen membrana celular que permita el intercambio de gases.",
+        "Su núcleo impide que la luz llegue al citoplasma.",
+        "No realizan respiración celular y por eso no producen gases."
+      ],
       correcta: 0,
-      explicacion: "Cada progenitor aporta uno de sus alelos. La mariposa Aa puede dar A o a, y la mariposa aa solo puede dar a. Las combinaciones posibles son Aa y aa, en la misma proporción: la mitad de la descendencia será Aa (alas oscuras, porque A es dominante) y la otra mitad será aa (alas claras). Por eso se espera un 50 % con alas oscuras."
+      explicacion: "La producción de oxígeno al iluminar la hoja de elodea es señal de fotosíntesis, proceso que ocurre en los cloroplastos. Las células de la epidermis de la cebolla no tienen cloroplastos, aunque sí tienen membrana, citoplasma, núcleo y mitocondrias; por eso no pueden hacer fotosíntesis. La respiración celular ocurre en ambos tipos de células, pero consume oxígeno y no lo produce."
     },
     {
-      tema: "fisica",
-      habilidad: "Cinemática",
-      dificultad: "Fácil",
-      pregunta: "Un ciclista se mueve en línea recta con velocidad constante de 5 m/s durante 12 s. ¿Qué distancia recorre?",
-      opciones: ["2,4 m", "60 m", "17 m", "120 m"],
-      correcta: 1,
-      explicacion: "Con velocidad constante, la distancia es velocidad por tiempo: d = v × t = 5 m/s × 12 s = 60 m. Las otras respuestas salen de operaciones equivocadas, como dividir o sumar los datos en lugar de multiplicarlos."
-    },
-    {
-      tema: "fisica",
-      habilidad: "Trabajo y energía",
+      tema: "celula",
+      habilidad: "Indagación · Análisis de datos",
       dificultad: "Medio",
-      pregunta: "Un estudiante empuja una caja por el piso con una fuerza de 20 N y la caja avanza 3 m en la misma dirección de la fuerza. ¿Cuánto trabajo realizó la fuerza aplicada?",
-      opciones: ["6,7 J", "23 J", "0 J", "60 J"],
-      correcta: 3,
-      explicacion: "El trabajo mecánico se calcula multiplicando la fuerza por la distancia recorrida en la dirección de la fuerza: W = F × d = 20 N × 3 m = 60 J (julios). Como la fuerza y el desplazamiento apuntan en el mismo sentido, el trabajo es positivo. Sumar o dividir los datos no corresponde a la fórmula del trabajo."
+      texto: "Para estudiar el paso del agua a través de la membrana, un grupo de estudiantes pesó tiras de papa de igual tamaño, las dejó 30 minutos en soluciones de sal de distintas concentraciones y volvió a pesarlas. La tabla muestra el cambio porcentual de la masa de cada tira.",
+      tabla: {
+        encabezados: ["Concentración de sal (%)", "Cambio de masa (%)"],
+        filas: [
+          ["0", "+9"],
+          ["5", "0"],
+          ["10", "-8"],
+          ["15", "-15"]
+        ]
+      },
+      pregunta: "¿Qué explicación es más coherente con los datos de la tabla?",
+      opciones: [
+        "En la solución sin sal, la papa absorbe sal del agua y por eso aumenta su masa.",
+        "En las soluciones más concentradas, el agua sale de las células de la papa porque el medio tiene mayor concentración de solutos.",
+        "La papa pierde masa en todas las soluciones porque la sal destruye la pared celular.",
+        "El agua se mueve de la solución más concentrada hacia la menos concentrada en todos los casos."
+      ],
+      correcta: 1,
+      explicacion: "La membrana de las células de la papa es permeable al agua pero no a la sal. El agua se mueve por ósmosis desde donde hay menor concentración de solutos hacia donde hay mayor concentración. En la solución sin sal, el agua entra en las células y la masa aumenta (+9 %). En la de 5 % no hay cambio neto apreciable (0 %). En las de 10 % y 15 %, el medio es más concentrado que el interior celular, el agua sale y la masa disminuye (-8 % y -15 %)."
     },
     {
-      tema: "quimica",
-      habilidad: "Cambios de la materia",
-      dificultad: "Fácil",
-      pregunta: "¿Cuál de los siguientes procesos es un cambio químico?",
-      opciones: ["Disolver sal en agua.", "Derretir hielo para obtener agua líquida.", "Quemar madera y obtener ceniza y gases.", "Cortar una hoja de papel en pedazos."],
+      tema: "celula",
+      habilidad: "Explicación de fenómenos · Respiración celular",
+      dificultad: "Medio",
+      texto: "Un grupo de investigación aplica a células musculares en cultivo una sustancia que bloquea selectivamente la entrada de oxígeno a las mitocondrias, sin afectar otras partes de la célula.",
+      pregunta: "¿Cuál sería el efecto más directo de esta sustancia sobre las células musculares?",
+      opciones: [
+        "Aumentaría la producción de ATP en las mitocondrias.",
+        "Se detendría por completo la entrada de glucosa a la célula.",
+        "Disminuiría la producción de ATP por la respiración aerobia y aumentaría la fermentación, con acumulación de lactato.",
+        "Se activaría la fotosíntesis para compensar la falta de oxígeno."
+      ],
       correcta: 2,
-      explicacion: "En un cambio químico se forman sustancias nuevas. Al quemar madera aparecen ceniza, dióxido de carbono y vapor de agua, que antes no estaban; por eso es un cambio químico. Disolver sal, derretir hielo y cortar papel son cambios físicos: cambia la forma o el estado, pero las sustancias siguen siendo las mismas."
+      explicacion: "Las mitocondrias usan el oxígeno como aceptor final de electrones en la respiración aerobia, que produce la mayor parte del ATP de la célula muscular. Si el oxígeno no llega a las mitocondrias, esta vía se frena y la célula obtiene menos ATP; para seguir consiguiendo energía recurre más a la glucólisis anaerobia (fermentación láctica), que produce poco ATP y acumula lactato. Las células musculares no hacen fotosíntesis y la glucosa puede seguir entrando por transportadores de la membrana."
+    },
+    {
+      tema: "celula",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "En un experimento se cultivan células animales. A la mitad del cultivo se le añade una sustancia X y, después de 24 horas, se cuentan las células que están en cada fase del ciclo celular. La tabla compara los porcentajes obtenidos.",
+      tabla: {
+        encabezados: ["Fase del ciclo", "Cultivo control (%)", "Cultivo con sustancia X (%)"],
+        filas: [
+          ["G1", "70", "40"],
+          ["S", "15", "5"],
+          ["G2", "5", "50"],
+          ["Mitosis (M)", "10", "5"]
+        ]
+      },
+      pregunta: "Según los datos, ¿en qué fase parece detener la sustancia X el ciclo celular?",
+      opciones: [
+        "En G2, porque las células se acumulan en esa fase y disminuyen las que entran a mitosis.",
+        "En G1, porque es la fase con mayor porcentaje en ambos cultivos.",
+        "En S, porque la duplicación del ADN se reduce de 15 % a 5 %.",
+        "En mitosis, porque las células que se dividen pasan de 10 % a 5 %."
+      ],
+      correcta: 0,
+      explicacion: "Si una sustancia bloquea el paso de las células de una fase a la siguiente, las células que ya habían superado las fases anteriores se quedan acumuladas justo antes del bloqueo. Con la sustancia X, la proporción de células en G2 sube de 5 % a 50 %, mientras que las de mitosis bajan de 10 % a 5 %. Eso indica que muchas células completan S y G2 pero no logran iniciar la mitosis: el bloqueo está en la transición de G2 a mitosis, es decir, en G2."
+    },
+    {
+      tema: "celula",
+      habilidad: "Uso comprensivo del conocimiento científico · Célula y salud",
+      dificultad: "Medio",
+      texto: "La penicilina es un antibiótico que impide que las bacterias formen su pared celular. Cuando las bacterias en división quedan sin pared, se rompen por la presión osmótica. En cambio, las células humanas no sufren ese efecto.",
+      pregunta: "¿Cuál es la mejor explicación de que la penicilina afecte a las bacterias y no a las células humanas?",
+      opciones: [
+        "Las células humanas tienen una pared celular más gruesa que las bacterias.",
+        "Las bacterias no tienen membrana celular y por eso el antibiótico las destruye.",
+        "Las células humanas dejan de dividirse cuando hay antibióticos y así se protegen.",
+        "Las células humanas no poseen pared celular, que es la estructura que la penicilina impide formar en las bacterias."
+      ],
+      correcta: 3,
+      explicacion: "La penicilina bloquea la síntesis del peptidoglicano, el componente principal de la pared celular bacteriana. Las células humanas no tienen pared celular (solo membrana, citoplasma y orgánulos), por lo que no poseen esa estructura ni la maquinaria para construirla; así, el antibiótico actúa de forma selectiva sobre las bacterias. Las bacterias sí tienen membrana celular, y las células humanas no dejan de dividirse por el simple contacto con el antibiótico."
+    },
+    {
+      tema: "genetica",
+      habilidad: "Explicación de fenómenos · Herencia mendeliana",
+      dificultad: "Fácil",
+      texto: "En una planta ornamental, el alelo que produce flores moradas (M) es dominante sobre el alelo que produce flores blancas (m). Un cultivador cruza una planta heterocigota (Mm) con una planta de flores blancas (mm) y obtiene 200 descendientes.",
+      pregunta: "¿Cuántos descendientes se espera que tengan flores blancas?",
+      opciones: [
+        "0 plantas",
+        "50 plantas",
+        "100 plantas",
+        "150 plantas"
+      ],
+      correcta: 2,
+      explicacion: "La planta Mm forma gametos M y m en igual proporción, y la planta mm solo forma gametos m. Al combinar los gametos, la mitad de la descendencia es Mm (flores moradas, porque M es dominante) y la otra mitad es mm (flores blancas). La mitad de 200 es 100. Se espera aproximadamente la mitad (100) con flores blancas y la otra mitad con flores moradas."
+    },
+    {
+      tema: "genetica",
+      habilidad: "Explicación de fenómenos · Dominancia incompleta",
+      dificultad: "Medio",
+      texto: "En cierta especie de flor, el color se hereda por dominancia incompleta: las plantas RR tienen flores rojas, las BB tienen flores blancas y las heterocigotas RB tienen flores rosadas. Se cruzan dos plantas de flores rosadas.",
+      pregunta: "¿Qué proporción fenotípica se espera en la descendencia?",
+      opciones: [
+        "50 % flores rojas y 50 % flores blancas.",
+        "25 % flores rojas, 50 % flores rosadas y 25 % flores blancas.",
+        "75 % flores rojas y 25 % flores blancas.",
+        "100 % flores rosadas."
+      ],
+      correcta: 1,
+      explicacion: "Cada planta rosada (RB) produce gametos R y B en igual proporción. Al combinar los gametos, las combinaciones son RR (25 %), RB (50 %) y BB (25 %). Como RR es roja, RB es rosada y BB es blanca, la proporción fenotípica esperada es 25 % rojas, 50 % rosadas y 25 % blancas."
+    },
+    {
+      tema: "genetica",
+      habilidad: "Uso comprensivo del conocimiento científico · Herencia ligada al sexo",
+      dificultad: "Medio",
+      texto: "El daltonismo es un rasgo recesivo ligado al cromosoma X. Una mujer portadora tiene un cromosoma X con el alelo normal (D) y otro con el alelo para daltonismo (d); su pareja tiene visión normal.",
+      pregunta: "Si la pareja tiene un hijo varón, ¿qué probabilidad hay de que sea daltónico?",
+      opciones: [
+        "0 %",
+        "25 %",
+        "50 %",
+        "100 %"
+      ],
+      correcta: 2,
+      explicacion: "La madre portadora transmite a cada hijo uno de sus dos cromosomas X: el que lleva el alelo normal (D) o el que lleva el alelo del daltonismo (d), con igual probabilidad (50 % cada uno). Los varones reciben del padre el cromosoma Y, así que su visión depende solo del cromosoma X materno. Por eso, si el hijo es varón, hay 50 % de probabilidad de que herede el cromosoma X con d y sea daltónico. Las hijas no serían daltónicas en este cruce, porque el padre aporta un cromosoma X con el alelo normal."
+    },
+    {
+      tema: "genetica",
+      habilidad: "Explicación de fenómenos · Mutaciones",
+      dificultad: "Difícil",
+      texto: "En el gen que codifica una enzima digestiva se produce la inserción de un solo nucleótido dentro de la región codificante. Como resultado, la enzima es más corta y no funciona. El resto del ADN del paciente no presenta otras alteraciones.",
+      pregunta: "¿Cuál es la explicación más probable de este resultado?",
+      opciones: [
+        "La inserción cambió un solo aminoácido, pero la proteína conservó su función.",
+        "La inserción añade un nucleótido de más y la enzima resultante tiene exactamente un aminoácido adicional.",
+        "La inserción impide que el ADN se transcriba a ARN mensajero en su totalidad.",
+        "La inserción desplaza la pauta de lectura y puede generar un codón de parada prematuro, lo que acorta la proteína."
+      ],
+      correcta: 3,
+      explicacion: "El ADN se lee en tripletes de nucleótidos (codones). Si se inserta un nucleótido dentro de la región codificante, todos los codones que vienen después se leen desplazados en una unidad (cambio en la pauta de lectura). Como consecuencia, la secuencia de aminoácidos cambia y es frecuente que aparezca antes un codón de parada, de modo que la proteína queda más corta y pierde su función. Una inserción no añade un solo aminoácido ni necesariamente impide la transcripción."
+    },
+    {
+      tema: "genetica",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "Un genetista cruza dos líneas puras de guisantes: una de semillas amarillas y lisas con una de semillas verdes y rugosas. Toda la primera generación (F1) tiene semillas amarillas y lisas. Luego deja que las plantas de la F1 se autofecunden y cuenta las semillas de la F2.",
+      tabla: {
+        encabezados: ["Fenotipo", "Semillas observadas en F2"],
+        filas: [
+          ["Amarillas y lisas", "315"],
+          ["Amarillas y rugosas", "101"],
+          ["Verdes y lisas", "108"],
+          ["Verdes y rugosas", "32"]
+        ]
+      },
+      pregunta: "¿Qué conclusión apoyan mejor los datos de la F2?",
+      opciones: [
+        "El color y la forma de la semilla se heredan como un solo rasgo controlado por un gen con cuatro alelos.",
+        "Los dos rasgos se heredan de forma independiente y cada uno sigue una proporción 3:1, lo que produce una proporción cercana a 9:3:3:1.",
+        "Los alelos para el color y la forma están completamente ligados y siempre se heredan juntos.",
+        "La forma rugosa es dominante sobre la lisa, porque las semillas rugosas aparecen en menor cantidad."
+      ],
+      correcta: 1,
+      explicacion: "La F1 uniforme (amarilla y lisa) muestra que el amarillo y lo liso son dominantes. En la F2, la proporción 315 : 101 : 108 : 32 es aproximadamente 9 : 3 : 3 : 1 (315/32 ≈ 9,8; 101/32 ≈ 3,2; 108/32 ≈ 3,4; 32/32 = 1). Esa proporción es la esperada cuando dos genes independientes se distribuyen al azar en los gametos y cada gen presenta dominancia completa. Si los genes estuvieran completamente ligados, casi solo aparecerían los dos fenotipos de los progenitores; además, lo rugoso no puede ser dominante porque toda la F1 es lisa."
+    },
+    {
+      tema: "evolucion",
+      habilidad: "Explicación de fenómenos · Selección natural",
+      dificultad: "Medio",
+      texto: "En una población de insectos que ataca un cultivo se aplica un insecticida. En la primera aplicación muere el 95 % de los insectos, pero sobreviven unos pocos. Después de varias generaciones de aplicar el mismo insecticida, la mayoría de los insectos sobrevive al tratamiento.",
+      pregunta: "¿Cuál es la mejor explicación de lo ocurrido?",
+      opciones: [
+        "El insecticida provocó mutaciones dirigidas en cada insecto para que se hicieran resistentes.",
+        "Los insectos aprendieron a evitar el insecticida y transmitieron ese aprendizaje a sus descendientes.",
+        "Antes del tratamiento ya existían algunos individuos con resistencia; al sobrevivir y reproducirse, transmitieron sus alelos y la resistencia se hizo más frecuente.",
+        "El insecticida perdió potencia con el tiempo y por eso dejó de matar a los insectos."
+      ],
+      correcta: 2,
+      explicacion: "La selección natural actúa sobre la variación que ya existe en la población. En este caso, algunos insectos tenían por azar variantes que les daban cierta resistencia al insecticida; esos individuos sobrevivieron, se reprodujeron y transmitieron sus alelos a la siguiente generación. Repetir el tratamiento hace que la frecuencia de esos alelos aumente hasta que la población resulta mayoritariamente resistente. Las mutaciones no surgen dirigidas por el insecticida y los insectos no transmiten conocimientos aprendidos."
+    },
+    {
+      tema: "evolucion",
+      habilidad: "Uso comprensivo del conocimiento científico · Evidencias de la evolución",
+      dificultad: "Fácil",
+      texto: "Al comparar el esqueleto del brazo humano, la aleta del delfín y el ala de un murciélago se encuentra que todos tienen el mismo conjunto básico de huesos (húmero, radio, cúbito, carpo, metacarpo y falanges), aunque sus tamaños y proporciones varían y cumplen funciones diferentes: manipular, nadar y volar.",
+      pregunta: "¿Qué evidencia de la evolución aporta esta comparación?",
+      opciones: [
+        "Estructuras homólogas: un ancestro común con extremidades anteriores ya tenía ese plan básico de huesos, que se modificó en cada linaje.",
+        "Estructuras análogas: los tres órganos aparecieron de forma independiente por evolución convergente.",
+        "Que las especies adquieren los huesos que necesitan según el uso que les dan.",
+        "Que el brazo humano es más evolucionado que la aleta y el ala, porque realiza más funciones."
+      ],
+      correcta: 0,
+      explicacion: "Los órganos que comparten un mismo plan estructural y un origen embrionario común, aunque tengan funciones distintas, se llaman estructuras homólogas. La semejanza de los huesos del brazo humano, la aleta del delfín y el ala del murciélago indica que proceden de un ancestro común en el que ya existía ese plan de extremidad anterior, que se fue modificando en cada linaje. No son estructuras análogas (como las alas de un insecto y de un ave), porque en las análogas la estructura interna es distinta aunque la función sea parecida."
+    },
+    {
+      tema: "evolucion",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "Con un estudio de ADN se calculó el porcentaje de diferencias entre un mismo fragmento de cuatro especies de roedores. La tabla muestra los resultados.",
+      tabla: {
+        encabezados: ["", "Especie 1", "Especie 2", "Especie 3", "Especie 4"],
+        filas: [
+          ["Especie 1", "—", "1", "7", "8"],
+          ["Especie 2", "1", "—", "7", "8"],
+          ["Especie 3", "7", "7", "—", "1"],
+          ["Especie 4", "8", "8", "1", "—"]
+        ]
+      },
+      pregunta: "¿Qué relación filogenética apoya mejor la tabla?",
+      opciones: [
+        "La especie 1 está más emparentada con la 3 que con la 2.",
+        "Las especies 1 y 2 forman un grupo cercano, y las especies 3 y 4 forman otro grupo cercano.",
+        "Las especies 2 y 3 están más emparentadas que las especies 3 y 4.",
+        "Las cuatro especies se separaron al mismo tiempo, porque todas difieren entre sí."
+      ],
+      correcta: 1,
+      explicacion: "Cuanto menor es el porcentaje de diferencias en el ADN, más reciente es el ancestro común que comparten dos especies. La tabla muestra 1 % de diferencias entre la 1 y la 2, y también 1 % entre la 3 y la 4; en cambio, entre una especie de un par y otra del otro par hay 7 % u 8 % de diferencias. Por eso lo más razonable es agrupar (1, 2) por un lado y (3, 4) por otro, cada pareja con su ancestro común más reciente."
+    },
+    {
+      tema: "evolucion",
+      habilidad: "Uso comprensivo del conocimiento científico · Selección artificial",
+      dificultad: "Fácil",
+      texto: "Los perros domésticos descienden de lobos antiguos. A lo largo de miles de años, las personas eligieron para reproducirse a los individuos con rasgos que les resultaban útiles o agradables (tamaño, pelaje, temperamento) y así obtuvieron muchas razas diferentes.",
+      pregunta: "¿Qué proceso ilustra este ejemplo y cómo se diferencia de la selección natural?",
+      opciones: [
+        "Selección natural: el ambiente eligió a los lobos más aptos para sobrevivir en la naturaleza.",
+        "Mutación dirigida: las personas provocaron cambios específicos en el ADN de los lobos para crear cada raza.",
+        "Selección artificial: el ser humano decide qué individuos se reproducen; en la selección natural, el ambiente favorece a los individuos con rasgos que les permiten sobrevivir y reproducirse mejor.",
+        "Deriva genética: los cambios ocurrieron al azar, sin que interviniera la elección de rasgos por parte de las personas."
+      ],
+      correcta: 2,
+      explicacion: "En la selección artificial, un agente externo (en este caso, las personas) elige qué individuos se aparean según los rasgos que quiere conservar, y así cambia la frecuencia de esos rasgos en la población a lo largo de las generaciones. La selección natural también cambia las frecuencias de rasgos heredables, pero el agente que «filtra» es el ambiente: sobreviven y se reproducen más los individuos cuyos rasgos les resultan ventajosos en su entorno. No se trata de mutaciones dirigidas ni de simple azar."
+    },
+    {
+      tema: "evolucion",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "En una isla se estudió una población de aves que se alimenta de semillas. La tabla resume los datos registrados antes y después de una sequía prolongada.",
+      tabla: {
+        encabezados: ["Momento", "Lluvia anual (mm)", "Semillas duras disponibles (%)", "Longitud promedio del pico (mm)", "Número de aves"],
+        filas: [
+          ["Antes de la sequía", "450", "20", "8,0", "120"],
+          ["Después de la sequía", "120", "85", "9,2", "40"]
+        ]
+      },
+      pregunta: "¿Cuál es la explicación más coherente con los datos?",
+      opciones: [
+        "Durante la sequía, cada ave alargó su pico para poder comer semillas duras y transmitió ese cambio a sus crías.",
+        "La sequía redujo las semillas duras y por eso aumentó el número de aves con picos largos.",
+        "Las aves con picos más cortos emigraron todas a la isla vecina y por eso bajó el número de aves.",
+        "Las aves con picos más largos pudieron alimentarse mejor de las semillas duras que dominaron tras la sequía, sobrevivieron y dejaron más descendencia; por eso aumentó el promedio del pico."
+      ],
+      correcta: 3,
+      explicacion: "Antes de la sequía había variación en el tamaño del pico dentro de la población. Con la sequía, las plantas que producían semillas suaves disminuyeron y el 85 % de las semillas disponibles fueron duras; las aves con picos más largos y robustos pudieron abrirlas y alimentarse mejor, mientras que muchas de pico corto murieron sin reproducirse. Al sobrevivir y reproducirse las primeras, los alelos asociados a picos más largos se hicieron más frecuentes en la siguiente generación, y el promedio de la población subió de 8,0 a 9,2 mm. Los caracteres adquiridos durante la vida del ave no se transmiten a las crías."
+    },
+    {
+      tema: "ecologia",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "En una isla se introdujeron cabras para que sirvieran de alimento a los habitantes. Un equipo de biólogos registró durante 15 años la cobertura de vegetación, la erosión del suelo y el número de aves insectívoras. La tabla muestra los resultados.",
+      tabla: {
+        encabezados: ["Años después de la introducción", "Cobertura vegetal (%)", "Suelo erosionado (%)", "Aves insectívoras (individuos)"],
+        filas: [
+          ["0", "80", "5", "100"],
+          ["5", "55", "15", "82"],
+          ["10", "30", "35", "55"],
+          ["15", "18", "55", "30"]
+        ]
+      },
+      pregunta: "¿Qué conclusión apoyan mejor los datos?",
+      opciones: [
+        "Las cabras mejoraron el ecosistema, porque el aumento de la erosión favoreció a las aves insectívoras.",
+        "La tala de árboles por los habitantes fue la única causa de la pérdida de vegetación.",
+        "Las cabras disminuyeron las aves insectívoras solo porque se las comieron.",
+        "El pastoreo de las cabras redujo la cobertura vegetal y aumentó la erosión, y la pérdida de vegetación se relaciona con la disminución de las aves insectívoras."
+      ],
+      correcta: 3,
+      explicacion: "Los datos muestran que, a medida que pasan los años desde la introducción de las cabras, la cobertura vegetal cae del 80 % al 18 %, la erosión del suelo sube del 5 % al 55 % y las aves insectívoras bajan de 100 a 30 individuos. La explicación más coherente es que las cabras se alimentan de la vegetación, dejan el suelo expuesto y favorecen la erosión; al reducirse la vegetación también se reducen los insectos y los sitios donde anidan y se alimentan las aves insectívoras. Los datos no muestran que las aves hayan sido comidas ni que la causa haya sido la tala."
+    },
+    {
+      tema: "ecologia",
+      habilidad: "Explicación de fenómenos · Flujo de energía",
+      dificultad: "Fácil",
+      texto: "En un ecosistema terrestre, las plantas captan la energía del Sol y la transforman en materia orgánica. Los herbívoros comen plantas, los carnívoros comen herbívoros y los descomponedores aprovechan restos y desechos de todos los niveles.",
+      pregunta: "¿Por qué en general las cadenas alimenticias tienen solo cuatro o cinco niveles tróficos?",
+      opciones: [
+        "Porque los carnívoros son más grandes que los herbívoros y necesitan menos alimento.",
+        "Porque solo una fracción pequeña (alrededor del 10 %) de la energía pasa de un nivel al siguiente, y la energía disponible se agota tras pocos niveles.",
+        "Porque las plantas no pueden ser comidas por más de una especie de animal.",
+        "Porque los descomponedores compiten con los carnívoros por la misma energía del Sol."
+      ],
+      correcta: 1,
+      explicacion: "En cada paso de una cadena alimenticia, los organismos usan gran parte de la energía que asimilan para respirar, moverse, mantener su temperatura o crecer, y otra parte se pierde como calor y en los desechos. En promedio, solo cerca del 10 % de la energía de un nivel queda disponible para el siguiente. Por eso, después de pocas transferencias (tres o cuatro, que corresponden a cuatro o cinco niveles tróficos) queda tan poca energía que no alcanza para sostener un nivel adicional con una población viable. Los descomponedores reciclan materia y obtienen energía de restos de todos los niveles, pero no reciben energía directa del Sol."
+    },
+    {
+      tema: "ecologia",
+      habilidad: "Explicación de fenómenos · Ciclos de la materia",
+      dificultad: "Medio",
+      texto: "En un lago cercano a cultivos agrícolas, las lluvias arrastraron fertilizantes ricos en nitrógeno y fósforo. Meses después se observó una gran floración de algas en la superficie, seguida de un descenso del oxígeno disuelto en el fondo y de la muerte de muchos peces.",
+      pregunta: "¿Cuál es la secuencia de causas más probable de la muerte de los peces?",
+      opciones: [
+        "Los fertilizantes enriquecen el agua → crecen en exceso las algas → al morir, las algas son descompuestas por bacterias que consumen oxígeno → baja el oxígeno y los peces mueren.",
+        "Los fertilizantes enriquecen el agua → las algas consumen oxígeno para crecer → baja el oxígeno y los peces mueren.",
+        "Los fertilizantes enriquecen el agua → los peces comen demasiadas algas → aumentan de peso → mueren por sobrealimentación.",
+        "Los fertilizantes enriquecen el agua → las algas bloquean la luz → los peces no pueden ver → mueren por falta de luz."
+      ],
+      correcta: 0,
+      explicacion: "El exceso de nitrógeno y fósforo favorece el crecimiento desmedido de algas (eutrofización). Cuando esas algas mueren, las bacterias descomponedoras las consumen y usan el oxígeno disuelto del agua. Eso reduce el oxígeno disponible para los peces y otros animales, que mueren por hipoxia. Aunque las algas producen oxígeno durante el día, el balance se vuelve negativo cuando la materia orgánica acumulada se descompone."
+    },
+    {
+      tema: "ecologia",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "En el laboratorio se cultivaron dos especies de algas unicelulares (A y B) por separado y juntas, con la misma cantidad de luz y nutrientes. Después de 7 días se midió la densidad de cada población. La tabla muestra los resultados.",
+      tabla: {
+        encabezados: ["Condición", "Densidad de A (células/mL)", "Densidad de B (células/mL)"],
+        filas: [
+          ["A sola", "80", "—"],
+          ["B sola", "—", "75"],
+          ["A y B juntas", "25", "70"]
+        ]
+      },
+      pregunta: "¿Qué relación ecológica explica mejor los resultados del cultivo conjunto?",
+      opciones: [
+        "Mutualismo, porque ambas especies aumentan su densidad cuando están juntas.",
+        "Comensalismo, porque B obtiene beneficio sin afectar a A.",
+        "Depredación, porque B se alimenta de A.",
+        "Competencia interespecífica por recursos: cuando comparten el mismo medio, A se ve muy afectada y B casi no cambia, lo que sugiere que B aprovecha mejor los recursos disponibles."
+      ],
+      correcta: 3,
+      explicacion: "Cuando cada especie crece sola alcanza densidades altas (A: 80; B: 75 células/mL), pero en el cultivo conjunto A baja a 25 y B se mantiene cerca de 70. Las dos especies usan la misma luz y los mismos nutrientes, así que compiten por ellos; la marcada disminución de A indica que B la desplaza al aprovechar mejor el recurso. No es mutualismo porque A no se beneficia, ni comensalismo porque A resulta perjudicada, y tampoco depredación: B no aumenta por encima de su densidad cuando crece sola, como cabría esperar si usara a A como alimento."
+    },
+    {
+      tema: "ecologia",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Fácil",
+      texto: "En una isla sin depredadores se introdujo una pequeña población de conejos. Cada dos años se estimó el número de individuos. La tabla muestra los datos.",
+      tabla: {
+        encabezados: ["Año", "Conejos estimados"],
+        filas: [
+          ["0", "10"],
+          ["2", "40"],
+          ["4", "150"],
+          ["6", "380"],
+          ["8", "480"],
+          ["10", "495"],
+          ["12", "490"]
+        ]
+      },
+      pregunta: "¿Qué explica mejor que el crecimiento de la población se desacelere entre los años 6 y 12?",
+      opciones: [
+        "Que la población alcanzó la capacidad de carga del ambiente: al acercarse a los recursos disponibles, la competencia por alimento y espacio reduce los nacimientos y aumenta las muertes.",
+        "Que los conejos dejaron de reproducirse porque ya no tenían depredadores.",
+        "Que la población crece de forma exponencial sin ningún límite en ese periodo.",
+        "Que la isla se quedó sin conejos y la población comenzó a extinguirse entre los años 8 y 12."
+      ],
+      correcta: 0,
+      explicacion: "Entre los años 0 y 6 la población crece rápido, pero luego el crecimiento se frena y se estabiliza alrededor de 490-495 individuos. Esa meseta indica que la población se acercó a la capacidad de carga del ambiente: al haber menos alimento y espacio disponible por individuo, la competencia hace que nazcan menos crías y mueran más, hasta que los nacimientos y las muertes se equilibran. No es crecimiento exponencial ilimitado ni una extinción: la población se mantiene estable cerca de 490 individuos."
     }
   ],
 
@@ -1953,7 +2279,7 @@ const BANCO_PREGUNTAS = {
   ],
 
   // ================= MÉXICO · EXANI-II =================
-  // En el EXANI-II cada pregunta tiene 3 opciones (A, B y C).
+  // Las preguntas de la app tienen 4 opciones (A, B, C y D).
 
   "mexico/exani2/comprension-lectora": [
     {
@@ -1965,10 +2291,11 @@ const BANCO_PREGUNTAS = {
       opciones: [
         "Regenerar extremidades completas.",
         "Cambiar de sexo durante su vida.",
-        "Vivir fuera del agua toda su vida adulta."
+        "Vivir fuera del agua toda su vida adulta.",
+        "Cambiar de color según la temperatura del agua."
       ],
       correcta: 0,
-      explicacion: "El texto dice que el ajolote «puede regenerar extremidades completas cuando las pierde». No menciona cambios de sexo y, al contrario, dice que conserva sus branquias durante toda su vida adulta, lo que indica que vive en el agua."
+      explicacion: "El texto dice que el ajolote «puede regenerar extremidades completas cuando las pierde». No menciona cambios de sexo ni cambios de color, y, al contrario, dice que conserva sus branquias durante toda su vida adulta, lo que indica que vive en el agua."
     },
     {
       tema: "literal",
@@ -1979,10 +2306,11 @@ const BANCO_PREGUNTAS = {
       opciones: [
         "La falta de alimento en los canales.",
         "La contaminación y la introducción de especies invasoras.",
-        "El hecho de conservar sus branquias."
+        "El hecho de conservar sus branquias.",
+        "La regeneración de sus extremidades, que gasta mucha energía."
       ],
       correcta: 1,
-      explicacion: "El texto señala que está en peligro «debido a la contaminación y a la introducción de especies invasoras». La falta de alimento no se menciona, y conservar las branquias es una característica de la especie, no una causa de extinción."
+      explicacion: "El texto señala que está en peligro «debido a la contaminación y a la introducción de especies invasoras». La falta de alimento no se menciona, y ni conservar las branquias ni regenerar extremidades son causas de extinción: son características de la especie."
     },
     {
       tema: "inferencial",
@@ -1993,10 +2321,11 @@ const BANCO_PREGUNTAS = {
       opciones: [
         "El perro se subió a la mesa y abrió su alimento.",
         "Alguien robó el alimento del perro.",
-        "El viento mojó la tarea."
+        "El viento mojó la tarea.",
+        "María olvidó cerrar la ventana antes de salir."
       ],
       correcta: 0,
-      explicacion: "Las huellas pequeñas sobre la hoja y el saco de alimento abierto apuntan al perro, el único animal mencionado en el texto. El viento no deja huellas ni abre un saco, y no hay ningún dato que indique un robo."
+      explicacion: "Las huellas pequeñas sobre la hoja y el saco de alimento abierto apuntan al perro, el único animal mencionado en el texto. El viento no deja huellas ni abre un saco, una ventana abierta no explica las huellas ni el alimento abierto, y no hay ningún dato que indique un robo."
     },
     {
       tema: "inferencial",
@@ -2007,10 +2336,11 @@ const BANCO_PREGUNTAS = {
       opciones: [
         "Son la única causa de los problemas de agua en las ciudades costeras.",
         "Deberían prohibirse en todas las ciudades costeras.",
-        "Pueden ser útiles, pero representan un riesgo sanitario si no se les da mantenimiento."
+        "Pueden ser útiles, pero representan un riesgo sanitario si no se les da mantenimiento.",
+        "Son más peligrosos que beneficiosos en todas las ciudades costeras."
       ],
       correcta: 2,
-      explicacion: "El texto reconoce una ventaja (ayudan cuando se interrumpe el servicio) y un riesgo (criaderos de mosquitos si no se limpian ni se tapan). Por eso la conclusión es que son útiles pero requieren mantenimiento. No son la única causa de problemas de agua y el texto no pide prohibirlos."
+      explicacion: "El texto reconoce una ventaja (ayudan cuando se interrumpe el servicio) y un riesgo (criaderos de mosquitos si no se limpian ni se tapan). Por eso la conclusión es que son útiles pero requieren mantenimiento. No son la única causa de problemas de agua, el texto no pide prohibirlos y tampoco afirma que siempre sean más peligrosos que beneficiosos."
     },
     {
       tema: "critica",
@@ -2021,10 +2351,11 @@ const BANCO_PREGUNTAS = {
       opciones: [
         "Está totalmente a favor de prohibir los celulares.",
         "Está totalmente en contra de prohibir los celulares.",
-        "Presenta el debate como abierto y con evidencia mixta."
+        "Presenta el debate como abierto y con evidencia mixta.",
+        "Asegura que las prohibiciones siempre reducen las distracciones."
       ],
       correcta: 2,
-      explicacion: "El autor no toma partido: menciona que la evidencia es mixta, da ejemplos de escuelas en las que la prohibición ayuda y de otras en las que se prefiere integrar los celulares, y concluye que «el debate está lejos de cerrarse». Por eso las posturas totales no corresponden."
+      explicacion: "El autor no toma partido: menciona que la evidencia es mixta, da ejemplos de escuelas en las que la prohibición ayuda y de otras en las que se prefiere integrar los celulares, y concluye que «el debate está lejos de cerrarse». Por eso no corresponden ni las posturas totales ni la idea de que las prohibiciones siempre funcionan."
     }
   ],
 
@@ -2034,7 +2365,7 @@ const BANCO_PREGUNTAS = {
       habilidad: "Orden de las ideas",
       dificultad: "Fácil",
       pregunta: "Ordena las oraciones para formar un párrafo coherente: 1. Primero se mezclan la harina y la levadura con agua tibia. 2. Luego se amasa durante diez minutos. 3. Después se deja reposar hasta que la masa crezca. 4. Finalmente se hornea hasta que dore. ¿Cuál es el orden correcto?",
-      opciones: ["1, 2, 3, 4", "2, 1, 4, 3", "3, 2, 1, 4"],
+      opciones: ["1, 2, 3, 4", "2, 1, 4, 3", "3, 2, 1, 4", "1, 3, 2, 4"],
       correcta: 0,
       explicacion: "Los marcadores de orden («primero», «luego», «después», «finalmente») indican la secuencia lógica de la receta: mezclar, amasar, dejar reposar y hornear. El orden 1, 2, 3, 4 es el único que respeta tanto esos marcadores como la lógica del proceso."
     },
@@ -2044,7 +2375,7 @@ const BANCO_PREGUNTAS = {
       dificultad: "Medio",
       texto: "La lectura en voz alta tiene varios beneficios. (1) Ayuda a mejorar la pronunciación. (2) Fortalece la comprensión del texto. (3) Los automóviles eléctricos son cada vez más comunes. (4) Además, aumenta la confianza para hablar en público.",
       pregunta: "¿Cuál oración no pertenece al párrafo?",
-      opciones: ["Oración 1.", "Oración 4.", "Oración 3."],
+      opciones: ["Oración 1.", "Oración 4.", "Oración 3.", "Oración 2."],
       correcta: 2,
       explicacion: "El párrafo trata sobre los beneficios de leer en voz alta: pronunciación, comprensión y confianza. La oración 3 habla de los automóviles eléctricos, un tema completamente distinto que rompe la unidad del párrafo."
     },
@@ -2053,9 +2384,9 @@ const BANCO_PREGUNTAS = {
       habilidad: "Conectores",
       dificultad: "Medio",
       pregunta: "Completa la oración: «Ana estudió toda la semana para el examen; ______, obtuvo la calificación más alta del grupo».",
-      opciones: ["sin embargo", "por lo tanto", "aunque"],
+      opciones: ["sin embargo", "por lo tanto", "aunque", "además"],
       correcta: 1,
-      explicacion: "Estudiar toda la semana es la causa y obtener la calificación más alta es la consecuencia esperada. El conector que expresa consecuencia es «por lo tanto». «Sin embargo» y «aunque» expresan contraste u oposición, que no es la relación entre las dos partes."
+      explicacion: "Estudiar toda la semana es la causa y obtener la calificación más alta es la consecuencia esperada. El conector que expresa consecuencia es «por lo tanto». «Sin embargo» y «aunque» expresan contraste u oposición, y «además» agrega información; ninguno marca la relación de causa y consecuencia entre las dos partes."
     },
     {
       tema: "cohesion",
@@ -2063,9 +2394,9 @@ const BANCO_PREGUNTAS = {
       dificultad: "Medio",
       texto: "La ballena gris viaja cada año desde el Ártico hasta las lagunas de Baja California. Allí, ______ da a luz a sus crías.",
       pregunta: "¿Cuál palabra completa mejor el texto?",
-      opciones: ["éstas", "ella", "ellos"],
+      opciones: ["éstas", "ella", "ellos", "éste"],
       correcta: 1,
-      explicacion: "La palabra debe referirse a «la ballena gris», que es femenina y singular. «Ella» concuerda y además es quien da a luz a las crías. «Éstas» se refiere a las lagunas y «ellos» es masculino plural, así que ninguno funciona."
+      explicacion: "La palabra debe referirse a «la ballena gris», que es femenina y singular. «Ella» concuerda y además es quien da a luz a las crías. «Éstas» se refiere a las lagunas, «ellos» es masculino plural y «éste» es masculino singular, así que ninguno funciona."
     },
     {
       tema: "normativa",
@@ -2075,10 +2406,11 @@ const BANCO_PREGUNTAS = {
       opciones: [
         "No sé si iré a la fiesta, pero creo que sí.",
         "No se si iré a la fiesta, pero creo que si.",
-        "No sé si iré a la fiesta, pero creo que si."
+        "No sé si iré a la fiesta, pero creo que si.",
+        "No se si iré a la fiesta, pero creo que sí."
       ],
       correcta: 0,
-      explicacion: "«Sé» lleva tilde cuando es del verbo saber («no sé»); «sí» lleva tilde cuando es afirmación («creo que sí»); y «si» no lleva tilde cuando introduce una condición o duda («si iré»). Solo «No sé si iré a la fiesta, pero creo que sí» sigue las tres reglas."
+      explicacion: "«Sé» lleva tilde cuando es del verbo saber («no sé»); «sí» lleva tilde cuando es afirmación («creo que sí»); y «si» no lleva tilde cuando introduce una condición o duda («si iré»). Solo «No sé si iré a la fiesta, pero creo que sí» sigue las tres reglas; las otras oraciones fallan al menos en una de ellas."
     }
   ],
 
@@ -2088,16 +2420,16 @@ const BANCO_PREGUNTAS = {
       habilidad: "Porcentajes",
       dificultad: "Fácil",
       pregunta: "Un artículo cuesta $250 y tiene un descuento del 20 %. ¿Cuánto se paga por él?",
-      opciones: ["$50", "$200", "$230"],
+      opciones: ["$50", "$200", "$230", "$300"],
       correcta: 1,
-      explicacion: "El 20 % de $250 es 0,20 × 250 = $50, que es el descuento. Se resta al precio original: 250 − 50 = $200. Otra forma es calcular el 80 %: 250 × 0,80 = $200. La opción $50 es solo el descuento."
+      explicacion: "El 20 % de $250 es 0,20 × 250 = $50, que es el descuento. Se resta al precio original: 250 − 50 = $200. Otra forma es calcular el 80 %: 250 × 0,80 = $200. La opción $50 es solo el descuento y $300 resulta de sumar el 20 % en lugar de restarlo."
     },
     {
       tema: "aritmetica",
       habilidad: "Proporcionalidad inversa",
       dificultad: "Medio",
       pregunta: "Si tres obreros construyen una barda en 12 días, ¿en cuántos días construirán la misma barda seis obreros trabajando al mismo ritmo?",
-      opciones: ["4 días", "6 días", "24 días"],
+      opciones: ["4 días", "6 días", "24 días", "9 días"],
       correcta: 1,
       explicacion: "El trabajo total equivale a 3 × 12 = 36 días de un solo obrero. Repartidos entre 6 obreros: 36 ÷ 6 = 6 días. Al duplicar el número de obreros, el tiempo se reduce a la mitad. La opción 24 días aplicaría proporción directa por error."
     },
@@ -2106,16 +2438,16 @@ const BANCO_PREGUNTAS = {
       habilidad: "Ecuaciones lineales",
       dificultad: "Fácil",
       pregunta: "Si 4x − 7 = 2x + 9, ¿cuál es el valor de x?",
-      opciones: ["8", "4", "16"],
+      opciones: ["8", "4", "16", "1"],
       correcta: 0,
-      explicacion: "Se agrupan las x a un lado y los números al otro: 4x − 2x = 9 + 7, es decir, 2x = 16. Al dividir entre 2, x = 8. Se comprueba: 4×8 − 7 = 25 y 2×8 + 9 = 25."
+      explicacion: "Se agrupan las x a un lado y los números al otro: 4x − 2x = 9 + 7, es decir, 2x = 16. Al dividir entre 2, x = 8. Se comprueba: 4×8 − 7 = 25 y 2×8 + 9 = 25. El valor 1 aparece si se resta 7 en lugar de sumarlo al pasar el término al otro lado."
     },
     {
       tema: "algebra",
       habilidad: "Sucesiones",
       dificultad: "Medio",
       pregunta: "¿Cuál es el siguiente término de la sucesión 3, 7, 15, 31, ...?",
-      opciones: ["47", "62", "63"],
+      opciones: ["47", "62", "63", "64"],
       correcta: 2,
       explicacion: "Cada término se obtiene multiplicando el anterior por 2 y sumando 1: 3×2+1=7, 7×2+1=15, 15×2+1=31. Entonces el siguiente es 31×2+1=63. Otra forma: las diferencias son 4, 8 y 16, que se duplican; la siguiente diferencia es 32 y 31 + 32 = 63."
     },
@@ -2124,9 +2456,9 @@ const BANCO_PREGUNTAS = {
       habilidad: "Área del triángulo",
       dificultad: "Fácil",
       pregunta: "Un triángulo tiene 10 cm de base y 6 cm de altura. ¿Cuál es su área?",
-      opciones: ["60 cm²", "16 cm²", "30 cm²"],
+      opciones: ["60 cm²", "16 cm²", "30 cm²", "20 cm²"],
       correcta: 2,
-      explicacion: "El área del triángulo es base por altura dividida entre 2: (10 × 6) ÷ 2 = 60 ÷ 2 = 30 cm². La opción 60 cm² olvida dividir entre 2, y 16 cm² resulta de sumar la base y la altura."
+      explicacion: "El área del triángulo es base por altura dividida entre 2: (10 × 6) ÷ 2 = 60 ÷ 2 = 30 cm². La opción 60 cm² olvida dividir entre 2, 16 cm² resulta de sumar la base y la altura, y 20 cm² saldría de dividir entre 3 en lugar de entre 2."
     }
   ],
 
@@ -2742,151 +3074,4 @@ const BANCO_PREGUNTAS = {
       explicacion: "Se sustituyen los valores en la fórmula: V = π × 3² × 5 = π × 9 × 5 = 45π pulgadas cúbicas. La opción 15π resultaría de multiplicar π × 3 × 5 (olvidando elevar el radio al cuadrado), y 30π corresponde a 2πrh, que es parte del área lateral."
     }
   ]
-};
-
-// ============================================================
-// EJERCICIOS DE ESCRITURA (para las áreas de escritura)
-// ============================================================
-//
-// Las áreas marcadas con tipo: "escritura" en datos.js no tienen
-// preguntas de selección múltiple. En su lugar, aquí va un
-// ejercicio de escritura por cada TEMA de esa área.
-//
-// La clave tiene la forma: "pais/prueba/area/tema"
-//
-// CAMPOS DEL EJERCICIO
-// --------------------
-//   titulo:          título del ejercicio.
-//   genero:          (OPCIONAL) tipo de texto: "Carta formal", etc.
-//   consigna:        instrucciones de lo que el estudiante debe escribir.
-//   minPalabras:     mínimo de palabras sugerido.
-//   maxPalabras:     máximo de palabras sugerido.
-//   tiempoSugerido:  (OPCIONAL) tiempo recomendado, como texto.
-//   recomendaciones: (OPCIONAL) lista de consejos antes de escribir.
-//   criterios:       lista de al menos 3 criterios de autoevaluación:
-//                    { id: "unico", texto: "qué debe cumplir", ayuda: "opcional" }
-//
-// El estudiante escribe su texto en la app (se guarda como borrador
-// en el dispositivo), pulsa "Terminar y autoevaluar" y marca los
-// criterios que ya cumple. La app le muestra cuántos lleva.
-// ============================================================
-
-const EJERCICIOS_ESCRITURA = {
-  "colombia/sabertyt/comunicacion-escrita/ejercicio": {
-    titulo: "Carta de reclamación a un servicio de internet",
-    genero: "Carta formal",
-    consigna: "En tu barrio, el servicio de internet contratado se interrumpe casi todas las noches desde hace dos semanas. Escribe una carta formal dirigida a la empresa proveedora en la que expliques el problema, señales cómo te ha afectado y solicites una solución concreta (por ejemplo, una revisión técnica o un descuento en la factura). Incluye lugar y fecha, saludo, cuerpo, despedida y firma.",
-    minPalabras: 150,
-    maxPalabras: 250,
-    tiempoSugerido: "35 minutos",
-    recomendaciones: [
-      "Preséntate y menciona el servicio o número de contrato (puedes inventar el dato).",
-      "Describe el problema con hechos claros: desde cuándo ocurre, con qué frecuencia y en qué horario.",
-      "Explica cómo te afecta y pide una solución concreta y respetuosa.",
-      "Cierra con una despedida formal y tu nombre."
-    ],
-    criterios: [
-      {
-        id: "proposito",
-        texto: "El texto cumple su propósito: es una carta formal que describe el problema y pide una solución.",
-        ayuda: "Piensa en quién la va a leer: la empresa de internet."
-      },
-      {
-        id: "estructura",
-        texto: "Tiene las partes de una carta (lugar y fecha, saludo, cuerpo, despedida y firma) y los párrafos están bien organizados."
-      },
-      {
-        id: "desarrollo",
-        texto: "Incluyo detalles suficientes (desde cuándo, con qué frecuencia, cómo me afecta) y una petición clara."
-      },
-      {
-        id: "claridad",
-        texto: "Las ideas se entienden, los tiempos verbales son coherentes y el tono es respetuoso, aunque firme."
-      },
-      {
-        id: "lenguaje",
-        texto: "Uso conectores, reviso la ortografía, las tildes y los signos de puntuación."
-      }
-    ]
-  },
-  "colombia/saberpro/comunicacion-escrita/ejercicio": {
-    titulo: "Texto argumentativo: ¿deberían explicarse los algoritmos?",
-    genero: "Texto argumentativo",
-    consigna: "En muchas decisiones cotidianas (qué noticia ves, qué oferta recibes y a veces quién es contratado) intervienen algoritmos. Escribe un texto argumentativo en el que asumas una posición clara frente a esta pregunta: ¿deben las empresas explicar cómo funcionan los algoritmos que usan para decidir sobre las personas? Defiende tu tesis con al menos dos argumentos y un ejemplo, y cierra con una conclusión que sintetice tu postura.",
-    minPalabras: 250,
-    maxPalabras: 400,
-    tiempoSugerido: "50 minutos",
-    recomendaciones: [
-      "Empieza con un párrafo que presente el tema y deje clara tu tesis.",
-      "Desarrolla cada argumento en un párrafo distinto: idea, explicación y ejemplo o evidencia.",
-      "Anticipa y responde una objeción posible a tu posición.",
-      "Cierra con una conclusión breve que retome la tesis sin repetirla palabra por palabra.",
-      "Revisa la cohesión, la puntuación, las tildes y la concordancia antes de terminar."
-    ],
-    criterios: [
-      {
-        id: "tesis",
-        texto: "Formulo una tesis clara y la mantengo en todo el texto.",
-        ayuda: "La tesis es la idea central que quieres defender; debe poder resumirse en una oración."
-      },
-      {
-        id: "argumentacion",
-        texto: "Desarrollo al menos dos argumentos con explicación y ejemplos o evidencia."
-      },
-      {
-        id: "contraargumento",
-        texto: "Reconozco una objeción o un punto de vista distinto y respondo a ella."
-      },
-      {
-        id: "organizacion",
-        texto: "El texto tiene introducción, desarrollo y conclusión, con párrafos bien delimitados y conectores adecuados."
-      },
-      {
-        id: "lenguaje",
-        texto: "Uso un registro formal, variado y preciso, con ortografía, tildes y puntuación correctas."
-      }
-    ]
-  },
-  "brasil/enem/redaccion/ejercicio": {
-    titulo: "Redação do ENEM: inclusão digital da população idosa",
-    genero: "Texto dissertativo-argumentativo · em português",
-    consigna: "Tema: «Desafios para a inclusão digital da população idosa no Brasil». No ENEM, a redação é um texto dissertativo-argumentativo escrito em português. Escribe tu texto en portugués, como se exige en el ENEM: presenta una tesis clara, desarrolla al menos dos argumentos con ejemplos y termina con una propuesta de intervención que respete los derechos humanos. En el examen se pide una extensión de 7 a 30 líneas; aquí puedes practicar con 230 a 400 palabras.",
-    minPalabras: 230,
-    maxPalabras: 400,
-    tiempoSugerido: "60 minutos",
-    recomendaciones: [
-      "Estructura: introducción con tesis, dos párrafos de desarrollo con argumentos y ejemplos, y conclusión con una propuesta de intervención.",
-      "En la propuesta indica agente (quién), acción (qué), medio (cómo) y finalidad (para qué), siempre respetando los derechos humanos.",
-      "Usa conectores para enlazar párrafos e ideas («além disso», «portanto», «no entanto», «dessa forma»).",
-      "Evita repetir palabras: usa sinónimos y expresiones variadas.",
-      "Revisa la norma culta, la ortografía y la puntuación en portugués."
-    ],
-    criterios: [
-      {
-        id: "norma-culta",
-        texto: "Cumplo la norma culta del portugués (ortografía, concordancia, puntuación y registro formal).",
-        ayuda: "Competência 1 do ENEM: demonstrar domínio da modalidade escrita formal da língua portuguesa."
-      },
-      {
-        id: "tema-tipo",
-        texto: "Abordo el tema completo sin salirme de él y escribo un texto disertativo-argumentativo.",
-        ayuda: "Competência 2: compreender o tema e não fugir do tipo textual exigido."
-      },
-      {
-        id: "argumentacion",
-        texto: "Presento una tesis clara y la sostengo con argumentos, datos o ejemplos bien desarrollados.",
-        ayuda: "Competência 3: selecionar, relacionar e organizar informações em defesa de um ponto de vista."
-      },
-      {
-        id: "cohesion",
-        texto: "Uso conectores y recursos de cohesión para que los párrafos y las ideas estén bien enlazados.",
-        ayuda: "Competência 4: demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
-      },
-      {
-        id: "intervencion",
-        texto: "Incluyo una propuesta de intervención concreta, detallada y respetuosa de los derechos humanos.",
-        ayuda: "Competência 5: elaborar proposta de intervenção para o problema abordado."
-      }
-    ]
-  }
 };

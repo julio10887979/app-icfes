@@ -9,11 +9,11 @@
    IMPORTANTE:
    Cada vez que cambies las preguntas, el catálogo o cualquier
    archivo de la app, sube el número de VERSION (por ejemplo de
-   preparat-v1 a preparat-v2). Así los celulares descargan la
+   preparat-v2 a preparat-v3). Así los celulares descargan la
    versión nueva.
    ============================================================ */
 
-const VERSION = "preparat-v2";
+const VERSION = "preparat-v3";
 
 const ARCHIVOS = [
   "./",
@@ -36,7 +36,13 @@ self.addEventListener("install", function (evento) {
     caches
       .open(VERSION)
       .then(function (cache) {
-        return cache.addAll(ARCHIVOS);
+        // cache: "reload" obliga a bajar los archivos frescos del servidor
+        // y no reutilizar copias viejas del caché del navegador.
+        return cache.addAll(
+          ARCHIVOS.map(function (archivo) {
+            return new Request(archivo, { cache: "reload" });
+          })
+        );
       })
       .then(function () {
         return self.skipWaiting();

@@ -65,17 +65,8 @@
     return banco && typeof banco === "object" && !Array.isArray(banco) ? banco : {};
   }
 
-  function ejerciciosEscritura() {
-    const ejercicios = typeof EJERCICIOS_ESCRITURA !== "undefined" ? EJERCICIOS_ESCRITURA : null;
-    return ejercicios && typeof ejercicios === "object" && !Array.isArray(ejercicios) ? ejercicios : {};
-  }
-
   function claveBanco(paisId, pruebaId, areaId) {
     return [paisId, pruebaId, areaId].join("/");
-  }
-
-  function claveEjercicio(paisId, pruebaId, areaId, temaId) {
-    return [paisId, pruebaId, areaId, temaId].join("/");
   }
 
   function buscarPais(paisId) {
@@ -128,32 +119,12 @@
     });
   }
 
-  function ejercicioDeTema(paisId, pruebaId, areaId, temaId) {
-    if (!paisId || !pruebaId || !areaId || !temaId) return null;
-    const ejercicio = ejerciciosEscritura()[claveEjercicio(paisId, pruebaId, areaId, temaId)];
-    return ejercicio && typeof ejercicio === "object" && !Array.isArray(ejercicio) ? ejercicio : null;
-  }
-
-  function temasConEjercicio(paisId, pruebaId, areaId) {
-    const pais = buscarPais(paisId);
-    const prueba = buscarPrueba(pais, pruebaId);
-    return temasDeArea(pais, prueba, areaId).filter(function (tema) {
-      return tema && ejercicioDeTema(paisId, pruebaId, areaId, tema.id);
-    });
-  }
-
   function temaTieneContenido(paisId, pruebaId, areaId, temaId) {
-    return preguntasDeTema(paisId, pruebaId, areaId, temaId).length > 0 ||
-      Boolean(ejercicioDeTema(paisId, pruebaId, areaId, temaId));
+    return preguntasDeTema(paisId, pruebaId, areaId, temaId).length > 0;
   }
 
   function areaTieneContenido(paisId, pruebaId, areaId) {
-    return preguntasDe(paisId, pruebaId, areaId).length > 0 || temasConEjercicio(paisId, pruebaId, areaId).length > 0;
-  }
-
-  function areaEsDeEscritura(pais, prueba, areaId) {
-    const area = datosArea(pais, prueba, areaId);
-    return Boolean(area && area.tipo === "escritura");
+    return preguntasDe(paisId, pruebaId, areaId).length > 0;
   }
 
   function pruebaDisponible(pais, prueba) {
@@ -189,7 +160,6 @@
     pruebas: $("pantalla-pruebas"),
     areas: $("pantalla-areas"),
     temas: $("pantalla-temas"),
-    escritura: $("pantalla-escritura"),
     practica: $("pantalla-practica"),
     resultado: $("pantalla-resultado")
   };
@@ -217,33 +187,6 @@
     listaPruebas: $("lista-pruebas"),
     listaAreas: $("lista-areas"),
     listaTemas: $("lista-temas"),
-
-    // Escritura
-    btnAtrasEscritura: $("btn-atras-escritura"),
-    contextoEscritura: $("contexto-escritura"),
-    etiquetaEscritura: $("etiqueta-escritura"),
-    generoEscritura: $("genero-escritura"),
-    tituloEscritura: $("titulo-escritura"),
-    datosEscritura: $("datos-escritura"),
-    consignaEscritura: $("consigna-escritura"),
-    recomendacionesEscritura: $("recomendaciones-escritura"),
-    bloqueEditor: $("bloque-editor"),
-    textoEscritura: $("texto-escritura"),
-    contadorPalabras: $("contador-palabras"),
-    avisoEscritura: $("aviso-escritura"),
-    btnAutoevaluar: $("btn-autoevaluar"),
-    btnBorrarBorrador: $("btn-borrar-borrador"),
-    bloqueAutoevaluacion: $("bloque-autoevaluacion"),
-    tituloAutoevaluacion: $("titulo-autoevaluacion"),
-    textoFinalEscritura: $("texto-final-escritura"),
-    listaCriterios: $("lista-criterios"),
-    criteriosMarcados: $("criterios-marcados"),
-    criteriosTotal: $("criterios-total"),
-    barraCriterios: $("barra-criterios"),
-    progresoCriterios: $("progreso-criterios"),
-    mensajeAutoevaluacion: $("mensaje-autoevaluacion"),
-    btnVolverEditar: $("btn-volver-editar"),
-    btnEscrituraTemas: $("btn-escritura-temas"),
 
     // Práctica
     btnSalir: $("btn-salir"),
@@ -299,7 +242,6 @@
   }
 
   let estado = estadoVacio();
-  let escrituraActual = null;
   let eventoInstalacion = null;
 
   function paisActual() {
@@ -451,9 +393,6 @@
           }
           idsAreasPrueba[areaEntrada.id] = true;
 
-          if (areaEntrada.tipo !== undefined && areaEntrada.tipo !== "escritura") {
-            problemas.push(refAN + " en datos.js: el campo tipo solo puede ser \"escritura\" (o quitarse si es un área normal).");
-          }
           if (hayAreas && !areas[areaEntrada.id]) {
             problemas.push(refAN + " en datos.js: el área «" + areaEntrada.id + "» no existe en AREAS.");
           }
@@ -530,15 +469,14 @@
       problemas.push(ref + ": falta el texto de «pregunta».");
     }
 
-    if (!Array.isArray(p.opciones) || (p.opciones.length !== 4 && p.opciones.length !== 3)) {
-      problemas.push(ref + ": «opciones» debe tener 3 o 4 respuestas (4 en la mayoría de las pruebas; 3 en EXANI-II).");
+    if (!Array.isArray(p.opciones) || p.opciones.length !== 4) {
+      problemas.push(ref + ": «opciones» debe tener 4 respuestas (A, B, C y D).");
     } else if (p.opciones.some(function (o) { return typeof o !== "string" || o.trim() === ""; })) {
       problemas.push(ref + ": alguna de las opciones está vacía.");
     }
 
-    const maxCorrecta = Array.isArray(p.opciones) ? p.opciones.length - 1 : 3;
-    if (!Number.isInteger(p.correcta) || p.correcta < 0 || p.correcta > maxCorrecta || p.correcta > 3) {
-      problemas.push(ref + ": «correcta» debe ser 0 (A), 1 (B), 2 (C) o 3 (D), según la cantidad de opciones.");
+    if (!Number.isInteger(p.correcta) || p.correcta < 0 || p.correcta > 3) {
+      problemas.push(ref + ": «correcta» debe ser 0 (A), 1 (B), 2 (C) o 3 (D).");
     }
 
     if (typeof p.explicacion !== "string" || p.explicacion.trim() === "") {
@@ -598,13 +536,6 @@
         return;
       }
 
-      if (areaEntrada.tipo === "escritura") {
-        problemas.push(
-          "En preguntas.js hay preguntas para «" + etiquetaClave(clave) + "», pero es un área de escritura. Su ejercicio va en EJERCICIOS_ESCRITURA, no en BANCO_PREGUNTAS."
-        );
-        return;
-      }
-
       if (!Array.isArray(lista)) {
         problemas.push("En preguntas.js, lo que está después de «" + clave + "» debe ser una lista entre corchetes [ ].");
         return;
@@ -628,134 +559,8 @@
     return problemas;
   }
 
-  function validarEjercicios() {
-    const problemas = [];
-
-    if (typeof EJERCICIOS_ESCRITURA === "undefined") return problemas;
-    if (!EJERCICIOS_ESCRITURA || typeof EJERCICIOS_ESCRITURA !== "object" || Array.isArray(EJERCICIOS_ESCRITURA)) {
-      return ["EJERCICIOS_ESCRITURA en preguntas.js debe ser un objeto con los ejercicios de escritura."];
-    }
-
-    Object.keys(EJERCICIOS_ESCRITURA).forEach(function (clave) {
-      const partes = clave.split("/");
-      if (partes.length !== 4 || partes.some(function (parte) { return parte === ""; })) {
-        problemas.push(
-          "La clave «" + clave + "» en EJERCICIOS_ESCRITURA debe tener la forma pais/prueba/area/tema (por ejemplo: colombia/sabertyt/comunicacion-escrita/ejercicio)."
-        );
-        return;
-      }
-
-      const pais = buscarPais(partes[0]);
-      const prueba = buscarPrueba(pais, partes[1]);
-      if (!pais || !prueba) {
-        problemas.push("En EJERCICIOS_ESCRITURA hay un ejercicio para «" + clave + "», pero ese país o esa prueba no existe en datos.js.");
-        return;
-      }
-
-      const areaEntrada = datosArea(pais, prueba, partes[2]);
-      if (!areaEntrada) {
-        problemas.push(
-          "El área «" + partes[2] + "» tiene un ejercicio de escritura, pero no está en la lista de áreas de «" + pais.nombre + " · " + prueba.nombre + "» en datos.js."
-        );
-        return;
-      }
-
-      if (areaEntrada.tipo !== "escritura") {
-        problemas.push(
-          "El área «" + partes[2] + "» de «" + pais.nombre + " · " + prueba.nombre + "» tiene un ejercicio de escritura, pero en datos.js debe marcarse con tipo: \"escritura\"."
-        );
-        return;
-      }
-
-      const temasArea = Array.isArray(areaEntrada.temas) ? areaEntrada.temas : [];
-      if (!temasArea.some(function (tema) { return tema && tema.id === partes[3]; })) {
-        problemas.push("El tema «" + partes[3] + "» del ejercicio de escritura «" + clave + "» no está en la lista de temas de esa área en datos.js.");
-        return;
-      }
-
-      const ejercicio = EJERCICIOS_ESCRITURA[clave];
-      const ref = "Ejercicio de escritura «" + clave + "»";
-
-      if (!ejercicio || typeof ejercicio !== "object" || Array.isArray(ejercicio)) {
-        problemas.push(ref + " en preguntas.js: no tiene el formato correcto.");
-        return;
-      }
-      if (typeof ejercicio.titulo !== "string" || ejercicio.titulo.trim() === "") {
-        problemas.push(ref + ": falta el campo «titulo».");
-      }
-      if (typeof ejercicio.consigna !== "string" || ejercicio.consigna.trim() === "") {
-        problemas.push(ref + ": falta el campo «consigna».");
-      }
-      if (ejercicio.genero !== undefined && (typeof ejercicio.genero !== "string" || ejercicio.genero.trim() === "")) {
-        problemas.push(ref + ": el campo «genero» está vacío (bórralo si no quieres mostrar el género textual).");
-      }
-      if (!Number.isInteger(ejercicio.minPalabras) || ejercicio.minPalabras < 1) {
-        problemas.push(ref + ": «minPalabras» debe ser un número entero mayor que 0.");
-      }
-      if (!Number.isInteger(ejercicio.maxPalabras) || ejercicio.maxPalabras < ejercicio.minPalabras) {
-        problemas.push(ref + ": «maxPalabras» debe ser un número entero mayor o igual que minPalabras.");
-      }
-      if (ejercicio.recomendaciones !== undefined) {
-        const recomendacionesValidas =
-          Array.isArray(ejercicio.recomendaciones) &&
-          ejercicio.recomendaciones.length > 0 &&
-          ejercicio.recomendaciones.every(function (r) { return typeof r === "string" && r.trim() !== ""; });
-        if (!recomendacionesValidas) {
-          problemas.push(ref + ": «recomendaciones» debe ser una lista de textos no vacíos.");
-        }
-      }
-
-      if (!Array.isArray(ejercicio.criterios) || ejercicio.criterios.length < 3) {
-        problemas.push(ref + ": «criterios» debe ser una lista con al menos 3 criterios de autoevaluación.");
-      } else {
-        const idsCriterios = {};
-        ejercicio.criterios.forEach(function (criterio, i) {
-          const refC = ref + ", criterio " + (i + 1);
-          if (!criterio || typeof criterio !== "object" || Array.isArray(criterio)) {
-            problemas.push(refC + ": debe tener la forma { id: \"...\", texto: \"...\" }.");
-            return;
-          }
-          if (typeof criterio.id !== "string" || criterio.id.trim() === "") {
-            problemas.push(refC + ": falta el campo id.");
-          } else if (idsCriterios[criterio.id]) {
-            problemas.push(refC + ": el id «" + criterio.id + "» está repetido.");
-          }
-          idsCriterios[criterio.id] = true;
-          if (typeof criterio.texto !== "string" || criterio.texto.trim() === "") {
-            problemas.push(refC + ": falta el campo texto.");
-          }
-          if (criterio.ayuda !== undefined && (typeof criterio.ayuda !== "string" || criterio.ayuda.trim() === "")) {
-            problemas.push(refC + ": el campo ayuda está vacío (bórralo si el criterio no necesita explicación).");
-          }
-        });
-      }
-    });
-
-    // Todos los temas de un área de escritura deben tener su ejercicio.
-    catalogo().forEach(function (pais) {
-      if (!pais || !Array.isArray(pais.pruebas)) return;
-      pais.pruebas.forEach(function (prueba) {
-        listaAreasPrueba(prueba).forEach(function (area) {
-          if (area.tipo !== "escritura") return;
-          const temasArea = Array.isArray(area.temas) ? area.temas : [];
-          temasArea.forEach(function (tema) {
-            if (!tema || !tema.id) return;
-            const clave = claveEjercicio(pais.id, prueba.id, area.id, tema.id);
-            if (!EJERCICIOS_ESCRITURA[clave]) {
-              problemas.push(
-                "Falta el ejercicio de escritura para «" + pais.nombre + " · " + prueba.nombre + " · " + nombreArea(area.id) + " · " + (tema.nombre || tema.id) + "» en EJERCICIOS_ESCRITURA (clave " + clave + ")."
-              );
-            }
-          });
-        });
-      });
-    });
-
-    return problemas;
-  }
-
   function validarTodo() {
-    return validarCatalogo().concat(validarBanco(), validarEjercicios());
+    return validarCatalogo().concat(validarBanco());
   }
 
   function mostrarAviso(tituloTexto, problemas) {
@@ -916,17 +721,9 @@
         const totalPreguntas = conContenido.reduce(function (suma, area) {
           return suma + preguntasDe(pais.id, prueba.id, area.id).length;
         }, 0);
-        const totalEscrituras = conContenido.reduce(function (suma, area) {
-          return suma + temasConEjercicio(pais.id, prueba.id, area.id).length;
-        }, 0);
-        const partes = [
-          totalAreas + (totalAreas === 1 ? " área" : " áreas"),
-          totalPreguntas + (totalPreguntas === 1 ? " pregunta" : " preguntas")
-        ];
-        if (totalEscrituras > 0) {
-          partes.push(totalEscrituras + (totalEscrituras === 1 ? " ejercicio de escritura" : " ejercicios de escritura"));
-        }
-        detalle = partes.join(" · ");
+        detalle =
+          totalAreas + (totalAreas === 1 ? " área" : " áreas") + " · " +
+          totalPreguntas + (totalPreguntas === 1 ? " pregunta" : " preguntas");
       } else if (totalAreas > 0) {
         detalle = totalAreas + (totalAreas === 1 ? " área" : " áreas") + " · sin contenido todavía";
       } else {
@@ -971,15 +768,10 @@
       if (!datos) return;
 
       const preguntas = preguntasDe(pais.id, prueba.id, entrada.id);
-      const ejercicios = temasConEjercicio(pais.id, prueba.id, entrada.id).length;
-      const disponible = preguntas.length > 0 || ejercicios > 0;
+      const disponible = preguntas.length > 0;
       let detalle = "";
 
-      if (disponible && entrada.tipo === "escritura") {
-        detalle =
-          ejercicios + (ejercicios === 1 ? " ejercicio de escritura" : " ejercicios de escritura") +
-          " · autoevaluación";
-      } else if (disponible) {
+      if (disponible) {
         const temas = temasDeArea(pais, prueba, entrada.id);
         detalle =
           preguntas.length + (preguntas.length === 1 ? " pregunta" : " preguntas") + " · " +
@@ -1027,40 +819,10 @@
     const preguntas = preguntasActuales();
     const temas = temasActuales();
     const total = preguntas.length;
-    const esEscritura = areaEsDeEscritura(pais, prueba, estado.areaId);
 
-    el.tituloTemas.textContent = esEscritura ? "¿Qué quieres escribir?" : "¿Qué tema quieres practicar?";
+    el.tituloTemas.textContent = "¿Qué tema quieres practicar?";
     if (el.ayudaTemas) {
-      el.ayudaTemas.textContent = esEscritura
-        ? "Elige un ejercicio de escritura. Escribirás tu texto y después lo revisarás con una lista de autoevaluación."
-        : "Elige un tema para responder solo sus preguntas, o «Practicar todo» para responder todas las preguntas del área.";
-    }
-
-    if (esEscritura) {
-      temas.forEach(function (tema) {
-        if (!tema || typeof tema !== "object") return;
-
-        const ejercicio = ejercicioDeTema(estado.paisId, estado.pruebaId, estado.areaId, tema.id);
-        let detalle = "";
-        if (ejercicio) {
-          detalle = "Consigna y autoevaluación · " + ejercicio.minPalabras + " a " + ejercicio.maxPalabras + " palabras";
-          const clave = claveEjercicio(estado.paisId, estado.pruebaId, estado.areaId, tema.id);
-          if (leerBorrador(clave) !== "") detalle += " · borrador guardado";
-        }
-
-        el.listaTemas.appendChild(
-          crearTarjetaOpcion({
-            id: tema.id,
-            sigla: "✎",
-            nombre: tema.nombre || tema.id,
-            detalle: detalle,
-            disponible: Boolean(ejercicio),
-            destacada: Boolean(ejercicio),
-            alElegir: function () { abrirEscritura(tema.id); }
-          })
-        );
-      });
-      return;
+      el.ayudaTemas.textContent = "Elige un tema para responder solo sus preguntas, o «Practicar todo» para responder todas las preguntas del área.";
     }
 
     // Primera opción: practicar todas las preguntas del área.
@@ -1179,7 +941,6 @@
   function irATemas() {
     estado.temaId = null;
     estado.ronda = null;
-    escrituraActual = null;
 
     const pais = paisActual();
     const prueba = pruebaActual();
@@ -1191,243 +952,6 @@
     pintarTemas();
     mostrarPantalla("temas");
     enfocar("titulo-temas");
-  }
-
-  // ---------- Escritura: ejercicio, borrador y lista de autoevaluación ----------
-
-  const PREFIJO_BORRADOR = "preparaT:borrador:";
-  const MINIMO_PALABRAS_PARA_AUTOEVALUAR = 20;
-
-  function claveBorrador(clave) {
-    return PREFIJO_BORRADOR + clave;
-  }
-
-  function leerBorrador(clave) {
-    try {
-      return window.localStorage.getItem(claveBorrador(clave)) || "";
-    } catch (error) {
-      return "";
-    }
-  }
-
-  function guardarBorrador() {
-    if (!escrituraActual) return;
-    try {
-      const texto = el.textoEscritura.value;
-      const clave = claveBorrador(escrituraActual.clave);
-      if (texto.trim() === "") window.localStorage.removeItem(clave);
-      else window.localStorage.setItem(clave, texto);
-    } catch (error) {
-      // Si el navegador no permite guardar, el ejercicio sigue funcionando.
-    }
-  }
-
-  function borrarBorrador() {
-    if (!escrituraActual) return;
-    try {
-      window.localStorage.removeItem(claveBorrador(escrituraActual.clave));
-    } catch (error) {
-      // Sin problema: el borrador no estaba guardado.
-    }
-  }
-
-  function contarPalabras(texto) {
-    const limpio = String(texto || "").trim();
-    if (limpio === "") return 0;
-    return limpio.split(/\s+/).filter(Boolean).length;
-  }
-
-  function abrirEscritura(temaId) {
-    const pais = paisActual();
-    const prueba = pruebaActual();
-    if (!datosArea(pais, prueba, estado.areaId)) return;
-    const ejercicio = ejercicioDeTema(estado.paisId, estado.pruebaId, estado.areaId, temaId);
-    if (!ejercicio) return;
-
-    estado.temaId = temaId;
-    estado.ronda = null;
-    escrituraActual = {
-      clave: claveEjercicio(estado.paisId, estado.pruebaId, estado.areaId, temaId),
-      temaId: temaId,
-      ejercicio: ejercicio
-    };
-    pintarEscritura();
-    mostrarPantalla("escritura");
-    enfocar("titulo-escritura");
-  }
-
-  function pintarEscritura() {
-    if (!escrituraActual) return;
-    const ejercicio = escrituraActual.ejercicio;
-
-    el.contextoEscritura.textContent = textoContexto();
-    el.etiquetaEscritura.textContent = "Escritura";
-    if (ejercicio.genero) {
-      el.generoEscritura.textContent = ejercicio.genero;
-      el.generoEscritura.classList.remove("oculto");
-    } else {
-      el.generoEscritura.classList.add("oculto");
-    }
-    el.tituloEscritura.textContent = ejercicio.titulo;
-    el.datosEscritura.textContent =
-      "Extensión sugerida: " + ejercicio.minPalabras + " a " + ejercicio.maxPalabras + " palabras" +
-      (ejercicio.tiempoSugerido ? " · Tiempo sugerido: " + ejercicio.tiempoSugerido : "");
-    el.consignaEscritura.textContent = ejercicio.consigna;
-
-    el.recomendacionesEscritura.replaceChildren();
-    (Array.isArray(ejercicio.recomendaciones) ? ejercicio.recomendaciones : []).forEach(function (texto) {
-      el.recomendacionesEscritura.appendChild(crear("li", "", texto));
-    });
-
-    el.textoEscritura.value = leerBorrador(escrituraActual.clave);
-    el.textoEscritura.placeholder =
-      "Escribe aquí tu texto (mínimo sugerido: " + ejercicio.minPalabras + " palabras). Se guarda automáticamente en este dispositivo.";
-
-    el.listaCriterios.replaceChildren();
-    el.textoFinalEscritura.textContent = "";
-    el.bloqueAutoevaluacion.classList.add("oculto");
-    el.bloqueEditor.classList.remove("oculto");
-    ocultarAvisoEscritura();
-    actualizarContadorEscritura();
-  }
-
-  function actualizarContadorEscritura() {
-    if (!escrituraActual) return;
-    const ejercicio = escrituraActual.ejercicio;
-    const palabras = contarPalabras(el.textoEscritura.value);
-    const min = ejercicio.minPalabras;
-    const max = ejercicio.maxPalabras;
-    const etiquetaPalabras = palabras === 1 ? "palabra" : "palabras";
-    let texto = palabras + " " + etiquetaPalabras + " · Mínimo sugerido: " + min;
-    let estado = "";
-
-    if (palabras < MINIMO_PALABRAS_PARA_AUTOEVALUAR) {
-      texto = palabras + " " + etiquetaPalabras + " · Escribe al menos " + MINIMO_PALABRAS_PARA_AUTOEVALUAR + " palabras para autoevaluar";
-      estado = "corto";
-    } else if (palabras < min) {
-      texto += " · Te " + (min - palabras === 1 ? "falta 1 palabra" : "faltan " + (min - palabras) + " palabras") + " para el mínimo";
-      estado = "corto";
-    } else if (palabras > max) {
-      texto = palabras + " " + etiquetaPalabras + " · Te pasaste del máximo sugerido (" + max + ") por " + (palabras - max);
-      estado = "largo";
-    } else {
-      texto += " a " + max + " · Buen largo";
-      estado = "bien";
-    }
-
-    el.contadorPalabras.textContent = texto;
-    el.contadorPalabras.className = "contador-palabras" + (estado ? " contador-" + estado : "");
-    el.btnAutoevaluar.disabled = palabras < MINIMO_PALABRAS_PARA_AUTOEVALUAR;
-  }
-
-  function mostrarAvisoEscritura(texto) {
-    el.avisoEscritura.textContent = texto;
-    el.avisoEscritura.classList.remove("oculto");
-  }
-
-  function ocultarAvisoEscritura() {
-    el.avisoEscritura.textContent = "";
-    el.avisoEscritura.classList.add("oculto");
-  }
-
-  function evaluarEscritura() {
-    if (!escrituraActual) return;
-    const texto = el.textoEscritura.value.trim();
-    const palabras = contarPalabras(texto);
-    if (palabras < MINIMO_PALABRAS_PARA_AUTOEVALUAR) {
-      mostrarAvisoEscritura("Escribe al menos " + MINIMO_PALABRAS_PARA_AUTOEVALUAR + " palabras para autoevaluar tu texto.");
-      return;
-    }
-
-    ocultarAvisoEscritura();
-    guardarBorrador();
-    el.textoFinalEscritura.textContent = texto;
-
-    el.listaCriterios.replaceChildren();
-    const criterios = Array.isArray(escrituraActual.ejercicio.criterios) ? escrituraActual.ejercicio.criterios : [];
-    criterios.forEach(function (criterio) {
-      const etiqueta = crear("label", "criterio");
-      etiqueta.htmlFor = "criterio-" + criterio.id;
-
-      const casilla = document.createElement("input");
-      casilla.type = "checkbox";
-      casilla.id = "criterio-" + criterio.id;
-      casilla.name = "criterio-autoevaluacion";
-      casilla.value = criterio.id;
-      casilla.className = "criterio-casilla";
-      casilla.addEventListener("change", actualizarResumenAutoevaluacion);
-
-      const bloque = crear("span", "criterio-bloque");
-      bloque.appendChild(crear("span", "criterio-texto", criterio.texto));
-      if (criterio.ayuda) bloque.appendChild(crear("span", "criterio-ayuda", criterio.ayuda));
-
-      etiqueta.append(casilla, bloque);
-      el.listaCriterios.appendChild(etiqueta);
-    });
-
-    el.criteriosTotal.textContent = String(criterios.length);
-    el.barraCriterios.setAttribute("aria-valuemax", String(criterios.length));
-    actualizarResumenAutoevaluacion();
-
-    el.bloqueEditor.classList.add("oculto");
-    el.bloqueAutoevaluacion.classList.remove("oculto");
-    el.bloqueAutoevaluacion.scrollIntoView({
-      behavior: PREFIERE_MENOS_MOVIMIENTO ? "auto" : "smooth",
-      block: "start"
-    });
-    el.tituloAutoevaluacion.focus({ preventScroll: true });
-  }
-
-  function actualizarResumenAutoevaluacion() {
-    if (!escrituraActual) return;
-    const criterios = Array.isArray(escrituraActual.ejercicio.criterios) ? escrituraActual.ejercicio.criterios : [];
-    const total = criterios.length;
-    const marcados = el.listaCriterios.querySelectorAll('input[type="checkbox"]:checked').length;
-    const porcentaje = total > 0 ? Math.round((marcados / total) * 100) : 0;
-
-    el.criteriosMarcados.textContent = String(marcados);
-    el.criteriosTotal.textContent = String(total);
-    el.progresoCriterios.style.width = porcentaje + "%";
-    el.barraCriterios.setAttribute("aria-valuemax", String(total));
-    el.barraCriterios.setAttribute("aria-valuenow", String(marcados));
-
-    if (total > 0 && marcados === total) {
-      el.mensajeAutoevaluacion.textContent = "¡Muy bien! Cumples todos los criterios de la lista. Revisa una última vez tu ortografía y entrega con confianza.";
-    } else if (marcados === 0) {
-      el.mensajeAutoevaluacion.textContent = "Marca los criterios que ya cumples. Si alguno todavía no lo cumples, vuelve a tu texto y mejóralo antes de terminar.";
-    } else {
-      const faltan = total - marcados;
-      el.mensajeAutoevaluacion.textContent =
-        "Te " + (faltan === 1 ? "falta 1 criterio" : "faltan " + faltan + " criterios") +
-        " por revisar. Puedes volver a tu texto para mejorarlo.";
-    }
-  }
-
-  function volverEditarEscritura() {
-    if (!escrituraActual) return;
-    el.bloqueAutoevaluacion.classList.add("oculto");
-    el.bloqueEditor.classList.remove("oculto");
-    actualizarContadorEscritura();
-    el.bloqueEditor.scrollIntoView({
-      behavior: PREFIERE_MENOS_MOVIMIENTO ? "auto" : "smooth",
-      block: "start"
-    });
-    el.textoEscritura.focus({ preventScroll: true });
-  }
-
-  function borrarTextoEscritura() {
-    if (!escrituraActual) return;
-    if (
-      el.textoEscritura.value.trim() !== "" &&
-      !window.confirm("¿Quieres borrar el texto que escribiste? Esta acción no se puede deshacer.")
-    ) {
-      return;
-    }
-    el.textoEscritura.value = "";
-    borrarBorrador();
-    ocultarAvisoEscritura();
-    actualizarContadorEscritura();
-    el.textoEscritura.focus();
   }
 
   // ---------- Práctica: iniciar ronda y pintar cada pregunta ----------
@@ -1969,18 +1493,6 @@
     el.btnAtrasTemas.addEventListener("click", irAAreas);
     el.btnAtrasResultado.addEventListener("click", irATemas);
     el.btnInicio.addEventListener("click", irAInicio);
-
-    // Escritura
-    el.btnAtrasEscritura.addEventListener("click", irATemas);
-    el.btnEscrituraTemas.addEventListener("click", irATemas);
-    el.btnVolverEditar.addEventListener("click", volverEditarEscritura);
-    el.btnBorrarBorrador.addEventListener("click", borrarTextoEscritura);
-    el.btnAutoevaluar.addEventListener("click", evaluarEscritura);
-    el.textoEscritura.addEventListener("input", function () {
-      guardarBorrador();
-      ocultarAvisoEscritura();
-      actualizarContadorEscritura();
-    });
 
     // Práctica
     el.btnComprobar.addEventListener("click", function () {

@@ -12,25 +12,24 @@
         "temas" (los subtemas que se pueden practicar).
 
    Las preguntas van aparte, en el archivo preguntas.js
-   (BANCO_PREGUNTAS). Los ejercicios de escritura también van en
-   preguntas.js (EJERCICIOS_ESCRITURA).
+   (BANCO_PREGUNTAS). Todas son de selección múltiple con única
+   respuesta y tienen 4 opciones (A, B, C y D).
 
    ¿CÓMO SE DESBLOQUEA UNA OPCIÓN?
    --------------------------------
    La app revisa sola cuántas preguntas hay para cada opción:
 
      - Un TEMA se desbloquea si al menos 1 pregunta de esa área
-       tiene ese tema (campo "tema" en preguntas.js) o si el tema
-       tiene un ejercicio de escritura en EJERCICIOS_ESCRITURA.
+       tiene ese tema (campo "tema" en preguntas.js).
      - Un ÁREA se desbloquea si al menos uno de sus temas tiene
-       preguntas o un ejercicio de escritura.
-     - Una PRUEBA se desbloquea si al menos un área tiene contenido.
-     - Un PAÍS se desbloquea si al menos una prueba tiene contenido.
+       preguntas.
+     - Una PRUEBA se desbloquea si al menos un área tiene preguntas.
+     - Un PAÍS se desbloquea si al menos una prueba tiene preguntas.
 
    Lo que no tenga contenido aparece con el aviso "Próximamente"
    y no se puede abrir.
 
-   AHORA MISMO (edición preparat-v2):
+   AHORA MISMO (edición preparat-v3):
    ---------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -40,11 +39,8 @@
    - España: PAU.
    - Estados Unidos: SAT.
 
-   Las áreas de escritura (Comunicación Escrita y Redacción) se
-   marcan con "tipo: \"escritura\"" y no llevan preguntas de
-   selección múltiple: llevan un ejercicio de escritura con su
-   lista de autoevaluación (ver EJERCICIOS_ESCRITURA en
-   preguntas.js).
+   No hay áreas ni ejercicios de escritura: todas las áreas tienen
+   preguntas de selección múltiple.
 
    CÓMO AGREGAR UN TEMA NUEVO
    --------------------------
@@ -69,19 +65,8 @@
           ]
         },
 
-      Si es un área de escritura, agrega "tipo: \"escritura\"":
-
-        {
-          id: "comunicacion-escrita",
-          tipo: "escritura",
-          temas: [ { id: "ejercicio", nombre: "Ejercicio de escritura" } ]
-        }
-
    3. Crea las preguntas en preguntas.js con la clave
       "paisId/pruebaId/areaId" y el "tema" de cada pregunta.
-      Si es un área de escritura, crea el ejercicio en
-      EJERCICIOS_ESCRITURA con la clave
-      "paisId/pruebaId/areaId/temaId".
 
    CÓMO AGREGAR UNA PRUEBA O UN PAÍS NUEVO
    ---------------------------------------
@@ -102,12 +87,15 @@ const AREAS = {
   lenguaje: { nombre: "Lenguaje", sigla: "L" },
   matematicas: { nombre: "Matemáticas", sigla: "M" },
   "ciencias-naturales": { nombre: "Ciencias Naturales", sigla: "CN" },
+  biologia: { nombre: "Biología", sigla: "BIO" },
+  fisica: { nombre: "Física", sigla: "FIS" },
+  quimica: { nombre: "Química", sigla: "QUI" },
+  "ciencia-tecnologia-sociedad": { nombre: "Ciencia, Tecnología y Sociedad", sigla: "CTS" },
   "competencias-ciudadanas": { nombre: "Competencias Ciudadanas", sigla: "CC" },
   "lectura-critica": { nombre: "Lectura Crítica", sigla: "LC" },
   "sociales-ciudadanas": { nombre: "Sociales y Ciudadanas", sigla: "SC" },
   ingles: { nombre: "Inglés", sigla: "ING" },
   "razonamiento-cuantitativo": { nombre: "Razonamiento Cuantitativo", sigla: "RC" },
-  "comunicacion-escrita": { nombre: "Comunicación Escrita", sigla: "CE" },
 
   "competencia-lectora": { nombre: "Competencia Lectora", sigla: "CL" },
   matematica1: { nombre: "Matemática 1", sigla: "M1" },
@@ -122,7 +110,6 @@ const AREAS = {
   lenguajes: { nombre: "Lenguajes", sigla: "LEN" },
   "ciencias-humanas": { nombre: "Ciencias Humanas", sigla: "CH" },
   "ciencias-naturaleza": { nombre: "Ciencias de la Naturaleza", sigla: "CN" },
-  redaccion: { nombre: "Redacción", sigla: "RED" },
 
   "lengua-castellana": { nombre: "Lengua Castellana", sigla: "LC" },
   historia: { nombre: "Historia", sigla: "H" },
@@ -273,11 +260,36 @@ const CATALOGO = [
             ]
           },
           {
-            id: "ciencias-naturales",
+            id: "biologia",
             temas: [
-              { id: "biologia", nombre: "Biología" },
-              { id: "fisica", nombre: "Física" },
-              { id: "quimica", nombre: "Química" }
+              { id: "celula", nombre: "Célula" },
+              { id: "genetica", nombre: "Genética" },
+              { id: "evolucion", nombre: "Evolución" },
+              { id: "ecologia", nombre: "Ecología" }
+            ]
+          },
+          {
+            id: "fisica",
+            temas: [
+              { id: "movimiento", nombre: "Movimiento" },
+              { id: "energia", nombre: "Energía" },
+              { id: "ondas", nombre: "Ondas" },
+              { id: "electricidad", nombre: "Electricidad" }
+            ]
+          },
+          {
+            id: "quimica",
+            temas: [
+              { id: "materia", nombre: "Materia" },
+              { id: "atomo", nombre: "Átomo" },
+              { id: "enlaces", nombre: "Enlaces" },
+              { id: "reacciones", nombre: "Reacciones" }
+            ]
+          },
+          {
+            id: "ciencia-tecnologia-sociedad",
+            temas: [
+              { id: "cts", nombre: "Ciencia, Tecnología y Sociedad" }
             ]
           },
           {
@@ -320,13 +332,6 @@ const CATALOGO = [
             ]
           },
           {
-            id: "comunicacion-escrita",
-            tipo: "escritura",
-            temas: [
-              { id: "ejercicio", nombre: "Ejercicio de escritura" }
-            ]
-          },
-          {
             id: "ingles",
             temas: [
               { id: "vocabulario", nombre: "Vocabulario" },
@@ -363,13 +368,6 @@ const CATALOGO = [
               { id: "convivencia", nombre: "Convivencia y paz" },
               { id: "participacion", nombre: "Participación democrática" },
               { id: "pluralidad", nombre: "Pluralidad y diversidad" }
-            ]
-          },
-          {
-            id: "comunicacion-escrita",
-            tipo: "escritura",
-            temas: [
-              { id: "ejercicio", nombre: "Ejercicio de escritura" }
             ]
           },
           {
@@ -519,13 +517,6 @@ const CATALOGO = [
               { id: "aritmetica", nombre: "Aritmética y proporcionalidad" },
               { id: "funciones", nombre: "Funciones y geometría" },
               { id: "datos", nombre: "Estadística y probabilidad" }
-            ]
-          },
-          {
-            id: "redaccion",
-            tipo: "escritura",
-            temas: [
-              { id: "ejercicio", nombre: "Ejercicio de redacción" }
             ]
           }
         ]
