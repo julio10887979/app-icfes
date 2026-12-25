@@ -1,0 +1,2892 @@
+/* ============================================================
+   BANCO DE PREGUNTAS
+   ============================================================
+
+   Aquí viven las preguntas. Cada lista está guardada bajo una
+   clave con la forma:
+
+        "pais/prueba/area"
+
+   Por ejemplo:
+
+        "colombia/saber11/matematicas"
+
+   Esa clave debe coincidir EXACTAMENTE con los ids que están en
+   datos.js (país, prueba y área). Dentro de cada lista, cada
+   pregunta indica a cuál TEMA del área pertenece con el campo
+   "tema" (el id del tema que está en datos.js).
+
+   CONTENIDO ACTUAL (edición preparat-v2)
+   --------------------------------------
+   - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
+     y Saber Pro.
+   - Chile: PAES. México: EXANI-II. Brasil: ENEM.
+   - España: PAU. Estados Unidos: SAT.
+
+   Cada área de selección múltiple tiene 5 preguntas (Matemáticas
+   de Saber 11 tiene 20), repartidas entre sus temas. Las áreas de
+   escritura (Comunicación Escrita de Saber TyT y Saber Pro, y
+   Redacción del ENEM) no tienen preguntas aquí: su ejercicio y su
+   lista de autoevaluación están más abajo, en EJERCICIOS_ESCRITURA.
+
+   CAMPOS DE CADA PREGUNTA
+   -----------------------
+        tema:        id del tema del área (debe existir en datos.js).
+                     Ejemplos: "algebra", "comprension", "biologia".
+        habilidad:   texto corto que se muestra como etiqueta en la
+                     pregunta (ej: "Porcentajes", "Idea principal").
+        dificultad:  "Fácil", "Medio" o "Difícil".
+        pregunta:    el enunciado de la pregunta.
+        texto:       (OPCIONAL) lectura o texto que acompaña a la
+                     pregunta (para Lectura Crítica o Inglés). Usa
+                     \n para separar párrafos.
+        opciones:    4 respuestas posibles (3 en el EXANI-II, donde
+                     el examen oficial usa A, B y C).
+        correcta:    cuál es la correcta:
+                     0 = A, 1 = B, 2 = C, 3 = D.
+        explicacion: por qué esa es la correcta, paso a paso.
+        tabla:       (OPCIONAL) si la pregunta necesita una tabla,
+                     como una de las preguntas de Matemáticas.
+
+   CÓMO AGREGAR PREGUNTAS A UN ÁREA Y UN TEMA QUE YA EXISTEN
+   ---------------------------------------------------------
+   1. Busca abajo la clave del área (por ejemplo
+      "colombia/saber11/matematicas").
+   2. Copia un bloque completo, desde { hasta }, (incluida la coma).
+   3. Pégalo antes del corchete "]" que cierra esa lista.
+   4. Cambia los textos y escribe en "tema" el id de uno de los
+      temas del área (los ves en datos.js).
+
+   CÓMO AGREGAR UN TEMA NUEVO O DESBLOQUEAR OTRA ÁREA
+   --------------------------------------------------
+   1. En datos.js, agrega el tema a la lista "temas" del área (si
+      el tema todavía no existe). El "id" no debe tener espacios
+      ni tildes.
+   2. En este archivo, agrega las preguntas con ese "tema" dentro
+      de la lista del área. Si el área es nueva, crea una lista
+      nueva antes del último "};" (no olvides la coma después de
+      la lista anterior).
+   3. Guarda y recarga. La app desbloquea sola el tema, el área,
+      la prueba y el país. No hay que tocar app.js ni index.html.
+
+   CONSEJOS
+   --------
+   - Usa comillas dobles " " para abrir y cerrar cada texto.
+   - Si dentro de un texto necesitas comillas, usa « » o ' '.
+   - Cuida las comas: cada campo termina en coma, menos el último.
+   - Después de cambiar este archivo, sube el número de VERSION
+     en sw.js (por ejemplo, de preparat-v1 a preparat-v2) para que
+     los celulares que ya tienen la app descarguen los cambios.
+   - Si te equivocas en algo, la app mostrará un aviso que dice
+     el país, la prueba, el área y el número de la pregunta con
+     el problema.
+   ============================================================ */
+
+const BANCO_PREGUNTAS = {
+  "colombia/saber11/matematicas": [
+    {
+      tema: "algebra",
+      habilidad: "Porcentajes",
+      dificultad: "Fácil",
+      pregunta: "En una tienda, una chaqueta que cuesta $80.000 tiene un descuento del 20 %. ¿Cuánto debe pagar una persona por la chaqueta?",
+      opciones: ["$16.000", "$60.000", "$64.000", "$72.000"],
+      correcta: 2,
+      explicacion: "El 20 % de $80.000 se calcula como 0,20 × 80.000 = $16.000. Ese es el valor del descuento, así que se le resta al precio original: 80.000 − 16.000 = $64.000. Otra forma de verlo es pagar el 80 % del precio: 80.000 × 0,80 = $64.000."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Proporcionalidad",
+      dificultad: "Fácil",
+      pregunta: "Para preparar jugo, una receta usa 3 vasos de agua por cada 2 cucharadas de azúcar. Si se quieren preparar 12 vasos de agua manteniendo la misma proporción, ¿cuántas cucharadas de azúcar se necesitan?",
+      opciones: ["6 cucharadas", "8 cucharadas", "18 cucharadas", "24 cucharadas"],
+      correcta: 1,
+      explicacion: "12 vasos son 4 veces 3 vasos (porque 12 ÷ 3 = 4). Entonces se necesita 4 veces la cantidad de azúcar: 4 × 2 = 8 cucharadas. Es una proporción directa: al multiplicar por 4 los vasos, también se multiplica por 4 el azúcar."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Proporcionalidad inversa",
+      dificultad: "Medio",
+      pregunta: "Cuatro obreros construyen un muro en 12 días. Si todos trabajan al mismo ritmo, ¿cuántos días tardarán seis obreros en construir el mismo muro?",
+      opciones: ["8 días", "18 días", "6 días", "10 días"],
+      correcta: 0,
+      explicacion: "Al haber más obreros, se necesita menos tiempo: es una proporción inversa. El trabajo total equivale a 4 × 12 = 48 jornadas de un solo obrero. Si esas 48 jornadas se reparten entre 6 obreros, cada uno trabaja 48 ÷ 6 = 8 días."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Estadística",
+      dificultad: "Fácil",
+      pregunta: "Las notas de cinco exámenes de Matemáticas fueron 3,0; 4,0; 4,5; 3,5 y 5,0. ¿Cuál es el promedio de las cinco notas?",
+      opciones: ["3,8", "4,0", "4,2", "4,5"],
+      correcta: 1,
+      explicacion: "El promedio se calcula sumando todos los datos y dividiendo entre la cantidad de datos. La suma es 3,0 + 4,0 + 4,5 + 3,5 + 5,0 = 20,0. Como son 5 notas, el promedio es 20,0 ÷ 5 = 4,0."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Estadística",
+      dificultad: "Medio",
+      pregunta: "Las edades de los siete estudiantes de un equipo son 14, 15, 14, 16, 15, 14 y 17 años. ¿Cuál es la mediana de estas edades?",
+      opciones: ["14 años", "15 años", "16 años", "15,5 años"],
+      correcta: 1,
+      explicacion: "La mediana es el valor que queda en el centro cuando los datos se ordenan de menor a mayor: 14, 14, 14, 15, 15, 16, 17. Como hay 7 datos (una cantidad impar), el del centro es el cuarto: 15 años. Ojo: 14 años es la moda, es decir, el dato que más se repite, no la mediana."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Probabilidad",
+      dificultad: "Fácil",
+      pregunta: "En una bolsa hay 5 canicas rojas, 3 azules y 2 verdes. Si se saca una canica al azar, ¿cuál es la probabilidad de que sea azul?",
+      opciones: ["3/10", "1/3", "3/7", "7/10"],
+      correcta: 0,
+      explicacion: "En total hay 5 + 3 + 2 = 10 canicas. Los casos favorables son las 3 canicas azules. La probabilidad es casos favorables ÷ casos totales = 3/10. Las 7 canicas que no son azules dan la probabilidad de que NO sea azul (7/10), no la de que sí lo sea."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Geometría",
+      dificultad: "Fácil",
+      pregunta: "Un terreno tiene forma rectangular y mide 12 m de largo por 8 m de ancho. ¿Cuál es su área?",
+      opciones: ["20 m²", "40 m²", "96 m²", "48 m²"],
+      correcta: 2,
+      explicacion: "El área de un rectángulo se calcula multiplicando el largo por el ancho: 12 m × 8 m = 96 m². Cuidado con la opción 40 m²: 2 × (12 + 8) = 40 m es el perímetro (la suma de los cuatro lados), no el área."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Geometría",
+      dificultad: "Medio",
+      pregunta: "Una escalera de 5 m de largo está apoyada contra una pared. La base de la escalera está a 3 m de la pared. ¿A qué altura de la pared llega la parte superior de la escalera?",
+      opciones: ["2 m", "5,8 m", "6 m", "4 m"],
+      correcta: 3,
+      explicacion: "La escalera, la pared y el piso forman un triángulo rectángulo. Por el teorema de Pitágoras: (cateto)² + (cateto)² = (hipotenusa)². Aquí la hipotenusa es la escalera: 3² + altura² = 5², es decir, 9 + altura² = 25. Entonces altura² = 25 − 9 = 16 y altura = 4 m. La escalera es la hipotenusa porque está al frente del ángulo recto que forman la pared con el piso."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Álgebra",
+      dificultad: "Fácil",
+      pregunta: "Si 3x − 7 = 20, ¿cuál es el valor de x?",
+      opciones: ["4", "9", "13", "27"],
+      correcta: 1,
+      explicacion: "Para despejar x, primero se pasa el −7 al otro lado sumando 7: 3x = 20 + 7 = 27. Después se divide entre 3: x = 27 ÷ 3 = 9. Se puede comprobar: 3 × 9 − 7 = 27 − 7 = 20. El resultado es correcto."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Álgebra",
+      dificultad: "Medio",
+      pregunta: "En una papelería, 2 cuadernos y 1 lápiz cuestan $11.000. Un cuaderno y 1 lápiz cuestan $7.000. ¿Cuánto cuesta un cuaderno?",
+      opciones: ["$4.000", "$3.000", "$5.500", "$7.000"],
+      correcta: 0,
+      explicacion: "La diferencia entre las dos compras es exactamente 1 cuaderno: la primera compra tiene un cuaderno más que la segunda y lo único que cambia en el precio es la diferencia $11.000 − $7.000 = $4.000. Por eso el cuaderno cuesta $4.000. Además, el lápiz cuesta $7.000 − $4.000 = $3.000; así, 2 cuadernos y 1 lápiz cuestan $8.000 + $3.000 = $11.000."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Sucesiones y patrones",
+      dificultad: "Medio",
+      pregunta: "Observa la siguiente secuencia: 2, 5, 10, 17, 26, ... ¿Cuál es el siguiente número?",
+      opciones: ["35", "36", "37", "38"],
+      correcta: 2,
+      explicacion: "Mira lo que se suma entre un número y el siguiente: 2 + 3 = 5, 5 + 5 = 10, 10 + 7 = 17 y 17 + 9 = 26. Las diferencias son 3, 5, 7 y 9: aumentan de 2 en 2. Por eso la siguiente diferencia debe ser 11, y 26 + 11 = 37."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Funciones",
+      dificultad: "Medio",
+      pregunta: "Un taxi cobra una tarifa fija de $3.000 al subir y $1.500 por cada kilómetro recorrido. ¿Cuál ecuación representa el costo total C (en pesos) para una distancia de k kilómetros?",
+      opciones: ["C = 1.500k + 3.000", "C = 3.000k + 1.500", "C = 4.500k", "C = 1.500k"],
+      correcta: 0,
+      explicacion: "Los $3.000 de la tarifa fija se pagan una sola vez, aunque no se avance nada. Los $1.500, en cambio, se pagan por cada kilómetro, así que se multiplican por k. Por eso: C = 1.500k + 3.000. Se puede comprobar con k = 0: el costo es $3.000, como debe ser. Si k = 2, el costo es 1.500 × 2 + 3.000 = $6.000."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Estadística y porcentajes",
+      dificultad: "Fácil",
+      pregunta: "La tabla muestra el deporte preferido por los estudiantes de un curso. ¿Qué porcentaje de los estudiantes prefiere el fútbol?",
+      opciones: ["12 %", "30 %", "40 %", "60 %"],
+      correcta: 2,
+      explicacion: "Primero se calcula el total de estudiantes: 12 + 8 + 5 + 5 = 30. La fracción que prefiere fútbol es 12/30 = 0,4. Para pasarla a porcentaje se multiplica por 100: 0,4 × 100 = 40 %. La opción 12 % corresponde solo a la cantidad de estudiantes (12), no al porcentaje.",
+      tabla: {
+        encabezados: ["Deporte", "Estudiantes"],
+        filas: [
+          ["Fútbol", "12"],
+          ["Baloncesto", "8"],
+          ["Voleibol", "5"],
+          ["Natación", "5"]
+        ]
+      }
+    },
+    {
+      tema: "geometria",
+      habilidad: "Escalas y razones",
+      dificultad: "Medio",
+      pregunta: "En un mapa, la escala es 1 : 50.000. Esto significa que 1 cm en el mapa representa 50.000 cm en la realidad. Si en el mapa dos pueblos están a 4 cm de distancia, ¿cuál es la distancia real entre ellos?",
+      opciones: ["200 m", "20 km", "200 km", "2 km"],
+      correcta: 3,
+      explicacion: "Cada centímetro del mapa representa 50.000 cm reales, así que 4 cm representan 4 × 50.000 = 200.000 cm. Ahora se pasan a unidades más grandes: como 1 m = 100 cm, son 200.000 ÷ 100 = 2.000 m; y como 1 km = 1.000 m, son 2.000 ÷ 1.000 = 2 km."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Múltiplos y divisores",
+      dificultad: "Medio",
+      pregunta: "En una estación pasan dos buses: el bus A cada 12 minutos y el bus B cada 18 minutos. Si a las 8:00 a. m. pasan los dos al mismo tiempo, ¿a qué hora vuelven a pasar juntos?",
+      opciones: ["8:30 a. m.", "8:48 a. m.", "9:00 a. m.", "8:36 a. m."],
+      correcta: 3,
+      explicacion: "Hay que encontrar el menor múltiplo que tienen en común 12 y 18. Los múltiplos de 12 son 12, 24, 36, 48... y los de 18 son 18, 36, 54... El primero que coincide es 36. Entonces vuelven a pasar juntos 36 minutos después de las 8:00: a las 8:36 a. m."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Geometría",
+      dificultad: "Fácil",
+      pregunta: "En un triángulo, dos de sus ángulos miden 55° y 65°. ¿Cuánto mide el tercer ángulo?",
+      opciones: ["40°", "50°", "60°", "120°"],
+      correcta: 2,
+      explicacion: "La suma de los tres ángulos interiores de cualquier triángulo es siempre 180°. Primero se suman los dos ángulos conocidos: 55° + 65° = 120°. Luego se resta a 180°: 180° − 120° = 60°. La opción 120° es la suma de los dos ángulos, no el tercero."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Geometría",
+      dificultad: "Fácil",
+      pregunta: "Un tanque tiene forma de prisma rectangular y mide 2 m de largo, 1,5 m de ancho y 1 m de alto. ¿Cuál es su volumen?",
+      opciones: ["3 m³", "3,5 m³", "4,5 m³", "6 m³"],
+      correcta: 0,
+      explicacion: "El volumen de un prisma rectangular se calcula multiplicando largo × ancho × alto: 2 × 1,5 × 1 = 3 m³. La opción 4,5 m³ sale de sumar las tres medidas (2 + 1,5 + 1), pero el volumen no se obtiene sumando."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Geometría y álgebra",
+      dificultad: "Difícil",
+      pregunta: "El perímetro de un rectángulo es 36 cm y su largo mide el doble que su ancho. ¿Cuál es el área del rectángulo?",
+      opciones: ["24 cm²", "36 cm²", "144 cm²", "72 cm²"],
+      correcta: 3,
+      explicacion: "Si el ancho mide a, el largo mide 2a. El perímetro es la suma de los cuatro lados: a + 2a + a + 2a = 6a. Como el perímetro es 36 cm, 6a = 36 y a = 6 cm. Entonces el ancho mide 6 cm y el largo mide 12 cm. El área es ancho × largo = 6 × 12 = 72 cm². Ojo: 36 cm² sería confundir el área con el perímetro."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Estadística",
+      dificultad: "Difícil",
+      pregunta: "El promedio de cinco números es 8. Si se agrega un sexto número que es 20, ¿cuál es el nuevo promedio de los seis números?",
+      opciones: ["9", "10", "12", "14"],
+      correcta: 1,
+      explicacion: "Si el promedio de 5 números es 8, su suma es 5 × 8 = 40. Al agregar el número 20, la nueva suma es 40 + 20 = 60. Ahora son 6 números, así que el nuevo promedio es 60 ÷ 6 = 10. Un error común es promediar directamente 8 y 20 (eso daría 14), pero hay que tener en cuenta a los cinco números anteriores."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Probabilidad",
+      dificultad: "Difícil",
+      pregunta: "Se lanzan dos dados normales de seis caras, uno rojo y otro azul. ¿Cuál es la probabilidad de que la suma de los dos dados sea 7?",
+      opciones: ["1/12", "1/3", "5/36", "1/6"],
+      correcta: 3,
+      explicacion: "Hay 6 resultados posibles en cada dado, así que en total hay 6 × 6 = 36 parejas de resultados. Las que suman 7 son: (1,6), (2,5), (3,4), (4,3), (5,2) y (6,1): 6 casos favorables. La probabilidad es 6/36, que al simplificar (dividiendo entre 6) queda 1/6."
+    }
+  ],
+
+  "colombia/saber11/lectura-critica": [
+    {
+      tema: "comprension",
+      habilidad: "Idea principal",
+      dificultad: "Fácil",
+      texto: "Muchas ciudades han empezado a cambiar parte de sus calles por ciclorrutas. Además de reducir la congestión, varios estudios han encontrado que los trayectos cortos en bicicleta disminuyen el ruido y mejoran la salud de quienes se desplazan a diario. Sin embargo, los comerciantes de algunas zonas temen que sus ventas bajen cuando se quitan parqueaderos.",
+      pregunta: "¿Cuál es la idea principal del texto?",
+      opciones: ["Las ciclorrutas son la única solución para la congestión de las ciudades.", "Las ciclorrutas traen beneficios, aunque también generan preocupaciones.", "Todos los comerciantes están en desacuerdo con las medidas ambientales.", "Los parqueaderos importan más que la salud de los ciudadanos."],
+      correcta: 1,
+      explicacion: "El texto presenta primero los beneficios de las ciclorrutas (menos congestión, menos ruido y mejor salud) y después, con la palabra «Sin embargo», una preocupación de algunos comerciantes. La respuesta correcta resume esas dos ideas. Las otras opciones exageran: no se dice que sea la única solución, que todos los comerciantes estén en desacuerdo ni que los parqueaderos importen más que la salud."
+    },
+    {
+      tema: "comprension",
+      habilidad: "Vocabulario en contexto",
+      dificultad: "Medio",
+      texto: "Cuando el equipo terminó último en el torneo, el entrenador no buscó culpables. Reunió a los jugadores y les dijo que la derrota era solo un tropiezo en un proceso largo. Al día siguiente, todos llegaron más temprano a practicar.",
+      pregunta: "En el texto, ¿qué significa la palabra «tropiezo»?",
+      opciones: ["Un castigo necesario.", "Una meta difícil de alcanzar.", "Un obstáculo pasajero que no impide continuar.", "Una falta grave de los jugadores."],
+      correcta: 2,
+      explicacion: "El entrenador dice que la derrota es «solo un tropiezo en un proceso largo» y, al día siguiente, el equipo vuelve a practicar. Eso indica que se trata de un obstáculo pasajero que no detiene el proceso. No es un castigo ni una falta grave, porque el entrenador no buscó culpables, y tampoco es una meta."
+    },
+    {
+      tema: "inferencia",
+      habilidad: "Inferencia",
+      dificultad: "Medio",
+      texto: "Aunque el museo anunció la apertura de una nueva sala, la fila para entrar daba la vuelta a la manzana. Algunos visitantes llevaban sombrillas y botellas de agua; otros revisaban la hora en sus celulares.",
+      pregunta: "¿Qué se puede inferir del texto?",
+      opciones: ["La espera era larga y hacía calor.", "El museo cerró sus puertas por la cantidad de gente.", "Los visitantes se aburrieron y decidieron irse.", "La nueva sala no era del interés del público."],
+      correcta: 0,
+      explicacion: "La fila que daba la vuelta a la manzana sugiere una espera larga, y las sombrillas y las botellas de agua sugieren que hacía calor. Nada en el texto dice que el museo cerrara, que la gente se fuera o que la sala no interesara; de hecho, la fila muestra lo contrario."
+    },
+    {
+      tema: "inferencia",
+      habilidad: "Propósito comunicativo",
+      dificultad: "Medio",
+      texto: "En el aviso de la biblioteca se lee: «Para mantener el silencio en la sala de lectura, los celulares deben permanecer en modo vibrar. Las llamadas se atienden en el pasillo del primer piso».",
+      pregunta: "¿Qué se busca con las normas del aviso?",
+      opciones: ["Prohibir el uso de celulares en todo el edificio.", "Obligar a los usuarios a contestar rápido.", "Evitar que los libros se dañen.", "Que las llamadas no interrumpan a quienes leen."],
+      correcta: 3,
+      explicacion: "El aviso pide dejar los celulares en modo vibrar y atender las llamadas en el pasillo para mantener el silencio en la sala de lectura. Por eso busca que las llamadas no interrumpan a quienes leen. No prohíbe los celulares: permite usarlos en modo vibrar y atender llamadas en otro lugar."
+    },
+    {
+      tema: "argumentos",
+      habilidad: "Evaluar argumentos",
+      dificultad: "Difícil",
+      texto: "Un columnista escribe: «Si los estudiantes usaran tablets en todas las clases, aprenderían más rápido. Lo digo porque mi sobrino, que usa una tablet para estudiar, sacó las mejores notas de su curso».",
+      pregunta: "¿Cuál es la principal debilidad del argumento del columnista?",
+      opciones: ["No explica qué es una tablet.", "Generaliza a partir de un solo caso personal.", "Utiliza palabras demasiado difíciles.", "No menciona la marca de la tablet."],
+      correcta: 1,
+      explicacion: "El columnista concluye que todos los estudiantes aprenderían más rápido con tablets, pero solo presenta la experiencia de su sobrino. Un caso aislado no basta para demostrar una regla general. Ese error se llama generalizar a partir de un caso personal; los otros puntos no afectan la fuerza del argumento."
+    }
+  ],
+
+  "colombia/saber11/sociales-ciudadanas": [
+    {
+      tema: "historia",
+      habilidad: "Independencia",
+      dificultad: "Fácil",
+      pregunta: "¿Qué hecho histórico se recuerda el 20 de julio de 1810 en Santa Fe (hoy Bogotá)?",
+      opciones: ["La firma de la Constitución Política de 1991.", "El inicio del proceso de independencia de la Nueva Granada, con la creación de la Junta Suprema de Gobierno.", "La llegada de Cristóbal Colón a América.", "La creación del Virreinato de la Nueva Granada."],
+      correcta: 1,
+      explicacion: "El 20 de julio de 1810, tras el episodio del Florero de Llorente, se formó en Santa Fe una Junta Suprema de Gobierno que tomó el poder en nombre del rey Fernando VII. Ese hecho marcó el inicio del proceso de independencia de la Nueva Granada. La Constitución de 1991 es mucho posterior, Colón llegó en 1492 y el Virreinato se creó en el siglo XVIII."
+    },
+    {
+      tema: "historia",
+      habilidad: "Siglo XX",
+      dificultad: "Medio",
+      pregunta: "¿Qué buscaba el Frente Nacional, acuerdo político vigente en Colombia entre 1958 y 1974?",
+      opciones: ["Alternar la Presidencia entre liberales y conservadores y repartir por igual algunos cargos públicos.", "Permitir la reelección presidencial inmediata por varios períodos.", "Entregar las tierras de los grandes propietarios a los campesinos.", "Prohibir la participación de los partidos políticos en las elecciones."],
+      correcta: 0,
+      explicacion: "El Frente Nacional fue un acuerdo entre los partidos Liberal y Conservador para superar la violencia bipartidista. Durante cuatro períodos, la Presidencia se alternó entre ambos partidos y ciertos cargos públicos se repartieron por partes iguales. No permitió la reelección inmediata, no fue una reforma agraria y no prohibió los partidos: justamente los hizo copartícipes del poder."
+    },
+    {
+      tema: "geografia",
+      habilidad: "Regiones naturales",
+      dificultad: "Medio",
+      pregunta: "¿Cuál de estos grupos de departamentos pertenece principalmente a la región Andina de Colombia?",
+      opciones: ["La Guajira, Magdalena y Cesar.", "Chocó, Valle del Cauca y Cauca.", "Antioquia, Cundinamarca y Santander.", "Meta, Casanare y Vichada."],
+      correcta: 2,
+      explicacion: "La región Andina ocupa el centro del país, sobre las cordilleras, e incluye departamentos como Antioquia, Cundinamarca y Santander. La Guajira, Magdalena y Cesar están en la región Caribe; Chocó, Valle del Cauca y Cauca, en la región Pacífica; y Meta, Casanare y Vichada, en la Orinoquía."
+    },
+    {
+      tema: "constitucion",
+      habilidad: "Participación ciudadana",
+      dificultad: "Medio",
+      pregunta: "Según la Constitución Política de Colombia de 1991, ¿qué mecanismo permite someter una ley o una reforma a la decisión del voto de los ciudadanos?",
+      opciones: ["La acción de tutela.", "El habeas corpus.", "La acción popular.", "El referendo."],
+      correcta: 3,
+      explicacion: "El referendo es un mecanismo de participación ciudadana en el que la ciudadanía vota para aprobar, modificar o derogar una norma. La acción de tutela protege derechos fundamentales cuando son amenazados o vulnerados; el habeas corpus protege la libertad personal; y la acción popular protege derechos e intereses colectivos."
+    },
+    {
+      tema: "constitucion",
+      habilidad: "Derechos fundamentales",
+      dificultad: "Fácil",
+      pregunta: "Una familia necesita atención médica urgente y la entidad de salud se la niega sin justificación. ¿Qué mecanismo constitucional puede usar para pedir la protección de su derecho a la salud?",
+      opciones: ["La acción de tutela.", "El referendo.", "La moción de censura.", "El plebiscito."],
+      correcta: 0,
+      explicacion: "La acción de tutela sirve para reclamar la protección inmediata de los derechos fundamentales, como la salud cuando está en riesgo la vida o la integridad de una persona. El referendo y el plebiscito son mecanismos de participación ciudadana, y la moción de censura es un control político que ejerce el Congreso sobre los ministros."
+    }
+  ],
+
+  "colombia/saber11/ciencias-naturales": [
+    {
+      tema: "biologia",
+      habilidad: "Célula",
+      dificultad: "Fácil",
+      pregunta: "¿Cuál es la función principal de los cloroplastos en las células de las plantas?",
+      opciones: ["Almacenar agua y desechos.", "Controlar la entrada y salida de sustancias.", "Realizar la fotosíntesis para producir glucosa a partir de la luz, el agua y el dióxido de carbono.", "Dirigir la división celular."],
+      correcta: 2,
+      explicacion: "Los cloroplastos contienen clorofila y en ellos ocurre la fotosíntesis: captan la energía de la luz para transformar agua y dióxido de carbono en glucosa y oxígeno. La vacuola almacena agua y sustancias, la membrana controla el paso de sustancias y el núcleo dirige las actividades de la célula, incluida la división."
+    },
+    {
+      tema: "biologia",
+      habilidad: "Genética",
+      dificultad: "Medio",
+      pregunta: "En una especie de mariposas, el color oscuro de las alas (A) es dominante sobre el color claro (a). Si una mariposa heterocigota (Aa) se cruza con una de alas claras (aa), ¿qué proporción de la descendencia se espera que tenga alas oscuras?",
+      opciones: ["50 %", "100 %", "25 %", "0 %"],
+      correcta: 0,
+      explicacion: "Cada progenitor aporta uno de sus alelos. La mariposa Aa puede dar A o a, y la mariposa aa solo puede dar a. Las combinaciones posibles son Aa y aa, en la misma proporción: la mitad de la descendencia será Aa (alas oscuras, porque A es dominante) y la otra mitad será aa (alas claras). Por eso se espera un 50 % con alas oscuras."
+    },
+    {
+      tema: "fisica",
+      habilidad: "Cinemática",
+      dificultad: "Fácil",
+      pregunta: "Un ciclista se mueve en línea recta con velocidad constante de 5 m/s durante 12 s. ¿Qué distancia recorre?",
+      opciones: ["2,4 m", "60 m", "17 m", "120 m"],
+      correcta: 1,
+      explicacion: "Con velocidad constante, la distancia es velocidad por tiempo: d = v × t = 5 m/s × 12 s = 60 m. Las otras respuestas salen de operaciones equivocadas, como dividir o sumar los datos en lugar de multiplicarlos."
+    },
+    {
+      tema: "fisica",
+      habilidad: "Trabajo y energía",
+      dificultad: "Medio",
+      pregunta: "Un estudiante empuja una caja por el piso con una fuerza de 20 N y la caja avanza 3 m en la misma dirección de la fuerza. ¿Cuánto trabajo realizó la fuerza aplicada?",
+      opciones: ["6,7 J", "23 J", "0 J", "60 J"],
+      correcta: 3,
+      explicacion: "El trabajo mecánico se calcula multiplicando la fuerza por la distancia recorrida en la dirección de la fuerza: W = F × d = 20 N × 3 m = 60 J (julios). Como la fuerza y el desplazamiento apuntan en el mismo sentido, el trabajo es positivo. Sumar o dividir los datos no corresponde a la fórmula del trabajo."
+    },
+    {
+      tema: "quimica",
+      habilidad: "Cambios de la materia",
+      dificultad: "Fácil",
+      pregunta: "¿Cuál de los siguientes procesos es un cambio químico?",
+      opciones: ["Disolver sal en agua.", "Derretir hielo para obtener agua líquida.", "Quemar madera y obtener ceniza y gases.", "Cortar una hoja de papel en pedazos."],
+      correcta: 2,
+      explicacion: "En un cambio químico se forman sustancias nuevas. Al quemar madera aparecen ceniza, dióxido de carbono y vapor de agua, que antes no estaban; por eso es un cambio químico. Disolver sal, derretir hielo y cortar papel son cambios físicos: cambia la forma o el estado, pero las sustancias siguen siendo las mismas."
+    }
+  ],
+
+  "colombia/saber11/ingles": [
+    {
+      tema: "vocabulario",
+      habilidad: "Vocabulary in context",
+      dificultad: "Fácil",
+      pregunta: "Choose the word that best completes the sentence: «My sister is a very ______ person: she always shares her food with others.»",
+      opciones: ["selfish", "generous", "lazy", "shy"],
+      correcta: 1,
+      explicacion: "La pista es «she always shares her food with others» (siempre comparte su comida con los demás). La palabra que describe a alguien que comparte es generous (generosa). Selfish significa egoísta, lazy significa perezoso o perezosa, y shy significa tímido o tímida."
+    },
+    {
+      tema: "vocabulario",
+      habilidad: "Word categories",
+      dificultad: "Fácil",
+      pregunta: "Which word does NOT belong to the same category as the others?",
+      opciones: ["apple", "orange", "grape", "carrot"],
+      correcta: 3,
+      explicacion: "Apple (manzana), orange (naranja) y grape (uva) son frutas. Carrot (zanahoria) es una verdura, así que es la palabra que no pertenece al mismo grupo."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Present simple",
+      dificultad: "Fácil",
+      pregunta: "Choose the correct option: «Every morning, Laura ______ to school by bus.»",
+      opciones: ["go", "going", "goes", "gone"],
+      correcta: 2,
+      explicacion: "La oración habla de una rutina («Every morning») y el sujeto es Laura, tercera persona del singular (she). En presente simple, los verbos en tercera persona singular agregan -s o -es: go se convierte en goes. Go se usa con I, you, we y they; going necesita un auxiliar como is; gone es el participio pasado."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Past simple questions",
+      dificultad: "Medio",
+      pregunta: "Read the answer: «They visited their grandparents last weekend.» Which question is correct for this answer?",
+      opciones: ["Who did they visit last weekend?", "Who visited they last weekend?", "Where did they visited their grandparents?", "What did they visit their grandparents?"],
+      correcta: 0,
+      explicacion: "La respuesta dice a quién visitaron: their grandparents. Para preguntar por una persona que es el objeto de la visita se usa Who + did + sujeto + verbo en forma base: Who did they visit...? Las demás tienen errores: en la segunda el orden es incorrecto; en la tercera se usa visited después de did y Where no corresponde a la respuesta; en la cuarta What no tiene sentido con la respuesta dada."
+    },
+    {
+      tema: "lectura",
+      habilidad: "Reading comprehension",
+      dificultad: "Medio",
+      texto: "Tom usually walks to work because his office is only ten minutes from his house. However, it has been raining heavily all week, so this morning he decided to take the bus. He arrived on time, but he hopes the weather improves soon so he can walk again.",
+      pregunta: "Why did Tom take the bus this morning?",
+      opciones: ["His office is far from his house.", "It was raining heavily.", "He woke up late.", "He wanted to arrive early."],
+      correcta: 1,
+      explicacion: "El texto dice que ha estado lloviendo mucho toda la semana y que, por eso, esta mañana Tom decidió tomar el bus («it has been raining heavily all week, so this morning he decided to take the bus»). No es porque la oficina quede lejos: el texto dice que está a diez minutos. Que se despertó tarde o que quería llegar temprano no aparece en el texto."
+    }
+  ],
+
+  // ================= COLOMBIA · SABER 3° =================
+
+  "colombia/saber3/lenguaje": [
+    {
+      tema: "semantico",
+      habilidad: "Inferencia",
+      dificultad: "Fácil",
+      texto: "Una zorra vio unas uvas maduras colgando de una parra. Saltó una y otra vez, pero no logró alcanzarlas. Cansada, se alejó diciendo: «Esas uvas están verdes». Un pájaro que la escuchaba pensó: «Seguro que tiene hambre y no quiere aceptarlo».",
+      pregunta: "Según el texto, ¿por qué la zorra dice que las uvas están verdes?",
+      opciones: [
+        "Porque las uvas todavía no están maduras.",
+        "Porque ya había comido muchas uvas.",
+        "Porque el pájaro le dijo que estaban verdes.",
+        "Porque no quiere reconocer que no pudo alcanzarlas."
+      ],
+      correcta: 3,
+      explicacion: "El texto dice que las uvas estaban maduras y que la zorra no logró alcanzarlas. El pájaro sospecha que tiene hambre y no quiere aceptarlo; por eso dice que están verdes, como excusa. Las demás opciones no aparecen en el texto: nadie le dijo que estaban verdes y no comió ninguna uva."
+    },
+    {
+      tema: "semantico",
+      habilidad: "Vocabulario en contexto",
+      dificultad: "Medio",
+      texto: "El viejo faro se alzaba testarudo sobre la roca, desafiando las olas más grandes del invierno.",
+      pregunta: "¿Qué significa la palabra «testarudo» en el texto?",
+      opciones: [
+        "Brillante y limpio.",
+        "Muy alto y delgado.",
+        "Que se mantiene firme y no se rinde con facilidad.",
+        "Que está abandonado y en ruinas."
+      ],
+      correcta: 2,
+      explicacion: "El texto presenta al faro como alguien que «desafía las olas más grandes del invierno». Allí «testarudo» se usa como una imagen: significa que se mantiene firme y no cede. No se refiere a su brillo, a su altura ni a que esté abandonado."
+    },
+    {
+      tema: "sintactico",
+      habilidad: "Concordancia",
+      dificultad: "Fácil",
+      pregunta: "¿Cuál oración está escrita correctamente?",
+      opciones: [
+        "Los niños del pueblo jugaban felices en la plaza.",
+        "Los niños del pueblo jugaba felices en la plaza.",
+        "Los niños del pueblo jugaban feliz en la plaza.",
+        "Los niños del pueblo jugaba feliz en la plaza."
+      ],
+      correcta: 0,
+      explicacion: "El sujeto es «Los niños», que está en plural. Por eso el verbo debe ir en plural («jugaban») y el adjetivo también debe ir en plural («felices»). Las otras oraciones mezclan el singular y el plural."
+    },
+    {
+      tema: "sintactico",
+      habilidad: "Conectores",
+      dificultad: "Medio",
+      pregunta: "Completa la oración: «Ayer llovió todo el día; ______, la excursión se canceló».",
+      opciones: ["además", "por eso", "sin embargo", "aunque"],
+      correcta: 1,
+      explicacion: "La lluvia es la causa de que se cancelara la excursión: hay una relación de causa y efecto. El conector que expresa consecuencia es «por eso». «Además» suma información; «sin embargo» y «aunque» expresan oposición o contraste."
+    },
+    {
+      tema: "pragmatico",
+      habilidad: "Propósito del texto",
+      dificultad: "Fácil",
+      texto: "AVISO\nEstudiantes de tercero: mañana no traigan los cuadernos. Solo necesitan el libro de cuentos y los colores.\nLa profesora.",
+      pregunta: "¿Para qué sirve este texto?",
+      opciones: [
+        "Para contar un cuento escrito por la profesora.",
+        "Para informar qué deben traer los estudiantes mañana.",
+        "Para pedir a los estudiantes que no vayan a clases.",
+        "Para enseñar a usar los colores."
+      ],
+      correcta: 1,
+      explicacion: "El texto es un aviso de la profesora. Su propósito es decirles a los estudiantes qué materiales deben llevar mañana. No cuenta un cuento, no cancela las clases y no enseña a usar los colores."
+    }
+  ],
+
+  "colombia/saber3/matematicas": [
+    {
+      tema: "numerico",
+      habilidad: "Operaciones básicas",
+      dificultad: "Fácil",
+      pregunta: "Ana tenía 48 stickers y regaló 19 a su hermano. Después compró 7 más. ¿Cuántos stickers tiene ahora?",
+      opciones: ["36", "29", "41", "74"],
+      correcta: 0,
+      explicacion: "Primero se resta lo que regaló: 48 − 19 = 29. Después se suma lo que compró: 29 + 7 = 36 stickers. La opción 29 es la cantidad antes de comprar y 74 resulta de sumar en lugar de restar lo que regaló."
+    },
+    {
+      tema: "numerico",
+      habilidad: "Multiplicación",
+      dificultad: "Medio",
+      pregunta: "En una granja hay 6 corrales y en cada corral hay 4 vacas. Si cada vaca produce 3 litros de leche al día, ¿cuántos litros produce la granja en un día?",
+      opciones: ["13 litros", "24 litros", "72 litros", "96 litros"],
+      correcta: 2,
+      explicacion: "El número de vacas es 6 × 4 = 24. Como cada vaca produce 3 litros al día, la granja produce 24 × 3 = 72 litros. La opción 24 litros es solo el número de vacas y 96 litros resultaría de multiplicar 24 × 4."
+    },
+    {
+      tema: "geometrico",
+      habilidad: "Perímetro",
+      dificultad: "Fácil",
+      pregunta: "Un rectángulo mide 8 cm de largo y 5 cm de ancho. ¿Cuál es su perímetro?",
+      opciones: ["13 cm", "26 cm", "40 cm", "80 cm"],
+      correcta: 1,
+      explicacion: "El perímetro es la suma de todos los lados: 8 + 5 + 8 + 5 = 26 cm. También se calcula como 2 × (8 + 5) = 26. La opción 40 cm corresponde al área (8 × 5 = 40 cm²), no al perímetro."
+    },
+    {
+      tema: "geometrico",
+      habilidad: "Cuerpos geométricos",
+      dificultad: "Medio",
+      pregunta: "Una caja tiene forma de cubo y cada arista mide 3 cm. ¿Cuánto mide la suma de todas sus aristas?",
+      opciones: ["12 cm", "18 cm", "27 cm", "36 cm"],
+      correcta: 3,
+      explicacion: "Un cubo tiene 12 aristas. Si cada una mide 3 cm, la suma es 12 × 3 = 36 cm. La opción 27 cm corresponde al volumen (3 × 3 × 3) y 18 cm resulta de multiplicar 6 caras por 3 cm, que no es la suma de las aristas."
+    },
+    {
+      tema: "aleatorio",
+      habilidad: "Probabilidad sencilla",
+      dificultad: "Fácil",
+      pregunta: "En una bolsa hay 5 canicas rojas, 3 azules y 2 verdes. Si se saca una canica sin mirar, ¿cuál es la probabilidad de que sea azul?",
+      opciones: ["3/10", "3/7", "1/3", "2/10"],
+      correcta: 0,
+      explicacion: "En total hay 5 + 3 + 2 = 10 canicas. Las que nos interesan son las 3 azules. La probabilidad es casos favorables entre casos posibles: 3/10. La opción 3/7 dividiría solo entre las canicas que no son verdes, y 1/3 no corresponde a ninguna cuenta del problema."
+    }
+  ],
+
+  // ================= COLOMBIA · SABER 5° =================
+
+  "colombia/saber5/lenguaje": [
+    {
+      tema: "semantico",
+      habilidad: "Inferencia",
+      dificultad: "Fácil",
+      texto: "Cuando Mateo llegó a casa, colgó la chaqueta chorreando y dejó el paraguas abierto junto a la puerta. Sin decir nada, preparó dos tazas de chocolate caliente y miró por la ventana, donde las calles brillaban mojadas.",
+      pregunta: "¿Qué se puede concluir del texto?",
+      opciones: [
+        "Está lloviendo cuando Mateo llega a casa.",
+        "Mateo se perdió en la ciudad.",
+        "Mateo no tiene paraguas.",
+        "Mateo espera a alguien para salir a pasear."
+      ],
+      correcta: 0,
+      explicacion: "La chaqueta chorreando, el paraguas abierto, las calles mojadas y el chocolate caliente son pistas de que está lloviendo. No se puede concluir que Mateo se perdió ni que no tiene paraguas (de hecho, trae uno). Que espere a alguien para salir a pasear no se dice y además contradice la lluvia."
+    },
+    {
+      tema: "semantico",
+      habilidad: "Idea principal",
+      dificultad: "Medio",
+      texto: "Las abejas hacen mucho más que miel. Mientras vuelan de flor en flor, transportan polen y ayudan a que muchas plantas se reproduzcan. Gracias a ese trabajo, tenemos frutas, verduras y semillas. Por eso, cuando desaparecen las abejas, la comida escasea.",
+      pregunta: "¿Cuál es la idea principal del texto?",
+      opciones: [
+        "La miel es el alimento favorito de las abejas.",
+        "Las abejas viven en colmenas muy grandes.",
+        "Las flores solo crecen en primavera.",
+        "Las abejas son importantes para la reproducción de las plantas y para nuestra alimentación."
+      ],
+      correcta: 3,
+      explicacion: "El texto dedica casi todas sus oraciones a explicar cómo las abejas ayudan a que las plantas se reproduzcan y cómo eso nos da alimentos. La miel solo se menciona al principio, y las colmenas y la primavera no aparecen en el texto."
+    },
+    {
+      tema: "sintactico",
+      habilidad: "Uso de mayúsculas",
+      dificultad: "Fácil",
+      pregunta: "¿Cuál oración usa correctamente las mayúsculas?",
+      opciones: [
+        "El lunes fuimos con la profesora marta al museo nacional.",
+        "El lunes fuimos con la profesora Marta al Museo Nacional.",
+        "El Lunes fuimos con la profesora Marta al museo Nacional.",
+        "el lunes fuimos con la profesora Marta al Museo Nacional."
+      ],
+      correcta: 1,
+      explicacion: "En español se escriben con mayúscula los nombres propios («Marta», «Museo Nacional») y la primera letra de la oración. Los días de la semana van con minúscula («lunes»), y «profesora» es un sustantivo común, así que también va con minúscula. La última opción no empieza con mayúscula."
+    },
+    {
+      tema: "sintactico",
+      habilidad: "Conectores",
+      dificultad: "Medio",
+      pregunta: "Completa la oración: «Quería ir al parque; ______, empezó a llover y tuve que quedarme en casa».",
+      opciones: ["además", "sin embargo", "por eso", "entonces"],
+      correcta: 1,
+      explicacion: "La primera parte dice que quería ir al parque y la segunda cuenta algo que lo impidió. Hay un contraste, una oposición, y el conector que lo marca es «sin embargo». «Además» suma ideas, y «por eso» y «entonces» señalan consecuencia, que no es la relación entre las dos partes."
+    },
+    {
+      tema: "pragmatico",
+      habilidad: "Propósito del texto",
+      dificultad: "Medio",
+      texto: "CAMPAÑA ESCOLAR «UNA GOTA CUENTA»\nCierra la llave mientras te cepillas los dientes. Si ves una fuga en el baño, avisa al coordinador. Cada litro que ahorramos ayuda a que el agua llegue a más hogares.",
+      pregunta: "¿Cuál es el propósito principal de este texto?",
+      opciones: [
+        "Vender llaves de agua para el colegio.",
+        "Explicar cómo se potabiliza el agua.",
+        "Convencer a la comunidad escolar de ahorrar agua.",
+        "Contar la historia de una gota de agua."
+      ],
+      correcta: 2,
+      explicacion: "El texto da consejos («cierra la llave», «avisa al coordinador») y explica por qué conviene seguirlos («cada litro que ahorramos ayuda...»). Es una campaña para convencer a la comunidad escolar de ahorrar agua. No vende llaves ni explica el tratamiento del agua ni narra un cuento."
+    }
+  ],
+
+  "colombia/saber5/matematicas": [
+    {
+      tema: "numerico",
+      habilidad: "Fracciones",
+      dificultad: "Fácil",
+      pregunta: "En una clase de 32 estudiantes, 3/8 practican fútbol. ¿Cuántos estudiantes practican fútbol?",
+      opciones: ["3 estudiantes", "8 estudiantes", "12 estudiantes", "20 estudiantes"],
+      correcta: 2,
+      explicacion: "Para hallar 3/8 de 32, primero se divide 32 entre 8: 32 ÷ 8 = 4. Cada octava parte tiene 4 estudiantes. Después se multiplica por 3: 3 × 4 = 12 estudiantes. La opción 20 es lo que falta para completar 32, no quienes practican fútbol."
+    },
+    {
+      tema: "numerico",
+      habilidad: "Decimales",
+      dificultad: "Medio",
+      pregunta: "Una botella tiene 2,5 litros de jugo. Si se sirve en vasos de 0,25 litros, ¿cuántos vasos se llenan?",
+      opciones: ["5 vasos", "8 vasos", "10 vasos", "25 vasos"],
+      correcta: 2,
+      explicacion: "Hay que repartir 2,5 litros entre 0,25 litros por vaso: 2,5 ÷ 0,25 = 10. Se puede comprobar pensando que 0,25 litros es un cuarto de litro: en cada litro caben 4 vasos y en 2,5 litros caben 4 × 2,5 = 10 vasos."
+    },
+    {
+      tema: "geometrico",
+      habilidad: "Área del triángulo",
+      dificultad: "Fácil",
+      pregunta: "Un triángulo tiene 12 cm de base y 8 cm de altura. ¿Cuál es su área?",
+      opciones: ["20 cm²", "104 cm²", "96 cm²", "48 cm²"],
+      correcta: 3,
+      explicacion: "El área de un triángulo es base por altura dividida entre 2: (12 × 8) ÷ 2 = 96 ÷ 2 = 48 cm². La opción 96 cm² olvida dividir entre 2, y 20 cm² resulta de sumar la base y la altura."
+    },
+    {
+      tema: "geometrico",
+      habilidad: "Plano cartesiano",
+      dificultad: "Medio",
+      pregunta: "En una cuadrícula, un punto está en (3, 2). Si se traslada 4 unidades a la derecha y 3 unidades hacia arriba, ¿en qué coordenada queda?",
+      opciones: ["(7, 5)", "(7, 2)", "(1, 5)", "(6, 6)"],
+      correcta: 0,
+      explicacion: "Moverse a la derecha aumenta la primera coordenada (la x): 3 + 4 = 7. Moverse hacia arriba aumenta la segunda coordenada (la y): 2 + 3 = 5. Por eso el punto queda en (7, 5). Las otras opciones cambian de más o de menos alguna coordenada."
+    },
+    {
+      tema: "aleatorio",
+      habilidad: "Promedio",
+      dificultad: "Medio",
+      pregunta: "Las notas de Laura en cinco exámenes fueron 4, 3, 5, 4 y 4. ¿Cuál es su promedio?",
+      opciones: ["3,5", "4", "4,2", "5"],
+      correcta: 1,
+      explicacion: "El promedio se calcula sumando todas las notas y dividiendo entre la cantidad de exámenes: (4 + 3 + 5 + 4 + 4) ÷ 5 = 20 ÷ 5 = 4. La opción 4,2 saldría de dividir entre 4 en lugar de 5, y 5 es la nota más alta, no el promedio."
+    }
+  ],
+
+  "colombia/saber5/ciencias-naturales": [
+    {
+      tema: "uso",
+      habilidad: "Cadenas alimentarias",
+      dificultad: "Fácil",
+      pregunta: "En una cadena alimentaria: pasto → conejo → zorro. Si disminuyen los conejos, ¿qué ocurre primero?",
+      opciones: [
+        "Aumentarán los conejos.",
+        "El pasto desaparecerá de inmediato.",
+        "Los zorros comenzarán a comer pasto.",
+        "Los zorros tendrán menos alimento."
+      ],
+      correcta: 3,
+      explicacion: "El zorro se alimenta de conejos. Si hay menos conejos, el zorro consigue menos alimento. El pasto no desaparece de inmediato (de hecho, al haber menos conejos podría crecer más), los zorros no comen pasto y los conejos no aumentan si su población está disminuyendo."
+    },
+    {
+      tema: "uso",
+      habilidad: "Cambios físicos y químicos",
+      dificultad: "Medio",
+      pregunta: "¿Cuál de los siguientes cambios es un cambio químico?",
+      opciones: [
+        "Derretir un cubo de hielo.",
+        "Doblar una hoja de papel.",
+        "Quemar una hoja de papel.",
+        "Disolver azúcar en agua."
+      ],
+      correcta: 2,
+      explicacion: "En un cambio químico se forma una sustancia nueva. Al quemar el papel se producen ceniza y gases, que son sustancias distintas del papel. Derretir hielo, doblar papel y disolver azúcar son cambios físicos: la sustancia sigue siendo agua, papel o azúcar."
+    },
+    {
+      tema: "explicacion",
+      habilidad: "Fotosíntesis",
+      dificultad: "Fácil",
+      pregunta: "Las plantas producen su propio alimento. ¿Qué necesitan principalmente para hacerlo?",
+      opciones: [
+        "Agua, luz solar y dióxido de carbono.",
+        "Solo tierra y oscuridad.",
+        "Oxígeno y alimento que toman del suelo.",
+        "Agua y luz, pero no dióxido de carbono."
+      ],
+      correcta: 0,
+      explicacion: "En la fotosíntesis, las plantas usan agua, dióxido de carbono y luz solar para fabricar su alimento (glucosa) y liberan oxígeno. No necesitan oscuridad; al contrario, la luz es indispensable. Del suelo toman agua y minerales, no alimento ya preparado."
+    },
+    {
+      tema: "explicacion",
+      habilidad: "Movimientos de la Tierra",
+      dificultad: "Medio",
+      pregunta: "¿Por qué hay día y noche?",
+      opciones: [
+        "Porque el Sol gira alrededor de la Tierra cada 24 horas.",
+        "Porque la Tierra gira sobre su propio eje y una parte queda iluminada por el Sol.",
+        "Porque la Luna tapa al Sol todas las noches.",
+        "Porque la Tierra se aleja del Sol cada noche."
+      ],
+      correcta: 1,
+      explicacion: "La Tierra rota sobre su propio eje aproximadamente cada 24 horas. La mitad que mira hacia el Sol tiene día y la otra mitad tiene noche. El Sol no gira alrededor de la Tierra; la Luna solo tapa al Sol durante un eclipse, y la distancia al Sol no cambia entre el día y la noche."
+    },
+    {
+      tema: "indagacion",
+      habilidad: "Diseño de experimentos",
+      dificultad: "Medio",
+      pregunta: "Un estudiante quiere saber si la luz ayuda a que una planta crezca más rápido. Tiene dos plantas iguales, en la misma tierra y con la misma cantidad de agua. ¿Qué debe hacer para comparar?",
+      opciones: [
+        "Poner una al sol y otra en un lugar oscuro, y medir su crecimiento.",
+        "Poner las dos al sol y medir solo una.",
+        "Regar una mucho y la otra nada, y ponerlas al sol.",
+        "Cambiarles la tierra a las dos cada día."
+      ],
+      correcta: 0,
+      explicacion: "En un experimento justo solo debe cambiar la variable que se estudia (la luz) y mantener igual lo demás (tipo de planta, tierra, agua). Por eso se pone una planta al sol y otra en la oscuridad. Si se riega distinto o se cambia la tierra, no se sabría si la diferencia se debe a la luz o al riego."
+    }
+  ],
+
+  "colombia/saber5/competencias-ciudadanas": [
+    {
+      tema: "convivencia",
+      habilidad: "Resolución de conflictos",
+      dificultad: "Fácil",
+      pregunta: "Dos estudiantes discuten porque ambos quieren usar la única cancha de baloncesto. ¿Cuál es la mejor forma de resolver el conflicto?",
+      opciones: [
+        "Acordar turnos y pedir ayuda a un docente si no logran ponerse de acuerdo.",
+        "Que el más fuerte se quede con la cancha.",
+        "Decirle al otro que es un mal compañero.",
+        "No volver a hablar entre ellos."
+      ],
+      correcta: 0,
+      explicacion: "La mejor salida es dialogar para llegar a un acuerdo justo, como establecer turnos, y pedir ayuda a un adulto o docente si solos no logran resolverlo. Imponerse por la fuerza, insultar o dejar de hablarse agrava el conflicto en lugar de solucionarlo."
+    },
+    {
+      tema: "convivencia",
+      habilidad: "Cuidado de los espacios comunes",
+      dificultad: "Medio",
+      pregunta: "En el salón, un estudiante raya la pared con un marcador. ¿Qué acción demuestra cuidado de los espacios comunes?",
+      opciones: [
+        "Hacer lo mismo en las demás paredes.",
+        "Callarse para que nadie se dé cuenta.",
+        "Reconocer el daño, colaborar en limpiarlo y pedir disculpas.",
+        "Echarle la culpa a un compañero."
+      ],
+      correcta: 2,
+      explicacion: "Los espacios del colegio son de todos. Reconocer el daño, ayudar a repararlo y pedir disculpas es hacerse responsable y cuidar lo que es de la comunidad. Repetir el daño, ocultarlo o culpar a otro solo empeora el problema y afecta la convivencia."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Gobierno escolar",
+      dificultad: "Fácil",
+      pregunta: "En la elección del personero estudiantil, ¿qué hace un buen ciudadano?",
+      opciones: [
+        "Vota por el primero que vea.",
+        "Escucha las propuestas, compara y vota con responsabilidad.",
+        "No participa porque no sirve de nada.",
+        "Vota solo porque un amigo se lo pide."
+      ],
+      correcta: 1,
+      explicacion: "Participar de forma responsable significa informarse: escuchar las propuestas de los candidatos, compararlas y elegir con criterio propio. Votar por costumbre o por presión de un amigo, o no participar, desperdicia la oportunidad de decidir sobre los asuntos que nos afectan a todos."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Decisiones democráticas",
+      dificultad: "Medio",
+      pregunta: "En el consejo de curso se propone cambiar el horario del recreo para hacer un proyecto de lectura. ¿Qué es más democrático?",
+      opciones: [
+        "Que el profesor decida sin consultar.",
+        "Que el estudiante que grita más fuerte imponga su idea.",
+        "Que todos opinen, se escuchen los argumentos y se decida por mayoría respetando los acuerdos.",
+        "Que no se pueda hablar del tema."
+      ],
+      correcta: 2,
+      explicacion: "En una decisión democrática todas las personas pueden dar su opinión, los argumentos se escuchan con respeto y la decisión se toma por mayoría, sin imponerla por la fuerza ni impedir que otros hablen. Que decida uno solo o que gane quien más grita no es democrático."
+    },
+    {
+      tema: "pluralidad",
+      habilidad: "Respeto a la diferencia",
+      dificultad: "Medio",
+      pregunta: "Un estudiante nuevo habla con un acento distinto y algunos compañeros se burlan. ¿Qué debería hacer el grupo?",
+      opciones: [
+        "Seguir burlándose para que se adapte.",
+        "Ignorarlo por completo.",
+        "Rechazar sus ideas sin escucharlo.",
+        "Tratarlo con respeto, incluirlo en las actividades y pedirle que enseñe palabras de su región."
+      ],
+      correcta: 3,
+      explicacion: "La forma de hablar de cada persona es parte de su identidad y de su cultura. Burlarse de un acento es discriminación. Lo correcto es tratar al compañero con respeto, incluirlo en las actividades y valorar lo que su región y su manera de hablar aportan al grupo."
+    }
+  ],
+
+  // ================= COLOMBIA · SABER 9° =================
+
+  "colombia/saber9/lenguaje": [
+    {
+      tema: "semantico",
+      habilidad: "Inferencia",
+      dificultad: "Fácil",
+      texto: "El anciano abrió la caja de madera con cuidado. Dentro había una colección de cartas amarillentas, atadas con una cinta azul. Las leyó en voz baja, una por una, y al terminar guardó la última en el bolsillo de su abrigo antes de salir.",
+      pregunta: "¿Qué se puede inferir sobre las cartas?",
+      opciones: [
+        "Eran mensajes recientes que acababan de llegar.",
+        "Eran cartas de cobro que debía pagar.",
+        "Estaban escritas en un idioma que el anciano no entendía.",
+        "Tenían mucho tiempo guardadas y eran valiosas para él."
+      ],
+      correcta: 3,
+      explicacion: "Que estén amarillentas y atadas con una cinta indica que llevaban mucho tiempo guardadas. El cuidado con que las abre, que las lea en voz baja y que guarde la última en su bolsillo muestran que son importantes para él. No eran recientes, él las lee y nada sugiere que sean cobros."
+    },
+    {
+      tema: "semantico",
+      habilidad: "Lenguaje figurado",
+      dificultad: "Medio",
+      texto: "Dicen que la lectura es un viaje. Y no les falta razón: quien abre un libro puede cruzar desiertos, conversar con sabios de otros siglos o navegar frente a costas que nunca verá. Lo mejor es que no hace falta equipaje; solo un poco de tiempo y curiosidad.",
+      pregunta: "¿Qué significa la expresión «no hace falta equipaje» en el texto?",
+      opciones: [
+        "Que para leer no se necesita maleta porque el viaje es imaginario.",
+        "Que los libros ocupan mucho espacio.",
+        "Que viajar de verdad es más costoso que leer.",
+        "Que la lectura requiere preparación técnica."
+      ],
+      correcta: 0,
+      explicacion: "El texto compara la lectura con un viaje: quien lee «cruza desiertos» y «navega» sin moverse de su sitio. Por eso «no hace falta equipaje» significa que no se necesita preparar maletas ni trasladarse físicamente. Solo se requieren tiempo y curiosidad."
+    },
+    {
+      tema: "sintactico",
+      habilidad: "Concordancia",
+      dificultad: "Medio",
+      pregunta: "¿Cuál oración tiene un error de concordancia?",
+      opciones: [
+        "Los estudiantes llegaron puntuales.",
+        "Ella escribió una carta larga.",
+        "El grupo de amigos organizaron una excursión.",
+        "Nosotros terminamos el proyecto a tiempo."
+      ],
+      correcta: 2,
+      explicacion: "En «El grupo de amigos organizaron una excursión», el sujeto es «El grupo», que está en singular. Por eso el verbo debe ser «organizó». El plural «amigos» forma parte de una frase que acompaña al sujeto y no lo convierte en plural. Las otras tres oraciones concuerdan correctamente."
+    },
+    {
+      tema: "sintactico",
+      habilidad: "Conectores",
+      dificultad: "Fácil",
+      pregunta: "Completa la oración: «______ el equipo perdió el primer partido, no se desanimó y entrenó más para el siguiente».",
+      opciones: ["Por eso", "Aunque", "Además", "Entonces"],
+      correcta: 1,
+      explicacion: "La oración presenta un obstáculo (perder el primer partido) y una reacción que lo contradice (no desanimarse y entrenar más). El conector que introduce esa oposición o concesión es «Aunque». «Por eso» y «Entonces» indicarían consecuencia, y «Además» solo suma información."
+    },
+    {
+      tema: "pragmatico",
+      habilidad: "Propósito del texto",
+      dificultad: "Medio",
+      texto: "COMUNICADO\nApreciados acudientes: el próximo viernes 12 de junio se realizará la entrega de informes académicos en las aulas, de 2:00 a 5:00 p. m. Agradecemos su puntualidad.\nCoordinación Académica.",
+      pregunta: "¿Cuál es el propósito de este comunicado?",
+      opciones: [
+        "Invitar a una celebración de fin de año.",
+        "Informar sobre la entrega de informes y pedir puntualidad.",
+        "Explicar cómo se evalúan los estudiantes.",
+        "Solicitar donaciones para las aulas."
+      ],
+      correcta: 1,
+      explicacion: "El comunicado informa cuándo, dónde y a qué hora se entregarán los informes académicos, y pide a los acudientes ser puntuales. No invita a una celebración, no explica el sistema de evaluación y no pide donaciones."
+    }
+  ],
+
+  "colombia/saber9/matematicas": [
+    {
+      tema: "numerico",
+      habilidad: "Porcentajes",
+      dificultad: "Fácil",
+      pregunta: "Un celular cuesta $900.000. Si tiene un descuento del 15 %, ¿cuánto se paga por él?",
+      opciones: ["$135.000", "$750.000", "$885.000", "$765.000"],
+      correcta: 3,
+      explicacion: "El 15 % de $900.000 es 0,15 × 900.000 = $135.000. Ese es el descuento, así que se resta al precio: 900.000 − 135.000 = $765.000. Otra forma es pagar el 85 %: 900.000 × 0,85 = $765.000. La opción $135.000 es solo el descuento."
+    },
+    {
+      tema: "numerico",
+      habilidad: "Ecuaciones lineales",
+      dificultad: "Medio",
+      pregunta: "Si 5x − 8 = 3x + 6, ¿cuál es el valor de x?",
+      opciones: ["1", "4", "7", "14"],
+      correcta: 2,
+      explicacion: "Se agrupan las x a un lado y los números al otro: 5x − 3x = 6 + 8, es decir, 2x = 14. Después se divide entre 2: x = 7. La opción 14 resulta de olvidar dividir entre 2, y 4 sale de restar mal los números (6 − 8 en vez de 6 + 8)."
+    },
+    {
+      tema: "geometrico",
+      habilidad: "Teorema de Pitágoras",
+      dificultad: "Medio",
+      pregunta: "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la hipotenusa?",
+      opciones: ["10 cm", "12 cm", "14 cm", "48 cm"],
+      correcta: 0,
+      explicacion: "El teorema de Pitágoras dice que la hipotenusa al cuadrado es la suma de los cuadrados de los catetos: 6² + 8² = 36 + 64 = 100. Entonces la hipotenusa es √100 = 10 cm. La opción 14 cm es la suma de los catetos, no la hipotenusa, y 48 cm es el área del triángulo."
+    },
+    {
+      tema: "geometrico",
+      habilidad: "Semejanza",
+      dificultad: "Medio",
+      pregunta: "Dos triángulos son semejantes. El primero tiene un lado de 4 cm y el lado correspondiente del segundo mide 10 cm. Si otro lado del primero mide 6 cm, ¿cuánto mide su correspondiente en el segundo?",
+      opciones: ["9 cm", "12 cm", "15 cm", "24 cm"],
+      correcta: 2,
+      explicacion: "En triángulos semejantes los lados correspondientes son proporcionales. La razón entre los triángulos es 10 ÷ 4 = 2,5. Entonces el lado correspondiente mide 6 × 2,5 = 15 cm. Se puede comprobar con una regla de tres: 4/10 = 6/x, de donde x = 60 ÷ 4 = 15."
+    },
+    {
+      tema: "aleatorio",
+      habilidad: "Probabilidad",
+      dificultad: "Medio",
+      pregunta: "Al lanzar un dado común de seis caras, ¿cuál es la probabilidad de obtener un número mayor que 4?",
+      opciones: ["1/6", "1/3", "1/2", "2/3"],
+      correcta: 1,
+      explicacion: "Los resultados posibles son 1, 2, 3, 4, 5 y 6 (seis en total). Los números mayores que 4 son 5 y 6, es decir, 2 casos favorables. La probabilidad es 2/6, que simplificada es 1/3. La opción 2/3 sería la probabilidad de sacar 4 o menos."
+    }
+  ],
+
+  "colombia/saber9/ciencias-naturales": [
+    {
+      tema: "uso",
+      habilidad: "Densidad",
+      dificultad: "Fácil",
+      pregunta: "Un objeto tiene una masa de 300 g y un volumen de 100 cm³. ¿Cuál es su densidad?",
+      opciones: ["0,33 g/cm³", "30 g/cm³", "3 g/cm³", "300 g/cm³"],
+      correcta: 2,
+      explicacion: "La densidad se calcula dividiendo la masa entre el volumen: d = m ÷ V = 300 g ÷ 100 cm³ = 3 g/cm³. La opción 0,33 g/cm³ resultaría de dividir al revés (100 ÷ 300), y las otras dos no corresponden al cociente."
+    },
+    {
+      tema: "uso",
+      habilidad: "Estructura atómica",
+      dificultad: "Medio",
+      pregunta: "El número atómico de un átomo indica...",
+      opciones: [
+        "la cantidad de electrones libres que siempre tiene.",
+        "la cantidad de neutrones en su núcleo.",
+        "la masa total del átomo.",
+        "la cantidad de protones en su núcleo."
+      ],
+      correcta: 3,
+      explicacion: "El número atómico (Z) es la cantidad de protones del núcleo y es lo que identifica a cada elemento. En un átomo neutro coincide con el número de electrones, pero no indica los neutrones (eso es el número másico menos Z) ni la masa total."
+    },
+    {
+      tema: "explicacion",
+      habilidad: "Sistema circulatorio",
+      dificultad: "Fácil",
+      pregunta: "¿Cuál es la función principal de los glóbulos rojos?",
+      opciones: [
+        "Defender el organismo de infecciones.",
+        "Transportar oxígeno desde los pulmones a las células.",
+        "Producir insulina para regular el azúcar.",
+        "Formar coágulos para detener las hemorragias."
+      ],
+      correcta: 1,
+      explicacion: "Los glóbulos rojos contienen hemoglobina, una proteína que capta oxígeno en los pulmones y lo lleva a todo el cuerpo. Defendernos de infecciones es función de los glóbulos blancos, la insulina la produce el páncreas y los coágulos se forman gracias a las plaquetas."
+    },
+    {
+      tema: "explicacion",
+      habilidad: "Fuerza y movimiento",
+      dificultad: "Medio",
+      pregunta: "Un ciclista viaja a velocidad constante en una carretera recta. ¿Qué se puede afirmar sobre la fuerza neta que actúa sobre él y su bicicleta?",
+      opciones: [
+        "Es cero, porque no hay cambio en la velocidad ni en la dirección.",
+        "Es cada vez mayor, porque se está moviendo.",
+        "Es hacia atrás, porque siempre existe rozamiento.",
+        "Es cero solo cuando está quieto."
+      ],
+      correcta: 0,
+      explicacion: "Según la primera ley de Newton, un cuerpo mantiene su velocidad constante si la fuerza neta sobre él es cero. Eso no significa que no haya fuerzas: el empuje al pedalear se equilibra con el rozamiento y el aire. Por eso la fuerza neta es cero también cuando se mueve a velocidad constante."
+    },
+    {
+      tema: "indagacion",
+      habilidad: "Interpretación de datos",
+      dificultad: "Medio",
+      tabla: {
+        encabezados: ["Temperatura (°C)", "Semillas germinadas (de 50)"],
+        filas: [
+          ["10", "8"],
+          ["20", "42"],
+          ["30", "35"],
+          ["40", "5"]
+        ]
+      },
+      pregunta: "Un estudiante sembró 50 semillas a distintas temperaturas y contó cuántas germinaron. ¿Qué conclusión apoya mejor la tabla?",
+      opciones: [
+        "A mayor temperatura, siempre germinan más semillas.",
+        "La temperatura más favorable para la germinación en este experimento estuvo cerca de los 20 °C.",
+        "Las semillas no germinan a ninguna temperatura.",
+        "A 40 °C germinaron casi todas las semillas."
+      ],
+      correcta: 1,
+      explicacion: "La mayor cantidad de semillas germinadas (42 de 50) se dio a 20 °C. Al subir a 30 °C bajó a 35 y a 40 °C solo germinaron 5. Por eso la conclusión es que 20 °C fue la temperatura más favorable. La primera opción es falsa porque a 40 °C germinaron muy pocas."
+    }
+  ],
+
+  "colombia/saber9/competencias-ciudadanas": [
+    {
+      tema: "convivencia",
+      habilidad: "Convivencia digital",
+      dificultad: "Medio",
+      pregunta: "En un grupo de mensajes del curso, un estudiante publica una foto burlona de una compañera. ¿Qué acción es más adecuada?",
+      opciones: [
+        "Reenviar la foto para que todos se enteren.",
+        "No compartirla, pedir que la borren y apoyar a la compañera, informando a un adulto si es necesario.",
+        "Responder con burlas aún más fuertes.",
+        "Salir del grupo y no decir nada."
+      ],
+      correcta: 1,
+      explicacion: "Publicar fotos para burlarse es acoso escolar y vulnera la dignidad de la compañera. Lo correcto es no difundir la imagen, pedir que la borren, apoyar a la persona afectada y avisar a un adulto si la situación continúa. Reenviarla o responder con más burlas empeora el daño, y salir del grupo sin hacer nada deja sola a la compañera."
+    },
+    {
+      tema: "convivencia",
+      habilidad: "Justicia y derechos",
+      dificultad: "Medio",
+      pregunta: "Un tendero sospecha que un joven robó en su tienda y quiere castigarlo él mismo. ¿Por qué es incorrecto?",
+      opciones: [
+        "Porque la ley solo se aplica a los adultos.",
+        "Porque el robo nunca es un delito.",
+        "Porque los jóvenes no tienen derechos.",
+        "Porque solo las autoridades competentes pueden investigar y sancionar; castigar por cuenta propia puede violar derechos."
+      ],
+      correcta: 3,
+      explicacion: "En un Estado de derecho nadie puede tomar justicia por mano propia. Las autoridades competentes deben investigar y, si corresponde, sancionar, respetando el derecho a la defensa. El robo sí es un delito y todas las personas, también los jóvenes, tienen derechos."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Participación ciudadana",
+      dificultad: "Medio",
+      pregunta: "¿Cuál de las siguientes situaciones es un ejemplo de participación democrática?",
+      opciones: [
+        "Un grupo de vecinos se reúne, discute un problema del barrio y lleva una propuesta al concejo.",
+        "Una persona impone su opinión a gritos en una reunión.",
+        "Un funcionario decide todo sin escuchar a nadie.",
+        "Un grupo rompe los carteles de una campaña política."
+      ],
+      correcta: 0,
+      explicacion: "Participar democráticamente significa organizarse, dialogar y presentar propuestas por los canales legítimos para incidir en las decisiones públicas. Imponer la opinión a gritos, decidir sin escuchar o destruir bienes de una campaña atenta contra la convivencia y los derechos de los demás."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Ramas del poder público",
+      dificultad: "Medio",
+      pregunta: "¿Cuál es la función principal de la rama judicial en Colombia?",
+      opciones: [
+        "Hacer las leyes.",
+        "Administrar los recursos públicos.",
+        "Administrar justicia y resolver los conflictos según la ley.",
+        "Elegir al presidente de la República."
+      ],
+      correcta: 2,
+      explicacion: "La rama judicial administra justicia: son los jueces y tribunales quienes resuelven los conflictos y hacen cumplir la ley. Hacer las leyes corresponde al Congreso (rama legislativa), y administrar los recursos y gobernar, al Gobierno (rama ejecutiva)."
+    },
+    {
+      tema: "pluralidad",
+      habilidad: "Diversidad cultural",
+      dificultad: "Medio",
+      pregunta: "La Constitución de 1991 reconoce la diversidad étnica y cultural de la nación. ¿Qué situación respeta ese principio?",
+      opciones: [
+        "Prohibir que se hablen lenguas indígenas en la escuela.",
+        "Obligar a todos a abandonar sus costumbres.",
+        "Valorar las lenguas y tradiciones de los pueblos indígenas y afrocolombianos como parte de la riqueza del país.",
+        "Tratar como inferiores a quienes vienen de otras regiones."
+      ],
+      correcta: 2,
+      explicacion: "Colombia es un país pluricultural y multilingüe, y la Constitución protege esa diversidad. Valorar las lenguas y tradiciones de los pueblos indígenas y afrocolombianos respeta ese principio. Prohibir lenguas, obligar a abandonar costumbres o discriminar a personas de otras regiones lo contradicen."
+    }
+  ],
+
+  // ================= COLOMBIA · SABER TyT =================
+
+  "colombia/sabertyt/razonamiento-cuantitativo": [
+    {
+      tema: "interpretacion",
+      habilidad: "Porcentajes",
+      dificultad: "Fácil",
+      pregunta: "En una tienda se vendieron 240 camisetas en el semestre: 90 en el primer trimestre y 150 en el segundo. ¿Qué porcentaje del total se vendió en el segundo trimestre?",
+      opciones: ["62,5 %", "60 %", "37,5 %", "65 %"],
+      correcta: 0,
+      explicacion: "El porcentaje se calcula dividiendo la parte entre el total y multiplicando por 100: (150 ÷ 240) × 100 = 0,625 × 100 = 62,5 %. El 37,5 % corresponde al primer trimestre (90 ÷ 240), es decir, lo que falta para completar el 100 %."
+    },
+    {
+      tema: "interpretacion",
+      habilidad: "Lectura de tablas",
+      dificultad: "Medio",
+      tabla: {
+        encabezados: ["Mes", "Consumo de agua (m³)"],
+        filas: [
+          ["Enero", "18"],
+          ["Febrero", "22"],
+          ["Marzo", "20"],
+          ["Abril", "15"]
+        ]
+      },
+      pregunta: "¿En qué porcentaje disminuyó el consumo de agua de marzo a abril?",
+      opciones: ["5 %", "20 %", "25 %", "33 %"],
+      correcta: 2,
+      explicacion: "El consumo bajó de 20 m³ a 15 m³, es decir, 5 m³. La disminución porcentual se calcula respecto al valor inicial (marzo): (5 ÷ 20) × 100 = 25 %. La opción 33 % correspondería a comparar los 5 m³ con el valor de abril (5 ÷ 15), que es el aumento de abril a marzo, no la disminución."
+    },
+    {
+      tema: "formulacion",
+      habilidad: "Ecuaciones lineales",
+      dificultad: "Fácil",
+      pregunta: "Un técnico cobra $45.000 por la visita más $25.000 por cada hora de trabajo. Si una reparación costó $120.000, ¿cuántas horas trabajó?",
+      opciones: ["2 horas", "5 horas", "4 horas", "3 horas"],
+      correcta: 3,
+      explicacion: "El costo se modela como 45.000 + 25.000h = 120.000. Al restar la visita quedan 25.000h = 75.000, y al dividir entre 25.000 se obtiene h = 3 horas. Se puede comprobar: 45.000 + 3 × 25.000 = 120.000."
+    },
+    {
+      tema: "formulacion",
+      habilidad: "Perímetro",
+      dificultad: "Medio",
+      pregunta: "Se quiere cercar un terreno rectangular de 15 m de largo por 9 m de ancho con dos vueltas de alambre. ¿Cuántos metros de alambre se necesitan?",
+      opciones: ["24 m", "48 m", "96 m", "135 m"],
+      correcta: 2,
+      explicacion: "Una vuelta de alambre debe recorrer todo el perímetro: 2 × (15 + 9) = 48 m. Como se dan dos vueltas, se necesitan 48 × 2 = 96 m. La opción 135 m corresponde al área del terreno (15 × 9 = 135 m²), que no sirve para calcular la cerca."
+    },
+    {
+      tema: "argumentacion",
+      habilidad: "Comparación de modelos",
+      dificultad: "Medio",
+      pregunta: "El Plan A de telefonía cobra $30.000 fijos al mes. El Plan B cobra $20.000 fijos más $500 por cada minuto de llamadas. ¿A partir de cuántos minutos de llamadas al mes resulta más económico el Plan A?",
+      opciones: ["A partir de 20 minutos", "A partir de 21 minutos", "A partir de 40 minutos", "Nunca resulta más económico"],
+      correcta: 1,
+      explicacion: "El Plan A conviene cuando 30.000 < 20.000 + 500m. Restando 20.000 queda 10.000 < 500m, y dividiendo entre 500, 20 < m. Es decir, el Plan A es más barato cuando se habla más de 20 minutos. Justo a los 20 minutos ambos planes cuestan $30.000, así que con minutos enteros conviene a partir de 21."
+    }
+  ],
+
+  "colombia/sabertyt/lectura-critica": [
+    {
+      tema: "comprension",
+      habilidad: "Comprensión literal",
+      dificultad: "Fácil",
+      texto: "Dormir bien no es un lujo, sino una necesidad del cuerpo y de la mente. Durante el sueño, el cerebro ordena lo aprendido durante el día y el organismo repara tejidos. Sin embargo, muchas personas sacrifican horas de sueño para trabajar o mirar el celular, sin saber que al día siguiente rinden menos y cometen más errores.",
+      pregunta: "Según el texto, ¿qué ocurre durante el sueño?",
+      opciones: [
+        "El cerebro ordena lo aprendido y el organismo repara tejidos.",
+        "El cerebro se apaga por completo.",
+        "Las personas rinden más al día siguiente aunque duerman poco.",
+        "Se pierde toda la información aprendida durante el día."
+      ],
+      correcta: 0,
+      explicacion: "El texto lo dice de forma explícita: durante el sueño, «el cerebro ordena lo aprendido durante el día y el organismo repara tejidos». No dice que el cerebro se apague; al contrario, trabaja. Y quienes sacrifican sueño rinden menos, no más."
+    },
+    {
+      tema: "comprension",
+      habilidad: "Significado de expresiones",
+      dificultad: "Fácil",
+      texto: "Dormir bien no es un lujo, sino una necesidad del cuerpo y de la mente. Durante el sueño, el cerebro ordena lo aprendido durante el día y el organismo repara tejidos. Sin embargo, muchas personas sacrifican horas de sueño para trabajar o mirar el celular, sin saber que al día siguiente rinden menos y cometen más errores.",
+      pregunta: "¿Qué quiere decir el autor con la expresión «Dormir bien no es un lujo, sino una necesidad»?",
+      opciones: [
+        "Que dormir es un gasto innecesario.",
+        "Que se puede reemplazar el sueño con trabajo.",
+        "Que solo las personas ricas pueden dormir bien.",
+        "Que el sueño no es un privilegio, sino algo indispensable para el cuerpo y la mente."
+      ],
+      correcta: 3,
+      explicacion: "Un lujo es algo prescindible o reservado para pocos; una necesidad es algo indispensable. El autor usa el contraste para decir que dormir bien es imprescindible para el cuerpo y la mente, no un privilegio. Las demás opciones van en contra de esa idea."
+    },
+    {
+      tema: "inferencia",
+      habilidad: "Inferencia",
+      dificultad: "Medio",
+      texto: "En la tienda del barrio, los vecinos empezaron a dejar sus llaves en un tablero cuando iban a comprar. Al principio era solo una costumbre del dueño; con el tiempo, el tablero se llenó de llaves con nombres escritos en cinta adhesiva. Un día, una señora que vivía sola olvidó las suyas y el dueño se las guardó hasta la noche.",
+      pregunta: "¿Qué se puede inferir sobre la costumbre del tablero de llaves?",
+      opciones: [
+        "El dueño de la tienda obligó a los vecinos a dejar sus llaves.",
+        "Los vecinos dejaron de visitar la tienda por desconfianza.",
+        "El tablero se convirtió en una ayuda práctica y de confianza para la comunidad.",
+        "La señora perdió su casa porque olvidó las llaves."
+      ],
+      correcta: 2,
+      explicacion: "El texto cuenta que lo que empezó como una costumbre del dueño terminó siendo un tablero lleno de llaves con nombre y que, cuando una vecina olvidó las suyas, el dueño se las guardó. De ahí se infiere que la práctica se volvió una ayuda práctica basada en la confianza. Nada indica obligación, pérdida de la casa ni desconfianza."
+    },
+    {
+      tema: "inferencia",
+      habilidad: "Idea central",
+      dificultad: "Medio",
+      texto: "Pocas veces recordamos el nombre de quien nos atendió en una tienda, pero casi siempre recordamos si nos trató bien. Un saludo amable, una explicación clara y una sonrisa pueden pesar más que el precio en la decisión de volver a un lugar.",
+      pregunta: "¿Cuál es la idea central del texto?",
+      opciones: [
+        "Los nombres de los vendedores son difíciles de recordar.",
+        "El buen trato al cliente influye mucho en que una persona regrese a un negocio.",
+        "El precio es lo único que importa al comprar.",
+        "Las tiendas deberían contratar más empleados."
+      ],
+      correcta: 1,
+      explicacion: "El texto contrapone el nombre del vendedor (que se olvida) con el buen trato (que se recuerda) y concluye que un saludo amable puede pesar más que el precio al decidir volver. El detalle sobre los nombres es solo el punto de partida, y la opción del precio dice lo contrario de lo que se afirma."
+    },
+    {
+      tema: "argumentos",
+      habilidad: "Estrategia argumentativa",
+      dificultad: "Medio",
+      texto: "Algunos proponen ampliar el horario de las bibliotecas públicas hasta la medianoche para que los estudiantes tengan dónde estudiar. Sin embargo, abrir más horas exige contratar personal y pagar más servicios. Si no se cuenta con ese presupuesto, tal vez sea mejor invertir primero en mejorar las bibliotecas escolares de los barrios.",
+      pregunta: "¿Qué estrategia usa el autor para defender su propuesta?",
+      opciones: [
+        "Cita datos estadísticos de una investigación.",
+        "Reconoce una dificultad práctica (el costo) y plantea una alternativa más viable.",
+        "Ataca a quienes proponen ampliar el horario sin dar razones.",
+        "Cuenta una experiencia personal."
+      ],
+      correcta: 1,
+      explicacion: "El autor no insulta ni descalifica a quienes proponen ampliar el horario: les reconoce una objeción práctica, el costo del personal y los servicios, y a partir de ella sugiere una alternativa, invertir primero en las bibliotecas escolares. No cita estadísticas ni narra una experiencia personal."
+    }
+  ],
+
+  "colombia/sabertyt/competencias-ciudadanas": [
+    {
+      tema: "convivencia",
+      habilidad: "Resolución de conflictos",
+      dificultad: "Fácil",
+      pregunta: "Los vecinos de un edificio tienen un conflicto por el ruido de una tienda en las noches. ¿Cuál es la vía más constructiva?",
+      opciones: [
+        "Acordar horarios de música y ruido mediante el diálogo y, si no hay acuerdo, acudir a la autoridad competente.",
+        "Dañar la tienda para que cierre.",
+        "Amenazar al dueño de la tienda.",
+        "Ignorar el problema para siempre."
+      ],
+      correcta: 0,
+      explicacion: "La vía más constructiva es dialogar para llegar a un acuerdo justo y, si no se logra, usar los canales legales e institucionales. Dañar la tienda o amenazar son acciones ilegales que agravan el conflicto, e ignorarlo no lo resuelve."
+    },
+    {
+      tema: "convivencia",
+      habilidad: "Respeto a la ley",
+      dificultad: "Medio",
+      pregunta: "Una persona firma un contrato de arrendamiento y deja de pagar el arriendo durante tres meses. ¿Qué es lo más correcto en un Estado social de derecho?",
+      opciones: [
+        "Que el arrendador la saque por la fuerza de la casa.",
+        "Que no pase nada, porque las deudas no se cobran.",
+        "Que la policía embargue los muebles sin orden.",
+        "Buscar un acuerdo o acudir a la justicia, porque nadie puede tomar justicia por mano propia."
+      ],
+      correcta: 3,
+      explicacion: "El contrato obliga a ambas partes y su incumplimiento debe resolverse por acuerdo o por las vías judiciales. En un Estado de derecho nadie puede hacer justicia por mano propia, desalojar por la fuerza ni embargar sin orden de autoridad competente. Y las deudas sí se pueden cobrar legalmente."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Participación ciudadana",
+      dificultad: "Fácil",
+      pregunta: "¿Cuál de las siguientes es una forma legítima de participar en la vida pública?",
+      opciones: [
+        "Bloquear vías y destruir bienes públicos.",
+        "Ofrecer dinero para cambiar el voto de una persona.",
+        "Organizar una marcha pacífica y presentar peticiones a las autoridades.",
+        "Difundir noticias falsas sobre un candidato."
+      ],
+      correcta: 2,
+      explicacion: "La Constitución garantiza el derecho a reunirse y manifestarse pacíficamente y a presentar peticiones respetuosas a las autoridades. Bloquear vías destruyendo bienes, comprar votos o difundir noticias falsas son conductas ilegales que dañan la democracia."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Control ciudadano",
+      dificultad: "Medio",
+      pregunta: "Un alcalde debe informar a la comunidad sobre cómo invierte los recursos públicos. ¿Cómo fortalece esto la democracia?",
+      opciones: [
+        "Elimina la necesidad de votar.",
+        "Permite que cualquiera gaste los recursos a su antojo.",
+        "Impide que los ciudadanos hagan preguntas.",
+        "Permite que los ciudadanos hagan seguimiento y exijan transparencia."
+      ],
+      correcta: 3,
+      explicacion: "La rendición de cuentas permite que la ciudadanía conozca en qué se gastan los recursos públicos, haga preguntas y exija transparencia y responsabilidad a los gobernantes. Eso fortalece la democracia; no elimina el voto ni autoriza a gastar los recursos de cualquier manera."
+    },
+    {
+      tema: "pluralidad",
+      habilidad: "Inclusión",
+      dificultad: "Medio",
+      pregunta: "Un grupo de personas con discapacidad auditiva necesita atención en una entidad pública. ¿Qué medida respeta la inclusión?",
+      opciones: [
+        "Negarles el servicio porque no oyen.",
+        "Ofrecer intérprete de lengua de señas o atención escrita para que puedan comunicarse.",
+        "Exigirles que hablen solo de viva voz.",
+        "Atenderlos solo cuando la oficina esté vacía."
+      ],
+      correcta: 1,
+      explicacion: "La inclusión implica eliminar las barreras que impiden a las personas ejercer sus derechos en igualdad de condiciones. Ofrecer un intérprete de lengua de señas o atención escrita permite la comunicación y garantiza el acceso al servicio. Negarlo, exigir algo imposible o aislarlos discrimina."
+    }
+  ],
+
+  "colombia/sabertyt/ingles": [
+    {
+      tema: "vocabulario",
+      habilidad: "Vocabulary in context",
+      dificultad: "Fácil",
+      pregunta: "Choose the word that best completes the sentence: «My brother is very ______; he gets up at 5 a.m. every day to exercise.»",
+      opciones: ["lazy", "bored", "careless", "hardworking"],
+      correcta: 3,
+      explicacion: "La pista es que se levanta a las 5 a. m. todos los días para hacer ejercicio. Eso describe a alguien disciplinado y trabajador: hardworking. Lazy significa perezoso, careless significa descuidado y bored significa aburrido."
+    },
+    {
+      tema: "vocabulario",
+      habilidad: "Antonyms",
+      dificultad: "Fácil",
+      pregunta: "Choose the word that has the opposite meaning of «expensive».",
+      opciones: ["cheap", "rich", "big", "fast"],
+      correcta: 0,
+      explicacion: "Expensive significa costoso o caro. Su antónimo es cheap, que significa barato. Rich significa rico (con dinero), big significa grande y fast significa rápido; ninguna de esas palabras se opone a «caro»."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Present simple",
+      dificultad: "Fácil",
+      pregunta: "Choose the correct option: «She ______ to music every night before sleeping.»",
+      opciones: ["listen", "listens", "listening", "to listen"],
+      correcta: 1,
+      explicacion: "En presente simple, con sujetos en tercera persona del singular (she, he, it) el verbo lleva -s: she listens. «Listen» se usa con I, you, we, they; «listening» necesita el verbo to be (she is listening) y «to listen» no completa la oración."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "First conditional",
+      dificultad: "Medio",
+      pregunta: "Choose the correct option: «If it ______ tomorrow, we will stay at home.»",
+      opciones: ["will rain", "rain", "rains", "rained"],
+      correcta: 2,
+      explicacion: "En el primer condicional, la parte que empieza con «if» usa presente simple y la otra usa will + verbo: If it rains, we will stay at home. «Will rain» no se usa después de if; «rain» sería para sujetos plurales (if they rain) y «rained» daría un significado de pasado hipotético que no corresponde a «tomorrow»."
+    },
+    {
+      tema: "lectura",
+      habilidad: "Reading comprehension",
+      dificultad: "Medio",
+      texto: "Hi! My name is Camila. I work as a nurse in a small hospital. I usually start my shift at 7:00 a.m. and finish at 3:00 p.m. On my days off, I love hiking in the mountains with my dog. Last month, we climbed a 2,500-meter hill in just four hours!",
+      pregunta: "What does Camila do on her days off?",
+      opciones: [
+        "She works at the hospital.",
+        "She goes hiking with her dog.",
+        "She climbs a 2,500-meter hill every day.",
+        "She starts her shift at 7:00 a.m."
+      ],
+      correcta: 1,
+      explicacion: "El texto dice: «On my days off, I love hiking in the mountains with my dog» (en sus días libres le encanta caminar por las montañas con su perro). Trabajar en el hospital y empezar a las 7:00 son actividades de sus días de trabajo, y la caminata de 2,500 metros fue el mes pasado, no todos los días."
+    }
+  ],
+
+  // ================= COLOMBIA · SABER PRO =================
+
+  "colombia/saberpro/razonamiento-cuantitativo": [
+    {
+      tema: "interpretacion",
+      habilidad: "Promedios ponderados",
+      dificultad: "Medio",
+      pregunta: "En un curso de 40 estudiantes, la nota promedio de un examen fue 3,2 sobre 5. Si 25 estudiantes obtuvieron en promedio 3,0, ¿cuál fue el promedio aproximado de los 15 estudiantes restantes?",
+      opciones: ["3,20", "3,40", "3,53", "3,80"],
+      correcta: 2,
+      explicacion: "La suma de todas las notas es 40 × 3,2 = 128. Los 25 primeros estudiantes suman 25 × 3,0 = 75. Entonces los 15 restantes suman 128 − 75 = 53, y su promedio es 53 ÷ 15 ≈ 3,53. No se puede promediar 3,2 y 3,0 directamente porque los grupos tienen tamaños distintos."
+    },
+    {
+      tema: "interpretacion",
+      habilidad: "Variación porcentual",
+      dificultad: "Medio",
+      pregunta: "Un producto cuesta $50.000 y sube un 20 %. Luego, sobre el nuevo precio, se aplica un descuento del 10 %. ¿Cuál es el precio final?",
+      opciones: ["$54.000", "$50.000", "$55.000", "$58.000"],
+      correcta: 0,
+      explicacion: "El aumento del 20 % lleva el precio a 50.000 × 1,20 = $60.000. El descuento del 10 % se aplica sobre ese nuevo precio: 60.000 × 0,90 = $54.000. No se vuelve al precio inicial ni queda en $55.000, porque el descuento se calcula sobre una base mayor."
+    },
+    {
+      tema: "formulacion",
+      habilidad: "Desigualdades",
+      dificultad: "Medio",
+      pregunta: "Una empresa de mudanzas cobra $80.000 por el desplazamiento más $12.000 por cada caja. Si el cliente tiene un presupuesto máximo de $250.000, ¿cuál es el número máximo de cajas que puede transportar?",
+      opciones: ["12 cajas", "21 cajas", "15 cajas", "14 cajas"],
+      correcta: 3,
+      explicacion: "Se necesita 80.000 + 12.000c ≤ 250.000. Al restar 80.000 queda 12.000c ≤ 170.000, así que c ≤ 14,16... Como las cajas son unidades enteras, el máximo es 14 cajas, con un costo de $248.000. Con 15 cajas el costo sería $260.000, que supera el presupuesto."
+    },
+    {
+      tema: "formulacion",
+      habilidad: "Volumen",
+      dificultad: "Medio",
+      pregunta: "Un tanque cilíndrico tiene 1 m de radio y 2 m de altura. ¿Cuál es su capacidad aproximada en litros? (Usa π ≈ 3,14 y recuerda que 1 m³ = 1.000 L).",
+      opciones: ["628 L", "6.280 L", "12.560 L", "62.800 L"],
+      correcta: 1,
+      explicacion: "El volumen del cilindro es V = π × r² × h = 3,14 × 1² × 2 = 6,28 m³. Como cada metro cúbico equivale a 1.000 litros, la capacidad es 6,28 × 1.000 = 6.280 litros. La opción 12.560 L resultaría de usar π ≈ 6,28 o de duplicar el resultado."
+    },
+    {
+      tema: "argumentacion",
+      habilidad: "Interpretación de datos",
+      dificultad: "Difícil",
+      pregunta: "En un municipio se comparó el número de accidentes de tránsito antes y después de instalar cámaras de velocidad. Antes hubo 120 accidentes al año; después, 78. ¿Cuál afirmación se puede sostener con estos datos?",
+      opciones: [
+        "Las cámaras fueron la única causa de la reducción.",
+        "El número de accidentes disminuyó un 35 % en ese municipio durante el periodo comparado.",
+        "Ya no hay accidentes en el municipio.",
+        "La velocidad promedio de todos los vehículos bajó a la mitad."
+      ],
+      correcta: 1,
+      explicacion: "La disminución fue de 120 − 78 = 42 accidentes, que respecto a los 120 iniciales es 42 ÷ 120 = 0,35, es decir, un 35 %. Con solo dos datos no se puede afirmar que las cámaras sean la única causa (pudieron influir otras medidas), ni que no haya accidentes (aún hubo 78), ni cuánto cambió la velocidad promedio."
+    }
+  ],
+
+  "colombia/saberpro/lectura-critica": [
+    {
+      tema: "comprension",
+      habilidad: "Comprensión literal",
+      dificultad: "Fácil",
+      texto: "La inteligencia artificial se ha vuelto una herramienta común en las oficinas. Redacta correos, resume informes y responde preguntas en segundos. Sin embargo, comete errores con seguridad: inventa datos que suenan plausibles y a veces no distingue una fuente confiable de un rumor. Por eso, quienes la usan deben verificar lo que produce antes de firmarlo.",
+      pregunta: "Según el texto, ¿por qué es necesario verificar lo que produce la inteligencia artificial?",
+      opciones: [
+        "Porque puede inventar datos y dar por buenas fuentes dudosas.",
+        "Porque tarda demasiado en responder.",
+        "Porque no sabe redactar correos.",
+        "Porque solo funciona sin conexión a internet."
+      ],
+      correcta: 0,
+      explicacion: "El texto afirma que la inteligencia artificial «inventa datos que suenan plausibles y a veces no distingue una fuente confiable de un rumor». Esa es la razón por la que se debe verificar lo que produce. El texto dice que redacta en segundos, no que tarda, y no habla de conexión a internet."
+    },
+    {
+      tema: "inferencia",
+      habilidad: "Actitud del autor",
+      dificultad: "Medio",
+      texto: "La inteligencia artificial se ha vuelto una herramienta común en las oficinas. Redacta correos, resume informes y responde preguntas en segundos. Sin embargo, comete errores con seguridad: inventa datos que suenan plausibles y a veces no distingue una fuente confiable de un rumor. Por eso, quienes la usan deben verificar lo que produce antes de firmarlo.",
+      pregunta: "¿Qué actitud frente a la inteligencia artificial recomienda el texto?",
+      opciones: [
+        "Rechazarla por completo por sus errores.",
+        "Usarla sin revisar porque escribe bien.",
+        "Aprovechar su rapidez, pero mantener la responsabilidad de revisar y decidir.",
+        "Confiar más en ella que en cualquier fuente."
+      ],
+      correcta: 2,
+      explicacion: "El texto reconoce las ventajas (rapidez, resúmenes) y también los riesgos (inventa datos, confunde fuentes). Por eso recomienda un punto medio: usarla, pero verificar lo producido antes de firmarlo. Ni el rechazo total ni la confianza ciega se deducen del texto."
+    },
+    {
+      tema: "comprension",
+      habilidad: "Información explícita",
+      dificultad: "Fácil",
+      texto: "Durante décadas se creyó que los espacios verdes solo embellecían las ciudades. Hoy, estudios en varias ciudades muestran que los barrios con más árboles registran temperaturas más bajas en verano, mejor calidad del aire y vecinos que caminan más. El beneficio no es únicamente estético: es también sanitario y climático.",
+      pregunta: "¿Qué idea se creía antes sobre los espacios verdes, según el texto?",
+      opciones: [
+        "Que mejoraban la calidad del aire.",
+        "Que aumentaban la actividad física de los vecinos.",
+        "Que reducían las temperaturas en verano.",
+        "Que solo servían para embellecer las ciudades."
+      ],
+      correcta: 3,
+      explicacion: "El texto lo dice al comienzo: «Durante décadas se creyó que los espacios verdes solo embellecían las ciudades». Las otras tres opciones son beneficios que, según el texto, muestran los estudios actuales, no lo que se creía antes."
+    },
+    {
+      tema: "inferencia",
+      habilidad: "Inferencia",
+      dificultad: "Medio",
+      texto: "Durante décadas se creyó que los espacios verdes solo embellecían las ciudades. Hoy, estudios en varias ciudades muestran que los barrios con más árboles registran temperaturas más bajas en verano, mejor calidad del aire y vecinos que caminan más. El beneficio no es únicamente estético: es también sanitario y climático.",
+      pregunta: "De la expresión «El beneficio no es únicamente estético» se puede inferir que...",
+      opciones: [
+        "la estética es el único beneficio de los árboles.",
+        "los espacios verdes tienen beneficios que van más allá de la apariencia de la ciudad.",
+        "los árboles no tienen ningún beneficio en verano.",
+        "la salud no tiene relación con las ciudades."
+      ],
+      correcta: 1,
+      explicacion: "Decir que el beneficio «no es únicamente estético» implica que la belleza del paisaje es solo una parte: también hay beneficios sanitarios (menos calor, aire más limpio, más actividad física) y climáticos. Las demás opciones niegan o distorsionan esa idea."
+    },
+    {
+      tema: "argumentos",
+      habilidad: "Postura del autor",
+      dificultad: "Medio",
+      texto: "Quienes defienden el teletrabajo afirman que reduce el tiempo de desplazamiento y mejora la conciliación familiar. Sus críticos responden que aísla a los trabajadores y dificulta el trabajo en equipo. Quizá ambos tengan razón: el resultado depende de la tarea y de la persona, y por eso las fórmulas mixtas suelen ser más razonables que las posiciones extremas.",
+      pregunta: "¿Cuál es la posición del autor del texto?",
+      opciones: [
+        "Defiende el teletrabajo sin ninguna reserva.",
+        "Rechaza el teletrabajo por completo.",
+        "Considera que las fórmulas mixtas pueden ser más razonables, porque el efecto depende de la tarea y de la persona.",
+        "Afirma que el trabajo en equipo nunca es importante."
+      ],
+      correcta: 2,
+      explicacion: "El autor presenta los argumentos a favor y en contra y luego toma partido: «el resultado depende de la tarea y de la persona, y por eso las fórmulas mixtas suelen ser más razonables que las posiciones extremas». No defiende ni rechaza el teletrabajo de forma absoluta, y no niega la importancia del trabajo en equipo."
+    }
+  ],
+
+  "colombia/saberpro/competencias-ciudadanas": [
+    {
+      tema: "convivencia",
+      habilidad: "Convivencia laboral",
+      dificultad: "Medio",
+      pregunta: "Una empleada informa a su jefe que un compañero la humilla delante de otros de forma constante. ¿Cuál debería ser el primer paso de la empresa?",
+      opciones: [
+        "Ignorar la queja para no generar problemas.",
+        "Pedirle que se defienda sola.",
+        "Trasladar inmediatamente a la empleada sin escucharla.",
+        "Escuchar a la empleada, activar el protocolo de convivencia laboral y garantizar que no sufra represalias."
+      ],
+      correcta: 3,
+      explicacion: "El acoso laboral es una conducta que vulnera la dignidad y la ley ordena a las empresas prevenirlo y atenderlo. Lo correcto es escuchar la queja, activar los procedimientos internos de convivencia laboral y proteger a la persona denunciante de represalias. Ignorar, trasladar sin escuchar o dejarla sola no protege sus derechos."
+    },
+    {
+      tema: "convivencia",
+      habilidad: "Lucha contra la corrupción",
+      dificultad: "Medio",
+      pregunta: "Un funcionario le pide dinero a un ciudadano para agilizar un trámite gratuito. ¿Qué debe hacer el ciudadano?",
+      opciones: [
+        "Pagar rápido para evitar problemas.",
+        "Negarse a pagar y denunciar el hecho ante las autoridades de control.",
+        "Ofrecer más dinero para que se lo hagan aún más rápido.",
+        "Publicar en redes sociales los datos personales del funcionario."
+      ],
+      correcta: 1,
+      explicacion: "Pedir dinero por un trámite gratuito es un acto de corrupción. El ciudadano no debe pagar y debe denunciar el hecho ante los organismos de control competentes. Pagar o sobornar agrava el delito, y divulgar datos personales del funcionario para atacarlo tampoco es la vía legal."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Órganos de control",
+      dificultad: "Medio",
+      pregunta: "¿Cuál es la función principal de la Contraloría General de la República?",
+      opciones: [
+        "Administrar justicia en los procesos penales.",
+        "Vigilar y controlar el manejo de los recursos públicos.",
+        "Hacer las leyes de la República.",
+        "Convocar y organizar las elecciones."
+      ],
+      correcta: 1,
+      explicacion: "La Contraloría es el máximo órgano de control fiscal: vigila y controla cómo se manejan los recursos públicos. Administrar justicia es función de la rama judicial; hacer las leyes, del Congreso; y organizar las elecciones corresponde a la Registraduría Nacional y al Consejo Nacional Electoral."
+    },
+    {
+      tema: "participacion",
+      habilidad: "Rendición de cuentas",
+      dificultad: "Medio",
+      pregunta: "¿Cuál situación refleja mejor la rendición de cuentas en una universidad pública?",
+      opciones: [
+        "Publicar cada semestre un informe claro, accesible y verificable sobre ingresos, gastos y resultados, y responder preguntas de la comunidad.",
+        "Entregar el informe solo a personas de confianza.",
+        "No publicar información porque toda es confidencial.",
+        "Cambiar las cifras según quién pregunte."
+      ],
+      correcta: 0,
+      explicacion: "La rendición de cuentas implica informar de manera transparente, accesible y verificable sobre el uso de los recursos y los resultados, y abrir espacios para preguntas y críticas. Limitar la información a allegados, ocultarla o manipular las cifras contradice ese deber."
+    },
+    {
+      tema: "pluralidad",
+      habilidad: "Igualdad e inclusión",
+      dificultad: "Medio",
+      pregunta: "En una empresa, las personas con discapacidad han tenido menos oportunidades de empleo. ¿Qué medida se orienta a la inclusión?",
+      opciones: [
+        "Exigir requisitos que todos cumplan, aunque dejen por fuera a las personas con discapacidad.",
+        "Asumir que no pueden trabajar y no entrevistarlas.",
+        "Adaptar los puestos de trabajo y ofrecer condiciones razonables para que puedan participar en igualdad de condiciones.",
+        "Contratarlas solo para cumplir una cifra, sin adaptación ni apoyo."
+      ],
+      correcta: 2,
+      explicacion: "La igualdad material no consiste solo en tratar a todos igual, sino en eliminar las barreras que impiden la participación real. Adaptar los puestos y ofrecer ajustes razonables permite que las personas con discapacidad trabajen en igualdad de condiciones. Excluirlas, darlas por incapaces o contratarlas sin apoyo mantiene la desigualdad."
+    }
+  ],
+
+  "colombia/saberpro/ingles": [
+    {
+      tema: "vocabulario",
+      habilidad: "Vocabulary in context",
+      dificultad: "Medio",
+      pregunta: "Choose the word that best completes the sentence: «Although the initial results were disappointing, the researchers decided to ______ the experiment with a larger sample.»",
+      opciones: ["replicate", "reply", "regret", "represent"],
+      correcta: 0,
+      explicacion: "El contexto habla de una investigación con resultados decepcionantes y una muestra más grande. La palabra que indica repetir el experimento para comprobarlo es replicate (replicar). Reply significa responder, regret significa lamentar y represent significa representar; ninguna completa el sentido."
+    },
+    {
+      tema: "vocabulario",
+      habilidad: "Vocabulary in context",
+      dificultad: "Medio",
+      pregunta: "The word «scarce» in «Fresh water is becoming scarce in many regions» is closest in meaning to:",
+      opciones: ["abundant", "insufficient", "polluted", "expensive"],
+      correcta: 1,
+      explicacion: "Scarce significa escaso, insuficiente. La oración dice que el agua dulce se está volviendo escasa en muchas regiones, es decir, insufficient. Abundant es lo contrario (abundante); polluted significa contaminada y expensive, costosa."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Past perfect",
+      dificultad: "Medio",
+      pregunta: "Choose the correct option: «By the time the manager arrived, the team ______ the report.»",
+      opciones: ["has finished", "was finish", "finishes", "had finished"],
+      correcta: 3,
+      explicacion: "Para una acción que ya había terminado antes de otra acción en el pasado se usa el past perfect (had + participio): had finished. «Has finished» es present perfect, «finishes» es presente y «was finish» es incorrecto gramaticalmente."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Relative clauses",
+      dificultad: "Medio",
+      pregunta: "Choose the correct option: «The proposal, ______ was submitted last week, is still under review.»",
+      opciones: ["who", "whose", "which", "whom"],
+      correcta: 2,
+      explicacion: "La oración habla de una cosa (the proposal) y usa una cláusula explicativa entre comas. En ese caso se usa which. Who y whom se usan para personas; whose indica posesión (cuyo/cuya) y no corresponde aquí."
+    },
+    {
+      tema: "lectura",
+      habilidad: "Reading comprehension",
+      dificultad: "Medio",
+      texto: "A recent study followed 2,000 workers for five years and found that those who took short breaks every 90 minutes reported less stress and made fewer mistakes than those who worked without pausing. The researchers caution, however, that breaks are useful only when they involve stepping away from the screen; checking social media at the desk did not produce the same effect.",
+      pregunta: "According to the study, what kind of break was associated with less stress and fewer mistakes?",
+      opciones: [
+        "Any break, including checking social media at the desk.",
+        "Only long vacations.",
+        "Working without pausing.",
+        "Breaks that involved stepping away from the screen."
+      ],
+      correcta: 3,
+      explicacion: "El estudio encontró que quienes tomaban pausas breves cada 90 minutos tenían menos estrés y cometían menos errores, pero los investigadores aclaran que las pausas solo sirven si implican alejarse de la pantalla. Revisar redes sociales en el escritorio no produjo el mismo efecto, y las vacaciones no se mencionan."
+    }
+  ],
+
+  // ================= CHILE · PAES =================
+
+  "chile/paes/competencia-lectora": [
+    {
+      tema: "localizar",
+      habilidad: "Localizar información explícita",
+      dificultad: "Fácil",
+      texto: "El archipiélago de Chiloé, en el sur de Chile, es conocido por sus iglesias de madera, construidas por carpinteros locales a partir del siglo XVII. Muchas de ellas fueron declaradas Patrimonio de la Humanidad por la UNESCO en el año 2000 y se caracterizan por sus tejados de tejuela de ciprés y su integración con el paisaje.",
+      pregunta: "Según el texto, ¿qué material destaca en los tejados de las iglesias de Chiloé?",
+      opciones: ["Tejuela de ciprés.", "Piedra volcánica.", "Zinc importado.", "Adobe y caña."],
+      correcta: 0,
+      explicacion: "El texto dice que las iglesias «se caracterizan por sus tejados de tejuela de ciprés». Los otros materiales no se mencionan. En este tipo de pregunta basta con buscar en el texto la palabra clave «tejados» y leer lo que sigue."
+    },
+    {
+      tema: "localizar",
+      habilidad: "Localizar información explícita",
+      dificultad: "Fácil",
+      texto: "El archipiélago de Chiloé, en el sur de Chile, es conocido por sus iglesias de madera, construidas por carpinteros locales a partir del siglo XVII. Muchas de ellas fueron declaradas Patrimonio de la Humanidad por la UNESCO en el año 2000 y se caracterizan por sus tejados de tejuela de ciprés y su integración con el paisaje.",
+      pregunta: "¿En qué año fueron declaradas Patrimonio de la Humanidad muchas de estas iglesias?",
+      opciones: ["1700", "1900", "2000", "2020"],
+      correcta: 2,
+      explicacion: "El texto dice que la UNESCO las declaró Patrimonio de la Humanidad «en el año 2000». El siglo XVII aparece como la época en que empezaron a construirse, no como el año de la declaración."
+    },
+    {
+      tema: "interpretar",
+      habilidad: "Interpretar y relacionar",
+      dificultad: "Medio",
+      texto: "A diferencia de otras aves, el pingüino de Humboldt no puede volar, pero nada a gran velocidad gracias a sus alas rígidas, que funcionan como aletas. Habita las costas de Chile y Perú, donde sigue al cardumen de peces que le sirve de alimento. La contaminación y la pesca excesiva han reducido su población en las últimas décadas.",
+      pregunta: "¿Por qué se dice que las alas del pingüino de Humboldt «funcionan como aletas»?",
+      opciones: [
+        "Porque le permiten volar más alto.",
+        "Porque cambian de color según la estación.",
+        "Porque le ayudan a caminar sobre la arena.",
+        "Porque le sirven para nadar velozmente bajo el agua."
+      ],
+      correcta: 3,
+      explicacion: "El texto dice que el pingüino no puede volar, pero nada a gran velocidad gracias a sus alas rígidas, que funcionan como aletas. La comparación con las aletas se explica, entonces, porque le sirven para nadar. La opción de volar contradice el texto y las otras dos no tienen respaldo en él."
+    },
+    {
+      tema: "interpretar",
+      habilidad: "Interpretar y relacionar",
+      dificultad: "Medio",
+      texto: "A diferencia de otras aves, el pingüino de Humboldt no puede volar, pero nada a gran velocidad gracias a sus alas rígidas, que funcionan como aletas. Habita las costas de Chile y Perú, donde sigue al cardumen de peces que le sirve de alimento. La contaminación y la pesca excesiva han reducido su población en las últimas décadas.",
+      pregunta: "¿Qué relación existe entre la pesca excesiva y el pingüino de Humboldt según el texto?",
+      opciones: [
+        "La pesca excesiva le ofrece más alimento.",
+        "Al reducirse los peces de los que se alimenta, su población disminuye.",
+        "La pesca excesiva no tiene relación con el pingüino.",
+        "La pesca excesiva lo obliga a volar hacia el interior."
+      ],
+      correcta: 1,
+      explicacion: "El texto dice que el pingüino sigue al cardumen de peces que le sirve de alimento y que la contaminación y la pesca excesiva han reducido su población. Se relaciona así: si la pesca excesiva agota los peces, el pingüino tiene menos alimento y su población disminuye. No se dice que la pesca le dé más alimento ni que el pingüino vuele."
+    },
+    {
+      tema: "evaluar",
+      habilidad: "Reflexionar y evaluar",
+      dificultad: "Medio",
+      texto: "Cada vez más municipios instalan puntos limpios para reciclar. Sin embargo, un punto limpio no sirve de nada si las personas llegan con bolsas mezcladas: el vidrio, el cartón y el plástico deben separarse en casa. La educación ambiental empieza, entonces, mucho antes de llegar al contenedor.",
+      pregunta: "¿Cuál es la intención principal del autor al mencionar que «el vidrio, el cartón y el plástico deben separarse en casa»?",
+      opciones: [
+        "Criticar la existencia de los puntos limpios.",
+        "Explicar que el éxito del reciclaje depende también de lo que se hace antes, en el hogar.",
+        "Afirmar que reciclar es imposible sin tecnología.",
+        "Demostrar que los municipios no invierten en educación."
+      ],
+      correcta: 1,
+      explicacion: "El autor no está en contra de los puntos limpios: dice que son útiles solo si los residuos llegan separados. Con ese ejemplo refuerza su idea final: la educación ambiental empieza en casa, antes de llegar al contenedor. No afirma que reciclar sea imposible ni que los municipios no inviertan."
+    }
+  ],
+
+  "chile/paes/matematica1": [
+    {
+      tema: "numeros",
+      habilidad: "Porcentajes",
+      dificultad: "Fácil",
+      pregunta: "En una tienda, un artículo de $24.000 tiene un 25 % de descuento. ¿Cuánto se paga por él?",
+      opciones: ["$18.000", "$6.000", "$19.200", "$21.000"],
+      correcta: 0,
+      explicacion: "El 25 % de $24.000 es 0,25 × 24.000 = $6.000, que es el descuento. Se resta al precio original: 24.000 − 6.000 = $18.000. También se puede calcular directo el 75 %: 24.000 × 0,75 = $18.000. La opción $6.000 es solo el descuento."
+    },
+    {
+      tema: "numeros",
+      habilidad: "Proporcionalidad inversa",
+      dificultad: "Medio",
+      pregunta: "Si 4 pintores pintan una pared en 6 horas, trabajando al mismo ritmo, ¿cuánto demorarán 6 pintores en pintar la misma pared?",
+      opciones: ["3 horas", "9 horas", "4,5 horas", "4 horas"],
+      correcta: 3,
+      explicacion: "La cantidad de trabajo es 4 × 6 = 24 horas de un solo pintor. Repartidas entre 6 pintores: 24 ÷ 6 = 4 horas. Es una proporción inversa: al aumentar los pintores, el tiempo disminuye. La opción 9 horas aplicaría proporción directa por error."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Círculo",
+      dificultad: "Fácil",
+      pregunta: "Un círculo tiene un radio de 5 cm. ¿Cuál es su área aproximada? (Usa π ≈ 3,14).",
+      opciones: ["15,7 cm²", "31,4 cm²", "78,5 cm²", "157 cm²"],
+      correcta: 2,
+      explicacion: "El área del círculo es A = π × r² = 3,14 × 5² = 3,14 × 25 = 78,5 cm². La opción 31,4 cm² corresponde al perímetro o circunferencia (2 × π × r = 2 × 3,14 × 5), no al área, y 15,7 cm² es π × r."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Volumen",
+      dificultad: "Fácil",
+      pregunta: "Un cubo tiene 4 cm de arista. ¿Cuál es su volumen?",
+      opciones: ["16 cm³", "48 cm³", "64 cm³", "96 cm³"],
+      correcta: 2,
+      explicacion: "El volumen de un cubo es arista al cubo: V = 4 × 4 × 4 = 64 cm³. La opción 16 cm² sería el área de una cara (4 × 4); 48 cm³ resulta de multiplicar 12 aristas por 4 cm y 96 cm³ es el área total de las 6 caras (6 × 16), no el volumen."
+    },
+    {
+      tema: "datos",
+      habilidad: "Promedio ponderado",
+      dificultad: "Medio",
+      tabla: {
+        encabezados: ["Libros leídos en el mes", "Estudiantes"],
+        filas: [
+          ["0", "2"],
+          ["1", "6"],
+          ["2", "8"],
+          ["3", "4"]
+        ]
+      },
+      pregunta: "La tabla muestra cuántos libros leyó cada estudiante de un curso en un mes. ¿Cuál es el promedio de libros leídos por estudiante?",
+      opciones: ["1,5 libros", "1,7 libros", "2,0 libros", "2,5 libros"],
+      correcta: 1,
+      explicacion: "El total de estudiantes es 2 + 6 + 8 + 4 = 20. El total de libros leídos es 0×2 + 1×6 + 2×8 + 3×4 = 0 + 6 + 16 + 12 = 34. El promedio es 34 ÷ 20 = 1,7 libros por estudiante. No se puede promediar solo los valores 0, 1, 2 y 3 porque cada uno tiene distinta cantidad de estudiantes."
+    }
+  ],
+
+  "chile/paes/matematica2": [
+    {
+      tema: "algebra",
+      habilidad: "Funciones",
+      dificultad: "Medio",
+      pregunta: "Si f(x) = x² − 4x + 1, ¿cuál es el valor de f(3)?",
+      opciones: ["22", "1", "4", "−2"],
+      correcta: 3,
+      explicacion: "Se reemplaza x por 3: f(3) = 3² − 4×3 + 1 = 9 − 12 + 1 = −2. Hay que respetar la jerarquía de operaciones y los signos: 9 − 12 es −3 y −3 + 1 es −2."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Sistemas de ecuaciones",
+      dificultad: "Medio",
+      pregunta: "Resuelve el sistema: x + y = 10 y 2x − y = 5. ¿Cuánto vale x?",
+      opciones: ["3", "4", "5", "15"],
+      correcta: 2,
+      explicacion: "Al sumar las dos ecuaciones se elimina la y: (x + y) + (2x − y) = 10 + 5, es decir, 3x = 15, de donde x = 5. Reemplazando en la primera ecuación, y = 5. Se comprueba en la segunda: 2×5 − 5 = 5."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Teorema de Pitágoras",
+      dificultad: "Medio",
+      pregunta: "En un triángulo rectángulo, la hipotenusa mide 13 cm y uno de los catetos mide 5 cm. ¿Cuánto mide el otro cateto?",
+      opciones: ["8 cm", "12 cm", "13 cm", "18 cm"],
+      correcta: 1,
+      explicacion: "Por el teorema de Pitágoras, hipotenusa² = cateto² + cateto². Entonces 13² = 5² + c², es decir, 169 = 25 + c², de donde c² = 144 y c = 12 cm. La opción 18 cm resultaría de sumar 13 + 5, y 8 cm de restar 13 − 5."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Ecuación de la recta",
+      dificultad: "Medio",
+      pregunta: "¿Cuál es la ecuación de la recta que pasa por los puntos (1, 2) y (3, 6)?",
+      opciones: ["y = 2x", "y = 2x + 1", "y = 3x − 1", "y = x + 1"],
+      correcta: 0,
+      explicacion: "La pendiente es el cambio en y dividido entre el cambio en x: (6 − 2) ÷ (3 − 1) = 4 ÷ 2 = 2. Con el punto (1, 2): y − 2 = 2(x − 1), de donde y = 2x. Se comprueba con (3, 6): 2 × 3 = 6. Las otras rectas no pasan por los dos puntos."
+    },
+    {
+      tema: "probabilidad",
+      habilidad: "Probabilidad",
+      dificultad: "Medio",
+      pregunta: "Se elige al azar un número entero del 1 al 20. ¿Cuál es la probabilidad de que sea múltiplo de 3 o de 5?",
+      opciones: ["1/2", "9/20", "2/5", "11/20"],
+      correcta: 1,
+      explicacion: "Múltiplos de 3 del 1 al 20: 3, 6, 9, 12, 15 y 18 (6). Múltiplos de 5: 5, 10, 15 y 20 (4). El 15 se repite en ambas listas, así que se cuenta una sola vez: 6 + 4 − 1 = 9 casos favorables de 20 posibles. La probabilidad es 9/20."
+    }
+  ],
+
+  "chile/paes/ciencias": [
+    {
+      tema: "biologia",
+      habilidad: "Célula",
+      dificultad: "Fácil",
+      pregunta: "¿Cuál de las siguientes estructuras está presente tanto en las células animales como en las vegetales?",
+      opciones: ["Cloroplasto.", "Pared celular.", "Núcleo.", "Vacuola central gigante."],
+      correcta: 2,
+      explicacion: "Tanto las células animales como las vegetales son eucariontes y tienen núcleo, donde se guarda el material genético. Los cloroplastos y la pared celular son propios de las células vegetales, y la vacuola central gigante es característica de la célula vegetal adulta."
+    },
+    {
+      tema: "biologia",
+      habilidad: "Genética",
+      dificultad: "Medio",
+      pregunta: "Una mutación en el ADN de una célula puede...",
+      opciones: [
+        "aumentar siempre el tamaño del organismo.",
+        "cambiar la información para producir una proteína.",
+        "convertir a la célula en un virus.",
+        "impedir la respiración de todas las células del cuerpo."
+      ],
+      correcta: 1,
+      explicacion: "El ADN contiene la información para fabricar proteínas. Si cambia su secuencia (una mutación), puede cambiar la proteína que se produce y, con ella, algún rasgo o función celular. No siempre aumenta el tamaño del organismo, no transforma células en virus y no afecta necesariamente a todas las células."
+    },
+    {
+      tema: "fisica",
+      habilidad: "Cinemática",
+      dificultad: "Fácil",
+      pregunta: "Un auto se mueve a velocidad constante de 20 m/s durante 10 s. ¿Qué distancia recorre?",
+      opciones: ["2 m", "20 m", "200 m", "400 m"],
+      correcta: 2,
+      explicacion: "A velocidad constante, la distancia es velocidad por tiempo: d = v × t = 20 m/s × 10 s = 200 m. Las unidades se cancelan correctamente (m/s × s = m). Las otras opciones dividen mal o multiplican de más."
+    },
+    {
+      tema: "fisica",
+      habilidad: "Electricidad",
+      dificultad: "Medio",
+      pregunta: "Si un resistor de 10 Ω se conecta a una batería de 6 V, ¿cuál es la corriente que circula por él?",
+      opciones: ["0,6 A", "1,67 A", "16,7 A", "60 A"],
+      correcta: 0,
+      explicacion: "La ley de Ohm dice que V = I × R, por lo que I = V ÷ R = 6 V ÷ 10 Ω = 0,6 A. La opción 1,67 A resultaría de dividir R entre V (10 ÷ 6) y 60 A de multiplicar V por R."
+    },
+    {
+      tema: "quimica",
+      habilidad: "Conservación de la masa",
+      dificultad: "Medio",
+      pregunta: "En un recipiente cerrado, 10 g de una sustancia A reaccionan completamente con 15 g de una sustancia B y se produce una única sustancia C. ¿Cuántos gramos de C se forman?",
+      opciones: ["5 g", "10 g", "15 g", "25 g"],
+      correcta: 3,
+      explicacion: "Según la ley de conservación de la masa (Lavoisier), en un sistema cerrado la masa de los reactivos es igual a la masa de los productos. Por eso se forman 10 g + 15 g = 25 g de C. La opción 5 g resultaría de restar las masas en lugar de sumarlas."
+    }
+  ],
+
+  "chile/paes/historia-ciencias-sociales": [
+    {
+      tema: "historia",
+      habilidad: "Independencia de Chile",
+      dificultad: "Fácil",
+      pregunta: "¿Qué proceso histórico llevó a la independencia de Chile respecto de España a comienzos del siglo XIX?",
+      opciones: [
+        "La Revolución Industrial inglesa.",
+        "La Guerra Fría.",
+        "La Primera Guerra Mundial.",
+        "Las guerras de independencia hispanoamericanas, influidas por las ideas ilustradas y la crisis de la monarquía española."
+      ],
+      correcta: 3,
+      explicacion: "La independencia de Chile forma parte de las guerras de independencia hispanoamericanas de comienzos del siglo XIX. Influyeron las ideas de la Ilustración, la crisis de la monarquía española tras la invasión napoleónica y el ejemplo de otras colonias. La Revolución Industrial fue un proceso económico inglés y las guerras mundiales son del siglo XX."
+    },
+    {
+      tema: "historia",
+      habilidad: "Guerra Fría",
+      dificultad: "Medio",
+      pregunta: "¿Qué caracterizó al periodo de la Guerra Fría (1947–1991)?",
+      opciones: [
+        "La cooperación total entre Estados Unidos y la Unión Soviética.",
+        "La rivalidad política, económica e ideológica entre el bloque capitalista y el bloque socialista.",
+        "La desaparición de los Estados nacionales.",
+        "El fin de las alianzas militares en el mundo."
+      ],
+      correcta: 1,
+      explicacion: "Tras la Segunda Guerra Mundial, el mundo se dividió en dos bloques liderados por Estados Unidos (capitalista) y la Unión Soviética (socialista). Fue una rivalidad política, económica e ideológica que, aunque no enfrentó directamente a las dos potencias, generó conflictos en otros países y alianzas militares como la OTAN y el Pacto de Varsovia."
+    },
+    {
+      tema: "formacion",
+      habilidad: "Democracia",
+      dificultad: "Medio",
+      pregunta: "¿Cuál es un principio básico del Estado democrático de derecho?",
+      opciones: [
+        "La concentración de todos los poderes en una sola persona.",
+        "La separación de poderes y el respeto a los derechos fundamentales.",
+        "La censura previa de la prensa.",
+        "La imposibilidad de reclamar las decisiones públicas."
+      ],
+      correcta: 1,
+      explicacion: "En un Estado democrático de derecho el poder no se concentra en una sola persona: se reparte entre órganos (legislativo, ejecutivo y judicial) que se controlan entre sí. Además, las autoridades están sometidas a la ley y deben respetar los derechos fundamentales. La censura previa y la falta de reclamo son contrarias a la democracia."
+    },
+    {
+      tema: "economia",
+      habilidad: "Oferta y demanda",
+      dificultad: "Medio",
+      pregunta: "Si en un mercado la demanda de un producto aumenta mientras la oferta se mantiene igual, ¿qué ocurre normalmente con su precio?",
+      opciones: ["Tiende a subir.", "Tiende a bajar.", "Se mantiene exactamente igual.", "El producto desaparece del mercado."],
+      correcta: 0,
+      explicacion: "Si más personas quieren comprar el mismo producto y la cantidad disponible no cambia, el producto se vuelve relativamente más escaso. Ante una mayor demanda, los vendedores pueden subir el precio y aun así encontrar compradores. Si la oferta aumentara sin cambiar la demanda, el precio tendería a bajar."
+    },
+    {
+      tema: "economia",
+      habilidad: "Banco central",
+      dificultad: "Medio",
+      pregunta: "¿Cuál es una función típica del Banco Central de un país?",
+      opciones: [
+        "Cobrar los impuestos.",
+        "Administrar justicia.",
+        "Conducir la política monetaria para contribuir a la estabilidad de los precios.",
+        "Definir el presupuesto de la educación."
+      ],
+      correcta: 2,
+      explicacion: "El Banco Central conduce la política monetaria: regula la cantidad de dinero y las tasas de interés para controlar la inflación y contribuir a la estabilidad de los precios. Cobrar impuestos corresponde a la administración tributaria, administrar justicia a los tribunales y definir el presupuesto público al Gobierno y al Congreso."
+    }
+  ],
+
+  // ================= MÉXICO · EXANI-II =================
+  // En el EXANI-II cada pregunta tiene 3 opciones (A, B y C).
+
+  "mexico/exani2/comprension-lectora": [
+    {
+      tema: "literal",
+      habilidad: "Comprensión literal",
+      dificultad: "Fácil",
+      texto: "El ajolote es un anfibio originario de los canales de Xochimilco, en la Ciudad de México. A diferencia de otros anfibios, conserva sus branquias durante toda su vida adulta y puede regenerar extremidades completas cuando las pierde. Su nombre proviene del náhuatl axolotl, que significa «monstruo de agua», y hoy está en peligro de extinción debido a la contaminación y a la introducción de especies invasoras.",
+      pregunta: "Según el texto, ¿qué capacidad especial tiene el ajolote?",
+      opciones: [
+        "Regenerar extremidades completas.",
+        "Cambiar de sexo durante su vida.",
+        "Vivir fuera del agua toda su vida adulta."
+      ],
+      correcta: 0,
+      explicacion: "El texto dice que el ajolote «puede regenerar extremidades completas cuando las pierde». No menciona cambios de sexo y, al contrario, dice que conserva sus branquias durante toda su vida adulta, lo que indica que vive en el agua."
+    },
+    {
+      tema: "literal",
+      habilidad: "Comprensión literal",
+      dificultad: "Fácil",
+      texto: "El ajolote es un anfibio originario de los canales de Xochimilco, en la Ciudad de México. A diferencia de otros anfibios, conserva sus branquias durante toda su vida adulta y puede regenerar extremidades completas cuando las pierde. Su nombre proviene del náhuatl axolotl, que significa «monstruo de agua», y hoy está en peligro de extinción debido a la contaminación y a la introducción de especies invasoras.",
+      pregunta: "¿Cuál es una causa de que el ajolote esté en peligro de extinción, según el texto?",
+      opciones: [
+        "La falta de alimento en los canales.",
+        "La contaminación y la introducción de especies invasoras.",
+        "El hecho de conservar sus branquias."
+      ],
+      correcta: 1,
+      explicacion: "El texto señala que está en peligro «debido a la contaminación y a la introducción de especies invasoras». La falta de alimento no se menciona, y conservar las branquias es una característica de la especie, no una causa de extinción."
+    },
+    {
+      tema: "inferencial",
+      habilidad: "Comprensión inferencial",
+      dificultad: "Medio",
+      texto: "María dejó sobre la mesa su tarea de biología y salió al patio a colgar la ropa. Cuando volvió, la hoja estaba cubierta de huellas pequeñas y húmedas, y el saco de alimento del perro estaba abierto.",
+      pregunta: "¿Qué se puede inferir de lo que encontró María?",
+      opciones: [
+        "El perro se subió a la mesa y abrió su alimento.",
+        "Alguien robó el alimento del perro.",
+        "El viento mojó la tarea."
+      ],
+      correcta: 0,
+      explicacion: "Las huellas pequeñas sobre la hoja y el saco de alimento abierto apuntan al perro, el único animal mencionado en el texto. El viento no deja huellas ni abre un saco, y no hay ningún dato que indique un robo."
+    },
+    {
+      tema: "inferencial",
+      habilidad: "Comprensión inferencial",
+      dificultad: "Medio",
+      texto: "En las ciudades costeras, muchas familias instalan tinacos en las azoteas para almacenar agua. Aunque esto ayuda cuando el servicio se interrumpe, también crea criaderos de mosquitos si no se limpian y se tapan adecuadamente. Por eso, las campañas de salud insisten en revisarlos cada semana.",
+      pregunta: "¿Qué se desprende del texto sobre los tinacos?",
+      opciones: [
+        "Son la única causa de los problemas de agua en las ciudades costeras.",
+        "Deberían prohibirse en todas las ciudades costeras.",
+        "Pueden ser útiles, pero representan un riesgo sanitario si no se les da mantenimiento."
+      ],
+      correcta: 2,
+      explicacion: "El texto reconoce una ventaja (ayudan cuando se interrumpe el servicio) y un riesgo (criaderos de mosquitos si no se limpian ni se tapan). Por eso la conclusión es que son útiles pero requieren mantenimiento. No son la única causa de problemas de agua y el texto no pide prohibirlos."
+    },
+    {
+      tema: "critica",
+      habilidad: "Lectura crítica",
+      dificultad: "Medio",
+      texto: "Algunos consideran que prohibir el uso de celulares en las aulas mejora la atención de los estudiantes. Sin embargo, la evidencia es mixta: en algunas escuelas las prohibiciones reducen las distracciones, mientras que en otras los docentes prefieren integrar los celulares en actividades guiadas. El debate, por tanto, está lejos de cerrarse.",
+      pregunta: "¿Cuál es la postura del autor del texto?",
+      opciones: [
+        "Está totalmente a favor de prohibir los celulares.",
+        "Está totalmente en contra de prohibir los celulares.",
+        "Presenta el debate como abierto y con evidencia mixta."
+      ],
+      correcta: 2,
+      explicacion: "El autor no toma partido: menciona que la evidencia es mixta, da ejemplos de escuelas en las que la prohibición ayuda y de otras en las que se prefiere integrar los celulares, y concluye que «el debate está lejos de cerrarse». Por eso las posturas totales no corresponden."
+    }
+  ],
+
+  "mexico/exani2/redaccion-indirecta": [
+    {
+      tema: "coherencia",
+      habilidad: "Orden de las ideas",
+      dificultad: "Fácil",
+      pregunta: "Ordena las oraciones para formar un párrafo coherente: 1. Primero se mezclan la harina y la levadura con agua tibia. 2. Luego se amasa durante diez minutos. 3. Después se deja reposar hasta que la masa crezca. 4. Finalmente se hornea hasta que dore. ¿Cuál es el orden correcto?",
+      opciones: ["1, 2, 3, 4", "2, 1, 4, 3", "3, 2, 1, 4"],
+      correcta: 0,
+      explicacion: "Los marcadores de orden («primero», «luego», «después», «finalmente») indican la secuencia lógica de la receta: mezclar, amasar, dejar reposar y hornear. El orden 1, 2, 3, 4 es el único que respeta tanto esos marcadores como la lógica del proceso."
+    },
+    {
+      tema: "coherencia",
+      habilidad: "Unidad del párrafo",
+      dificultad: "Medio",
+      texto: "La lectura en voz alta tiene varios beneficios. (1) Ayuda a mejorar la pronunciación. (2) Fortalece la comprensión del texto. (3) Los automóviles eléctricos son cada vez más comunes. (4) Además, aumenta la confianza para hablar en público.",
+      pregunta: "¿Cuál oración no pertenece al párrafo?",
+      opciones: ["Oración 1.", "Oración 4.", "Oración 3."],
+      correcta: 2,
+      explicacion: "El párrafo trata sobre los beneficios de leer en voz alta: pronunciación, comprensión y confianza. La oración 3 habla de los automóviles eléctricos, un tema completamente distinto que rompe la unidad del párrafo."
+    },
+    {
+      tema: "cohesion",
+      habilidad: "Conectores",
+      dificultad: "Medio",
+      pregunta: "Completa la oración: «Ana estudió toda la semana para el examen; ______, obtuvo la calificación más alta del grupo».",
+      opciones: ["sin embargo", "por lo tanto", "aunque"],
+      correcta: 1,
+      explicacion: "Estudiar toda la semana es la causa y obtener la calificación más alta es la consecuencia esperada. El conector que expresa consecuencia es «por lo tanto». «Sin embargo» y «aunque» expresan contraste u oposición, que no es la relación entre las dos partes."
+    },
+    {
+      tema: "cohesion",
+      habilidad: "Pronombres y referencia",
+      dificultad: "Medio",
+      texto: "La ballena gris viaja cada año desde el Ártico hasta las lagunas de Baja California. Allí, ______ da a luz a sus crías.",
+      pregunta: "¿Cuál palabra completa mejor el texto?",
+      opciones: ["éstas", "ella", "ellos"],
+      correcta: 1,
+      explicacion: "La palabra debe referirse a «la ballena gris», que es femenina y singular. «Ella» concuerda y además es quien da a luz a las crías. «Éstas» se refiere a las lagunas y «ellos» es masculino plural, así que ninguno funciona."
+    },
+    {
+      tema: "normativa",
+      habilidad: "Ortografía",
+      dificultad: "Medio",
+      pregunta: "Elige la oración que está escrita correctamente:",
+      opciones: [
+        "No sé si iré a la fiesta, pero creo que sí.",
+        "No se si iré a la fiesta, pero creo que si.",
+        "No sé si iré a la fiesta, pero creo que si."
+      ],
+      correcta: 0,
+      explicacion: "«Sé» lleva tilde cuando es del verbo saber («no sé»); «sí» lleva tilde cuando es afirmación («creo que sí»); y «si» no lleva tilde cuando introduce una condición o duda («si iré»). Solo «No sé si iré a la fiesta, pero creo que sí» sigue las tres reglas."
+    }
+  ],
+
+  "mexico/exani2/pensamiento-matematico": [
+    {
+      tema: "aritmetica",
+      habilidad: "Porcentajes",
+      dificultad: "Fácil",
+      pregunta: "Un artículo cuesta $250 y tiene un descuento del 20 %. ¿Cuánto se paga por él?",
+      opciones: ["$50", "$200", "$230"],
+      correcta: 1,
+      explicacion: "El 20 % de $250 es 0,20 × 250 = $50, que es el descuento. Se resta al precio original: 250 − 50 = $200. Otra forma es calcular el 80 %: 250 × 0,80 = $200. La opción $50 es solo el descuento."
+    },
+    {
+      tema: "aritmetica",
+      habilidad: "Proporcionalidad inversa",
+      dificultad: "Medio",
+      pregunta: "Si tres obreros construyen una barda en 12 días, ¿en cuántos días construirán la misma barda seis obreros trabajando al mismo ritmo?",
+      opciones: ["4 días", "6 días", "24 días"],
+      correcta: 1,
+      explicacion: "El trabajo total equivale a 3 × 12 = 36 días de un solo obrero. Repartidos entre 6 obreros: 36 ÷ 6 = 6 días. Al duplicar el número de obreros, el tiempo se reduce a la mitad. La opción 24 días aplicaría proporción directa por error."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Ecuaciones lineales",
+      dificultad: "Fácil",
+      pregunta: "Si 4x − 7 = 2x + 9, ¿cuál es el valor de x?",
+      opciones: ["8", "4", "16"],
+      correcta: 0,
+      explicacion: "Se agrupan las x a un lado y los números al otro: 4x − 2x = 9 + 7, es decir, 2x = 16. Al dividir entre 2, x = 8. Se comprueba: 4×8 − 7 = 25 y 2×8 + 9 = 25."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Sucesiones",
+      dificultad: "Medio",
+      pregunta: "¿Cuál es el siguiente término de la sucesión 3, 7, 15, 31, ...?",
+      opciones: ["47", "62", "63"],
+      correcta: 2,
+      explicacion: "Cada término se obtiene multiplicando el anterior por 2 y sumando 1: 3×2+1=7, 7×2+1=15, 15×2+1=31. Entonces el siguiente es 31×2+1=63. Otra forma: las diferencias son 4, 8 y 16, que se duplican; la siguiente diferencia es 32 y 31 + 32 = 63."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Área del triángulo",
+      dificultad: "Fácil",
+      pregunta: "Un triángulo tiene 10 cm de base y 6 cm de altura. ¿Cuál es su área?",
+      opciones: ["60 cm²", "16 cm²", "30 cm²"],
+      correcta: 2,
+      explicacion: "El área del triángulo es base por altura dividida entre 2: (10 × 6) ÷ 2 = 60 ÷ 2 = 30 cm². La opción 60 cm² olvida dividir entre 2, y 16 cm² resulta de sumar la base y la altura."
+    }
+  ],
+
+  // ================= BRASIL · ENEM =================
+  // Las preguntas van en portugués, como en el ENEM; la explicación va en español.
+
+  "brasil/enem/lenguajes": [
+    {
+      tema: "interpretacion",
+      habilidad: "Interpretação de texto",
+      dificultad: "Fácil",
+      texto: "A internet mudou a forma como as pessoas se informam. Hoje, qualquer cidadão com um celular pode publicar uma notícia em segundos. Essa facilidade, no entanto, tem um preço: notícias falsas se espalham rapidamente e podem causar danos reais. Por isso, antes de compartilhar uma informação, é importante verificar a fonte e comparar com outros veículos confiáveis.",
+      pregunta: "De acordo com o texto, o que o leitor deve fazer antes de compartilhar uma informação?",
+      opciones: [
+        "Verificar a fonte e comparar com outros veículos confiáveis.",
+        "Publicar rapidamente para ser o primeiro.",
+        "Evitar usar o celular para se informar.",
+        "Compartilhar apenas notícias com imagens."
+      ],
+      correcta: 0,
+      explicacion: "El texto lo dice al final: «antes de compartilhar uma informação, é importante verificar a fonte e comparar com outros veículos confiáveis». No recomienda publicar rápido ni dejar de usar el celular, y no menciona las imágenes."
+    },
+    {
+      tema: "interpretacion",
+      habilidad: "Interpretação de texto",
+      dificultad: "Medio",
+      texto: "A leitura literária não serve apenas para entreter. Ao acompanhar as escolhas de uma personagem, o leitor experimenta outros pontos de vista e aprende a lidar com a ambiguidade: nem sempre há um culpado claro ou uma solução simples. Essa experiência, segundo educadores, ajuda a formar cidadãos mais tolerantes e críticos.",
+      pregunta: "Segundo o texto, qual é um efeito da leitura literária?",
+      opciones: [
+        "Ensinar soluções simples para problemas complexos.",
+        "Substituir o entretenimento por obrigações escolares.",
+        "Ajudar a formar cidadãos mais tolerantes e críticos.",
+        "Mostrar que sempre existe um culpado claro."
+      ],
+      correcta: 2,
+      explicacion: "El texto afirma que la experiencia de leer literatura «ajuda a formar cidadãos mais tolerantes e críticos». Al contrario de lo que dicen las otras opciones, señala que no siempre hay un culpable claro ni una solución simple, y no plantea sustituir el entretenimiento."
+    },
+    {
+      tema: "lengua-literatura",
+      habilidad: "Figuras de linguagem",
+      dificultad: "Medio",
+      texto: "«O vento sussurrava segredos entre as folhas.»",
+      pregunta: "Qual figura de linguagem predomina nesse verso?",
+      opciones: ["Hipérbole.", "Comparação.", "Eufemismo.", "Personificação (prosopopeia)."],
+      correcta: 3,
+      explicacion: "La personificación (prosopopeya) atribuye acciones o cualidades humanas a seres que no lo son. Aquí el viento «susurra» (sussurrava), una acción humana. La hipérbole sería una exageración; el eufemismo, una forma suave de decir algo desagradable; la comparación usaría un término comparativo como «como»."
+    },
+    {
+      tema: "lengua-literatura",
+      habilidad: "Variação linguística",
+      dificultad: "Medio",
+      pregunta: "«Cê vai lá hoje?» e «Você vai lá hoje?» representam diferentes usos da língua. Qual afirmação está de acordo com a sociolinguística?",
+      opciones: [
+        "A primeira frase é um erro que deve ser corrigido em qualquer situação.",
+        "As duas são variedades linguísticas adequadas a situações diferentes; nenhuma é superior à outra.",
+        "A segunda frase é sempre inadequada em qualquer contexto.",
+        "Só existe língua correta quando se segue a norma-padrão."
+      ],
+      correcta: 1,
+      explicacion: "La sociolingüística estudia la lengua en uso y muestra que existen variedades: «cê» es una forma coloquial propia del habla informal, y «você» es la forma estándar. Ambas son adecuadas según la situación comunicativa; ninguna es «superior» a la otra, y la norma estándar es solo una de las variedades."
+    },
+    {
+      tema: "ingles",
+      habilidad: "Reading comprehension",
+      dificultad: "Fácil",
+      texto: "The museum is closed on Mondays, but it opens from Tuesday to Sunday.",
+      pregunta: "On which day can you visit the museum?",
+      opciones: ["Monday.", "Sunday.", "Only Tuesday.", "Never."],
+      correcta: 1,
+      explicacion: "El texto dice que el museo está cerrado los lunes («closed on Mondays») y que abre de martes a domingo («from Tuesday to Sunday»). Por eso se puede visitar un domingo. Las otras opciones contradicen la información del texto."
+    }
+  ],
+
+  "brasil/enem/ciencias-humanas": [
+    {
+      tema: "historia",
+      habilidad: "Brasil colonial",
+      dificultad: "Fácil",
+      pregunta: "No Brasil colonial, a economia açucareira do Nordeste organizou-se em torno de...",
+      opciones: [
+        "pequenas propriedades familiares e trabalho assalariado.",
+        "latifúndios (engenhos) e trabalho escravo de africanos e afrodescendentes.",
+        "fábricas urbanas com mão de obra livre.",
+        "cooperativas de imigrantes europeus."
+      ],
+      correcta: 1,
+      explicacion: "La economía azucarera colonial se organizó en grandes propiedades (latifundios) llamadas engenhos, con trabajo esclavo de africanos y afrodescendientes. Las pequeñas propiedades con trabajo asalariado, las fábricas urbanas y las cooperativas de inmigrantes europeos corresponden a otros periodos y regiones."
+    },
+    {
+      tema: "historia",
+      habilidad: "Era Vargas",
+      dificultad: "Medio",
+      pregunta: "A Era Vargas (1930–1945) foi marcada por...",
+      opciones: [
+        "privatização de todas as empresas estatais.",
+        "plena democracia liberal durante todo o período, sem censura.",
+        "ampliação dos direitos trabalhistas e forte intervenção do Estado na economia, com um regime autoritário no Estado Novo.",
+        "fim da legislação trabalhista no Brasil."
+      ],
+      correcta: 2,
+      explicacion: "La Era Vargas se caracterizó por la ampliación de los derechos laborales (legislación del trabajo, justicia laboral), la fuerte intervención del Estado en la economía y, entre 1937 y 1945, por el Estado Novo, un régimen autoritario con censura y represión política. No fue una democracia liberal plena, no privatizó las empresas estatales y creó, más bien, legislación laboral."
+    },
+    {
+      tema: "geografia",
+      habilidad: "Urbanização",
+      dificultad: "Fácil",
+      pregunta: "O processo de urbanização no Brasil intensificou-se a partir de meados do século XX devido, principalmente, à...",
+      opciones: [
+        "redução das taxas de natalidade no campo.",
+        "proibição da agricultura familiar.",
+        "desconcentração industrial e ao êxodo urbano.",
+        "mecanização do campo e à industrialização, que atraíram trabalhadores para as cidades."
+      ],
+      correcta: 3,
+      explicacion: "La mecanización del campo redujo la necesidad de mano de obra rural y expulsó a muchos trabajadores hacia las ciudades, mientras la industrialización urbana ofrecía empleo. Ese proceso migratorio (éxodo rural) intensificó la urbanización brasileña desde mediados del siglo XX. No hubo prohibición de la agricultura familiar ni un éxodo urbano."
+    },
+    {
+      tema: "geografia",
+      habilidad: "Meio ambiente",
+      dificultad: "Medio",
+      pregunta: "O desmatamento da Amazônia contribui para o aquecimento global porque...",
+      opciones: [
+        "aumenta a absorção de dióxido de carbono pelas florestas.",
+        "reduz a retirada de CO₂ da atmosfera e libera carbono armazenado na vegetação.",
+        "provoca exclusivamente o resfriamento do planeta.",
+        "impede a formação de chuvas na Europa."
+      ],
+      correcta: 1,
+      explicacion: "Los bosques absorben dióxido de carbono (CO₂) de la atmósfera. Al deforestarlos, se reduce esa absorción y, además, el carbono almacenado en la vegetación se libera a la atmósfera al quemarse o descomponerse, lo que intensifica el efecto invernadero. No aumenta la absorción ni enfría el planeta."
+    },
+    {
+      tema: "filosofia",
+      habilidad: "Contratualismo",
+      dificultad: "Medio",
+      pregunta: "A ideia de que os governos devem se basear em um contrato social e no consentimento dos cidadãos está associada a pensadores como...",
+      opciones: [
+        "Hobbes, Locke e Rousseau.",
+        "Platão, Aristóteles e Tomás de Aquino.",
+        "Comte, Durkheim e Weber.",
+        "Descartes, Espinosa e Leibniz."
+      ],
+      correcta: 0,
+      explicacion: "El contrato social es la idea de que la sociedad política nace de un pacto entre sus miembros. Sus principales representantes son Hobbes, Locke y Rousseau (siglos XVII y XVIII). Platón y Aristóteles son filósofos griegos anteriores; Comte, Durkheim y Weber son sociólogos; Descartes, Espinosa y Leibniz son racionalistas modernos."
+    }
+  ],
+
+  "brasil/enem/ciencias-naturaleza": [
+    {
+      tema: "biologia",
+      habilidad: "Cadeia alimentar",
+      dificultad: "Fácil",
+      pregunta: "Em uma cadeia alimentar composta por capim → gafanhoto → sapo → cobra, o sapo ocupa o lugar de...",
+      opciones: ["produtor.", "consumidor primário.", "consumidor secundário.", "decompositor."],
+      correcta: 2,
+      explicacion: "El pasto (capim) es el productor, porque fabrica su propio alimento por fotosíntesis. El saltamontes (gafanhoto), que come pasto, es el consumidor primario. El sapo, que come saltamontes, es el consumidor secundario, y la serpiente (cobra) es el consumidor terciario."
+    },
+    {
+      tema: "biologia",
+      habilidad: "Genética",
+      dificultad: "Medio",
+      pregunta: "No cruzamento entre duas plantas heterozigotas (Aa × Aa), qual é a proporção esperada de descendentes com o fenótipo recessivo (aa)?",
+      opciones: ["0 %", "75 %", "50 %", "25 %"],
+      correcta: 3,
+      explicacion: "En el cruzamiento Aa × Aa, las combinaciones posibles son AA, Aa, Aa y aa, cada una con 25 % de probabilidad. Solo aa muestra el fenotipo recesivo, por lo que la proporción esperada es 1 de cada 4, es decir, 25 %."
+    },
+    {
+      tema: "fisica",
+      habilidad: "Cinemática",
+      dificultad: "Fácil",
+      pregunta: "Um carro percorre 120 km em 2 horas. Qual é a sua velocidade média?",
+      opciones: ["30 km/h", "60 km/h", "120 km/h", "240 km/h"],
+      correcta: 1,
+      explicacion: "La velocidad media es la distancia recorrida dividida entre el tiempo: vm = Δs ÷ Δt = 120 km ÷ 2 h = 60 km/h. Las otras opciones dividen mal o multiplican la distancia por el tiempo."
+    },
+    {
+      tema: "fisica",
+      habilidad: "Energia elétrica",
+      dificultad: "Medio",
+      pregunta: "Um aparelho de 1.000 W funciona por 2 horas. Quantos kWh de energia elétrica consome?",
+      opciones: ["0,5 kWh", "1 kWh", "2 kWh", "2.000 kWh"],
+      correcta: 2,
+      explicacion: "Primero se pasa la potencia a kilovatios: 1.000 W = 1 kW. La energía es potencia por tiempo: E = 1 kW × 2 h = 2 kWh. La opción 2.000 corresponde a vatios-hora (Wh), no a kilovatios-hora."
+    },
+    {
+      tema: "quimica",
+      habilidad: "pH",
+      dificultad: "Fácil",
+      pregunta: "Qual das substâncias a seguir apresenta pH ácido?",
+      opciones: [
+        "Suco de limão (pH ≈ 2).",
+        "Água sanitária (pH ≈ 12).",
+        "Leite de magnésia (pH ≈ 10).",
+        "Água pura (pH = 7)."
+      ],
+      correcta: 0,
+      explicacion: "El pH ácido es menor que 7. El jugo de limón tiene pH ≈ 2, así que es ácido. La lejía (água sanitária) y la leche de magnesia son básicas (pH mayor que 7), y el agua pura es neutra (pH = 7)."
+    }
+  ],
+
+  "brasil/enem/matematicas": [
+    {
+      tema: "aritmetica",
+      habilidad: "Porcentagem",
+      dificultad: "Fácil",
+      pregunta: "Uma bicicleta custa R$ 1.200,00. Na promoção, ela recebe um desconto de 15 %. Qual é o preço final?",
+      opciones: ["R$ 1.020,00", "R$ 180,00", "R$ 1.050,00", "R$ 1.380,00"],
+      correcta: 0,
+      explicacion: "El 15 % de R$ 1.200 es 0,15 × 1.200 = R$ 180, que es el descuento. El precio final es 1.200 − 180 = R$ 1.020. También se calcula como 1.200 × 0,85 = 1.020. La opción R$ 180 es solo el descuento."
+    },
+    {
+      tema: "aritmetica",
+      habilidad: "Escalas",
+      dificultad: "Medio",
+      pregunta: "Em um mapa, 1 cm corresponde a 25 km. Se dois pontos estão a 8 cm no mapa, qual é a distância real?",
+      opciones: ["32 km", "100 km", "200 km", "500 km"],
+      correcta: 2,
+      explicacion: "Cada centímetro del mapa representa 25 km reales. Entonces 8 cm representan 8 × 25 = 200 km. La opción 32 km sumaría 25 + 8 o multiplicaría mal, y 100 km correspondería a 4 cm."
+    },
+    {
+      tema: "funciones",
+      habilidad: "Função afim",
+      dificultad: "Fácil",
+      pregunta: "O preço de um serviço é dado por P(x) = 50 + 30x, em que x é o número de horas trabalhadas. Qual é o preço para 4 horas?",
+      opciones: ["R$ 120,00", "R$ 230,00", "R$ 200,00", "R$ 170,00"],
+      correcta: 3,
+      explicacion: "Se reemplaza x por 4 en la fórmula: P(4) = 50 + 30 × 4 = 50 + 120 = 170. El servicio cuesta R$ 170 por 4 horas. La opción 200 olvida sumar el valor fijo de 50."
+    },
+    {
+      tema: "funciones",
+      habilidad: "Geometria plana",
+      dificultad: "Fácil",
+      pregunta: "Um terreno retangular tem 12 m de comprimento e 8 m de largura. Qual é a área total do terreno?",
+      opciones: ["20 m²", "40 m²", "96 m²", "192 m²"],
+      correcta: 2,
+      explicacion: "El área de un rectángulo es largo por ancho: 12 × 8 = 96 m². La opción 20 resulta de sumar 12 + 8; 40 m corresponde al perímetro (2 × (12 + 8)) y 192 m² es el doble del área."
+    },
+    {
+      tema: "datos",
+      habilidad: "Mediana",
+      dificultad: "Medio",
+      pregunta: "As notas de cinco alunos foram: 4, 6, 7, 9, 10. Qual é a mediana dessas notas?",
+      opciones: ["6", "7", "7,2", "8"],
+      correcta: 1,
+      explicacion: "La mediana es el valor que queda en el centro cuando los datos están ordenados. Como 4, 6, 7, 9, 10 ya están en orden y son cinco valores, el del centro es 7. El 7,2 es el promedio (suma 36 ÷ 5 = 7,2), no la mediana."
+    }
+  ],
+
+  // ================= ESPAÑA · PAU =================
+
+  "espana/pau/lengua-castellana": [
+    {
+      tema: "comprension",
+      habilidad: "Comprensión lectora",
+      dificultad: "Fácil",
+      texto: "La expresión «aldea global» se popularizó en los años sesenta para describir un mundo en el que las distancias parecían acortarse gracias a los medios de comunicación. Hoy, con internet, esa idea resulta casi evidente: una noticia ocurrida en cualquier lugar del planeta llega a nuestros móviles en cuestión de segundos. Sin embargo, la misma velocidad que acerca la información también facilita que los rumores se difundan sin comprobación.",
+      pregunta: "Según el texto, ¿qué doble efecto tiene la velocidad de las comunicaciones?",
+      opciones: [
+        "Acerca la información, pero también favorece la difusión de rumores sin comprobar.",
+        "Solo facilita el acceso a información veraz.",
+        "Hace más lentos los medios tradicionales.",
+        "Impide conocer noticias internacionales."
+      ],
+      correcta: 0,
+      explicacion: "El texto reconoce las dos caras: internet acerca la información (una noticia llega en segundos), pero «la misma velocidad [...] también facilita que los rumores se difundan sin comprobación». Las demás opciones ignoran una de las dos partes o contradicen el texto."
+    },
+    {
+      tema: "comprension",
+      habilidad: "Significado en contexto",
+      dificultad: "Medio",
+      texto: "La expresión «aldea global» se popularizó en los años sesenta para describir un mundo en el que las distancias parecían acortarse gracias a los medios de comunicación. Hoy, con internet, esa idea resulta casi evidente: una noticia ocurrida en cualquier lugar del planeta llega a nuestros móviles en cuestión de segundos. Sin embargo, la misma velocidad que acerca la información también facilita que los rumores se difundan sin comprobación.",
+      pregunta: "¿Qué significa «aldea global» en el texto?",
+      opciones: [
+        "Una localidad rural muy pequeña.",
+        "Una red social para pueblos pequeños.",
+        "Un conjunto de medios de comunicación estatales.",
+        "La idea de un mundo interconectado en el que las distancias parecen acortarse."
+      ],
+      correcta: 3,
+      explicacion: "El propio texto define la expresión: describe «un mundo en el que las distancias parecían acortarse gracias a los medios de comunicación». La palabra «aldea» se usa como metáfora de un mundo interconectado, no en su sentido literal de pueblo pequeño."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Sintaxis",
+      dificultad: "Medio",
+      pregunta: "En la oración «Los estudiantes entregaron los trabajos al profesor», ¿cuál es la función sintáctica de «al profesor»?",
+      opciones: [
+        "Complemento directo.",
+        "Complemento indirecto.",
+        "Atributo.",
+        "Complemento circunstancial de lugar."
+      ],
+      correcta: 1,
+      explicacion: "«Al profesor» indica quién recibe la acción de entregar los trabajos: es el complemento indirecto (se puede sustituir por «le»: «le entregaron los trabajos»). El complemento directo es «los trabajos». Aunque empieza por «a», la preposición no indica aquí lugar, sino destinatario."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Sintaxis",
+      dificultad: "Medio",
+      pregunta: "En «No fui a la fiesta porque no me sentía bien», la proposición «porque no me sentía bien» es...",
+      opciones: [
+        "subordinada adjetiva.",
+        "subordinada sustantiva.",
+        "subordinada adverbial causal.",
+        "coordinada adversativa."
+      ],
+      correcta: 2,
+      explicacion: "La proposición encabezada por «porque» expresa la causa de lo que dice la oración principal (no fui a la fiesta) y cumple la función de un complemento circunstancial de causa. Por eso es una subordinada adverbial causal. No puede ser adjetiva (no acompaña a un sustantivo), ni sustantiva, ni coordinada."
+    },
+    {
+      tema: "literatura",
+      habilidad: "Literatura española",
+      dificultad: "Fácil",
+      pregunta: "¿A qué generación literaria perteneció Federico García Lorca?",
+      opciones: ["Generación del 98.", "Generación del 27.", "Generación del 50.", "Modernismo."],
+      correcta: 1,
+      explicacion: "Federico García Lorca pertenece a la Generación del 27, junto a poetas como Alberti, Salinas, Guillén, Aleixandre y Cernuda. Su nombre proviene del homenaje a Góngora celebrado en Sevilla en 1927. La Generación del 98 incluye a Unamuno, Azorín, Baroja y Machado; el Modernismo tiene su gran referente en Rubén Darío."
+    }
+  ],
+
+  "espana/pau/historia": [
+    {
+      tema: "siglo-xix",
+      habilidad: "Guerra de la Independencia",
+      dificultad: "Fácil",
+      pregunta: "¿Qué acontecimiento de 1808 marcó el inicio de la Guerra de la Independencia española contra la invasión napoleónica?",
+      opciones: [
+        "La Revolución Francesa.",
+        "La independencia de las colonias americanas.",
+        "La invasión de las tropas de Napoleón y el levantamiento del 2 de mayo en Madrid.",
+        "La firma del Tratado de Versalles."
+      ],
+      correcta: 2,
+      explicacion: "En 1808 las tropas de Napoleón ocuparon España y forzaron las abdicaciones de Bayona. El 2 de mayo de 1808 el pueblo de Madrid se levantó contra la ocupación francesa, y la revuelta se extendió por el país. La Revolución Francesa había comenzado en 1789; la independencia de las colonias americanas fue posterior y el Tratado de Versalles es de 1919."
+    },
+    {
+      tema: "siglo-xix",
+      habilidad: "Revolución liberal",
+      dificultad: "Medio",
+      pregunta: "¿Qué fue la desamortización de Mendizábal (1836)?",
+      opciones: [
+        "La venta de tierras de la Iglesia para obtener ingresos y crear propietarios afines al liberalismo.",
+        "La devolución de tierras a los campesinos sin recursos.",
+        "La prohibición de vender bienes raíces.",
+        "La expropiación de las tierras de la nobleza para repartirlas entre los municipios."
+      ],
+      correcta: 0,
+      explicacion: "La desamortización de Mendizábal consistió en poner en venta, principalmente, tierras de la Iglesia. Con ello el Estado buscaba ingresos para la guerra carlista y, al mismo tiempo, crear un grupo de propietarios partidarios del liberalismo. No fue una entrega de tierras a campesinos pobres, sino una venta pública."
+    },
+    {
+      tema: "siglo-xx",
+      habilidad: "Segunda República",
+      dificultad: "Medio",
+      pregunta: "¿Qué estableció la Constitución española de 1931?",
+      opciones: [
+        "La monarquía parlamentaria.",
+        "La dictadura franquista.",
+        "La restauración borbónica.",
+        "La Segunda República, con sufragio universal (incluido el voto femenino) y una amplia declaración de derechos."
+      ],
+      correcta: 3,
+      explicacion: "La Constitución de 1931, aprobada durante la Segunda República, definió a España como una república democrática de trabajadores. Reconoció el sufragio universal, incluido el voto de las mujeres, una amplia declaración de derechos y la separación entre Iglesia y Estado. La monarquía parlamentaria se estableció con la Constitución de 1978."
+    },
+    {
+      tema: "siglo-xx",
+      habilidad: "Transición democrática",
+      dificultad: "Medio",
+      pregunta: "¿Cuál fue una característica central de la Transición española tras la muerte de Franco en 1975?",
+      opciones: [
+        "La ruptura revolucionaria con el régimen anterior.",
+        "La victoria militar de la oposición en 1977.",
+        "La independencia de Cataluña.",
+        "La negociación entre reformistas del régimen y la oposición democrática, que condujo a la Constitución de 1978."
+      ],
+      correcta: 3,
+      explicacion: "La Transición se hizo mediante reformas negociadas entre los sectores reformistas del régimen y la oposición democrática, no mediante una ruptura revolucionaria ni una guerra. Fruto de esos acuerdos y del consenso fueron la amnistía, los Pactos de la Moncloa y la Constitución de 1978."
+    },
+    {
+      tema: "actualidad",
+      habilidad: "España y la Unión Europea",
+      dificultad: "Fácil",
+      pregunta: "¿Desde qué año forma parte España de la Unión Europea (entonces Comunidad Económica Europea)?",
+      opciones: ["1957", "1986", "1992", "2002"],
+      correcta: 1,
+      explicacion: "España firmó el Tratado de Adhesión en 1985 y entró a formar parte de la Comunidad Económica Europea el 1 de enero de 1986, junto con Portugal. 1957 es el año del Tratado de Roma, 1992 el del Tratado de Maastricht y 2002 el de la puesta en circulación de las monedas y billetes de euro."
+    }
+  ],
+
+  "espana/pau/lengua-extranjera": [
+    {
+      tema: "gramatica",
+      habilidad: "Present perfect",
+      dificultad: "Fácil",
+      pregunta: "Choose the correct option: «I ______ in Granada since 2019.»",
+      opciones: ["live", "am living", "lived", "have lived"],
+      correcta: 3,
+      explicacion: "Con «since» se indica el momento en que empezó una acción que continúa hasta el presente. Para eso se usa el present perfect: have lived. El present simple «live» no se combina con since; el past simple «lived» indicaría una acción terminada y «am living» no expresa duración desde un punto del pasado."
+    },
+    {
+      tema: "gramatica",
+      habilidad: "Conditionals",
+      dificultad: "Medio",
+      pregunta: "Choose the correct option: «If I ______ more time, I would learn another language.»",
+      opciones: ["have", "had", "would have", "will have"],
+      correcta: 1,
+      explicacion: "Es un condicional de segundo tipo (hipotético en el presente o futuro): If + past simple, would + verbo en infinitivo. Por eso se usa «had»: If I had more time, I would learn... «Would have» no puede ir en la parte con if, y «have» y «will have» no corresponden a este condicional."
+    },
+    {
+      tema: "vocabulario",
+      habilidad: "Vocabulary in context",
+      dificultad: "Fácil",
+      pregunta: "Choose the word that best completes the sentence: «The hotel had excellent ______: a swimming pool, a gym and a sauna.»",
+      opciones: ["facilities", "instructions", "souvenirs", "neighbours"],
+      correcta: 0,
+      explicacion: "La oración enumera servicios e instalaciones del hotel: piscina, gimnasio y sauna. La palabra que los engloba es facilities (instalaciones). Instructions significa instrucciones, souvenirs recuerdos y neighbours vecinos; ninguna describe esos servicios."
+    },
+    {
+      tema: "vocabulario",
+      habilidad: "Vocabulary in context",
+      dificultad: "Medio",
+      pregunta: "Choose the word closest in meaning to «reluctant»: «She was reluctant to lend her notes to her classmates.»",
+      opciones: ["eager", "proud", "unwilling", "grateful"],
+      correcta: 2,
+      explicacion: "Reluctant significa reticente, poco dispuesta a hacer algo. En la oración, ella era reluctant a prestar sus apuntes, es decir, unwilling (poco dispuesta). Eager significa entusiasmada (lo contrario), proud significa orgullosa y grateful, agradecida."
+    },
+    {
+      tema: "lectura",
+      habilidad: "Reading comprehension",
+      dificultad: "Medio",
+      texto: "Many people believe that learning a language requires memorising long lists of words. While vocabulary is important, experts agree that reading for pleasure and listening to real conversations help just as much. The reason is simple: the brain remembers words better when it meets them in meaningful contexts rather than in isolation.",
+      pregunta: "According to the text, why do reading and listening help language learners?",
+      opciones: [
+        "Because they replace the need to learn any vocabulary.",
+        "Because real conversations are easier than written texts.",
+        "Because memorising lists is impossible.",
+        "Because the brain remembers words better in meaningful contexts."
+      ],
+      correcta: 3,
+      explicacion: "El texto da la razón de forma explícita: «the brain remembers words better when it meets them in meaningful contexts rather than in isolation». No dice que leer y escuchar sustituyan el vocabulario, ni que las listas sean imposibles de memorizar, ni compara la dificultad de conversaciones y textos."
+    }
+  ],
+
+  "espana/pau/materias-modalidad": [
+    {
+      tema: "matematicas",
+      habilidad: "Funciones",
+      dificultad: "Fácil",
+      pregunta: "Si f(x) = x² − 3x, ¿cuál es el valor de f(4)?",
+      opciones: ["1", "4", "12", "28"],
+      correcta: 1,
+      explicacion: "Se sustituye x por 4: f(4) = 4² − 3×4 = 16 − 12 = 4. Cuidado con el orden de las operaciones: primero se calculan las potencias y los productos, y después la resta."
+    },
+    {
+      tema: "matematicas",
+      habilidad: "Derivadas",
+      dificultad: "Medio",
+      pregunta: "¿Cuál es la derivada de f(x) = 3x² + 2x?",
+      opciones: ["3x + 2", "6x² + 2", "6x", "6x + 2"],
+      correcta: 3,
+      explicacion: "Se aplica la regla de la potencia: la derivada de 3x² es 3 × 2x = 6x, y la derivada de 2x es 2. La derivada de la suma es la suma de las derivadas: f'(x) = 6x + 2. «6x² + 2» olvida restar 1 al exponente y «6x» olvida la derivada de 2x."
+    },
+    {
+      tema: "filosofia",
+      habilidad: "Platón",
+      dificultad: "Medio",
+      pregunta: "Según Platón, ¿qué son las Ideas?",
+      opciones: [
+        "Las imágenes que percibimos por los sentidos.",
+        "Normas políticas escritas por los gobernantes.",
+        "Impresiones pasajeras que el alma recibe del cuerpo.",
+        "Realidades eternas e inmutables, conocidas por la razón, que son el modelo de las cosas sensibles."
+      ],
+      correcta: 3,
+      explicacion: "En la teoría de las Ideas de Platón, las Ideas son realidades eternas, inmutables y universales que existen en el mundo inteligible y son el modelo de las cosas del mundo sensible. Se conocen por la razón, no por los sentidos, que solo captan copias imperfectas."
+    },
+    {
+      tema: "filosofia",
+      habilidad: "Kant",
+      dificultad: "Medio",
+      pregunta: "Para Kant, el conocimiento se origina en...",
+      opciones: [
+        "la voluntad divina que ilumina la mente.",
+        "las ideas innatas que el alma posee desde el nacimiento, sin necesidad de experiencia.",
+        "la experiencia sensible, que aporta el contenido, y las estructuras a priori del sujeto, que ordenan ese contenido.",
+        "la costumbre y la asociación de impresiones, sin participación del sujeto."
+      ],
+      correcta: 2,
+      explicacion: "Kant sintetiza racionalismo y empirismo: todo conocimiento comienza con la experiencia, que aporta el contenido (las intuiciones sensibles), pero las formas a priori del sujeto (espacio, tiempo y categorías) organizan ese contenido. Su idea de que el sujeto es activo en el conocimiento se resume en que «los conceptos sin intuiciones están vacíos y las intuiciones sin conceptos son ciegas»."
+    },
+    {
+      tema: "biologia",
+      habilidad: "División celular",
+      dificultad: "Fácil",
+      pregunta: "En la mitosis, una célula madre diploide origina...",
+      opciones: [
+        "dos células hijas genéticamente idénticas a la madre.",
+        "cuatro células hijas con la mitad de cromosomas.",
+        "dos células hijas con la mitad de cromosomas.",
+        "una sola célula con el doble de cromosomas."
+      ],
+      correcta: 0,
+      explicacion: "La mitosis es el proceso de división celular que da lugar a dos células hijas con el mismo número de cromosomas y la misma información genética que la célula madre. Es propia del crecimiento y la reparación de tejidos. La meiosis, en cambio, produce cuatro células hijas con la mitad de cromosomas."
+    }
+  ],
+
+  // ================= ESTADOS UNIDOS · SAT =================
+  // Las preguntas van en inglés, como en el SAT; la explicación va en español.
+
+  "estados-unidos/sat/reading-writing": [
+    {
+      tema: "information",
+      habilidad: "Information and Ideas",
+      dificultad: "Fácil",
+      texto: "When the city library announced it would close on Sundays, many residents protested. In response, the library director proposed a compromise: the building would remain open on Sunday afternoons, staffed entirely by volunteers. The proposal passed, but the director warned that the schedule could not be sustained without more funding.",
+      pregunta: "According to the text, what condition could prevent the Sunday schedule from continuing?",
+      opciones: [
+        "The protest of residents.",
+        "A lack of additional funding.",
+        "Too many volunteers.",
+        "The closure of the building on Sundays."
+      ],
+      correcta: 1,
+      explicacion: "El texto dice que el director advirtió que el horario «could not be sustained without more funding»: no se podría mantener sin más financiación. La protesta fue lo que motivó la propuesta, no lo que la impediría, y los voluntarios son parte de la solución, no un problema."
+    },
+    {
+      tema: "information",
+      habilidad: "Command of Evidence",
+      dificultad: "Medio",
+      texto: "A student hypothesized that plants watered with diluted coffee grounds would grow taller than plants watered with plain water. She grew 20 identical seedlings, gave 10 of them coffee solution and 10 plain water, and measured their heights after four weeks.",
+      pregunta: "Which result would best support the student's hypothesis?",
+      opciones: [
+        "The plants given coffee solution were, on average, taller than those given plain water.",
+        "All the seedlings grew to the same height.",
+        "The plants given plain water were, on average, taller.",
+        "The coffee solution killed all the seedlings."
+      ],
+      correcta: 0,
+      explicacion: "La hipótesis afirma que las plantas con café diluido crecerían más altas que las de agua simple. El resultado que la apoya es justamente que, en promedio, las plantas con café crecieron más. Si todas crecieran igual o las de agua fueran más altas, la hipótesis no se apoyaría; si el café matara las plantas, la contradiría."
+    },
+    {
+      tema: "craft",
+      habilidad: "Words in Context",
+      dificultad: "Medio",
+      texto: "The proposal seemed modest at first: a single bike lane along Main Street. Yet within two years, it had transformed the downtown, drawing shoppers who had previously avoided the crowded area.",
+      pregunta: "As used in the text, «modest» most nearly means...",
+      opciones: ["inexpensive", "limited in size or ambition", "morally proper", "poorly designed"],
+      correcta: 1,
+      explicacion: "El autor contrasta «modest at first» con «yet... it had transformed the downtown»: la propuesta parecía pequeña o poco ambiciosa (un solo carril), pero tuvo un gran efecto. «Modest» aquí significa limitada en tamaño o ambición, no barata, moralmente correcta ni mal diseñada; del costo y la calidad no se habla."
+    },
+    {
+      tema: "expression",
+      habilidad: "Transitions",
+      dificultad: "Medio",
+      pregunta: "Choose the best transition: «A researcher found that students who took handwritten notes recalled more information than students who typed. ______, she recommends that teachers encourage handwriting for certain kinds of assignments.»",
+      opciones: ["For example", "Nevertheless", "Therefore", "In contrast"],
+      correcta: 2,
+      explicacion: "La segunda oración es una consecuencia de la primera: como el hallazgo muestra que escribir a mano ayuda a recordar más, la investigadora recomienda fomentarlo. La transición que expresa consecuencia es Therefore. Nevertheless e In contrast expresan contraste, y For example introduciría un ejemplo."
+    },
+    {
+      tema: "conventions",
+      habilidad: "Standard English Conventions",
+      dificultad: "Medio",
+      pregunta: "Which choice completes the sentence so that it conforms to Standard English? «The documentary, ______ was filmed over three years, won several awards.»",
+      opciones: ["that", "it", "whose", "which"],
+      correcta: 3,
+      explicacion: "La cláusula entre comas es explicativa (no restrictiva) y se refiere a una cosa, «the documentary». En inglés estándar se usa which para ese tipo de cláusula; that no se usa en cláusulas explicativas entre comas. «It» duplicaría el sujeto y «whose» indica posesión, que no corresponde."
+    }
+  ],
+
+  "estados-unidos/sat/math": [
+    {
+      tema: "algebra",
+      habilidad: "Linear equations",
+      dificultad: "Fácil",
+      pregunta: "If 3x + 7 = 22, what is the value of x?",
+      opciones: ["3", "5", "7", "15"],
+      correcta: 1,
+      explicacion: "Se resta 7 a ambos lados: 3x = 15. Después se divide entre 3: x = 5. Se comprueba: 3×5 + 7 = 15 + 7 = 22. La opción 15 es el valor de 3x, no el de x."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Slope",
+      dificultad: "Fácil",
+      pregunta: "A line passes through the points (2, 5) and (6, 13). What is the slope of the line?",
+      opciones: ["1/2", "4", "8", "2"],
+      correcta: 3,
+      explicacion: "La pendiente es el cambio en y dividido entre el cambio en x: (13 − 5) ÷ (6 − 2) = 8 ÷ 4 = 2. Las opciones 8 y 4 son solo el cambio en y o en x por separado, no el cociente; 1/2 invertiría la fracción."
+    },
+    {
+      tema: "advanced",
+      habilidad: "Quadratic functions",
+      dificultad: "Medio",
+      pregunta: "The function f is defined by f(x) = x² − 4x + 7. What is the minimum value of f?",
+      opciones: ["3", "2", "4", "7"],
+      correcta: 0,
+      explicacion: "Completando el cuadrado: x² − 4x + 7 = (x − 2)² + 3. Como (x − 2)² nunca es negativo, el valor mínimo se alcanza cuando x = 2 y es 3. También se obtiene con el vértice: x = −b/(2a) = 4/2 = 2 y f(2) = 4 − 8 + 7 = 3. La opción 2 es la x del vértice, no el valor mínimo."
+    },
+    {
+      tema: "data",
+      habilidad: "Problem-Solving and Data Analysis",
+      dificultad: "Medio",
+      pregunta: "A survey of 200 students found that 45 % play a sport and 30 % play a musical instrument. If 20 students do both, how many students play a sport but not a musical instrument?",
+      opciones: ["40", "60", "70", "90"],
+      correcta: 2,
+      explicacion: "El 45 % de 200 es 0,45 × 200 = 90 estudiantes que practican un deporte. De ellos, 20 también tocan un instrumento, así que los que practican solo un deporte son 90 − 20 = 70. La opción 90 es el total de deportistas sin descontar a quienes hacen ambas cosas, y 40 son los que tocan un instrumento pero no practican deporte."
+    },
+    {
+      tema: "geometry",
+      habilidad: "Geometry and Trigonometry",
+      dificultad: "Medio",
+      pregunta: "A right circular cylinder has a radius of 3 inches and a height of 5 inches. What is its volume, in cubic inches? (Use V = πr²h).",
+      opciones: ["15π", "30π", "45π", "75π"],
+      correcta: 2,
+      explicacion: "Se sustituyen los valores en la fórmula: V = π × 3² × 5 = π × 9 × 5 = 45π pulgadas cúbicas. La opción 15π resultaría de multiplicar π × 3 × 5 (olvidando elevar el radio al cuadrado), y 30π corresponde a 2πrh, que es parte del área lateral."
+    }
+  ]
+};
+
+// ============================================================
+// EJERCICIOS DE ESCRITURA (para las áreas de escritura)
+// ============================================================
+//
+// Las áreas marcadas con tipo: "escritura" en datos.js no tienen
+// preguntas de selección múltiple. En su lugar, aquí va un
+// ejercicio de escritura por cada TEMA de esa área.
+//
+// La clave tiene la forma: "pais/prueba/area/tema"
+//
+// CAMPOS DEL EJERCICIO
+// --------------------
+//   titulo:          título del ejercicio.
+//   genero:          (OPCIONAL) tipo de texto: "Carta formal", etc.
+//   consigna:        instrucciones de lo que el estudiante debe escribir.
+//   minPalabras:     mínimo de palabras sugerido.
+//   maxPalabras:     máximo de palabras sugerido.
+//   tiempoSugerido:  (OPCIONAL) tiempo recomendado, como texto.
+//   recomendaciones: (OPCIONAL) lista de consejos antes de escribir.
+//   criterios:       lista de al menos 3 criterios de autoevaluación:
+//                    { id: "unico", texto: "qué debe cumplir", ayuda: "opcional" }
+//
+// El estudiante escribe su texto en la app (se guarda como borrador
+// en el dispositivo), pulsa "Terminar y autoevaluar" y marca los
+// criterios que ya cumple. La app le muestra cuántos lleva.
+// ============================================================
+
+const EJERCICIOS_ESCRITURA = {
+  "colombia/sabertyt/comunicacion-escrita/ejercicio": {
+    titulo: "Carta de reclamación a un servicio de internet",
+    genero: "Carta formal",
+    consigna: "En tu barrio, el servicio de internet contratado se interrumpe casi todas las noches desde hace dos semanas. Escribe una carta formal dirigida a la empresa proveedora en la que expliques el problema, señales cómo te ha afectado y solicites una solución concreta (por ejemplo, una revisión técnica o un descuento en la factura). Incluye lugar y fecha, saludo, cuerpo, despedida y firma.",
+    minPalabras: 150,
+    maxPalabras: 250,
+    tiempoSugerido: "35 minutos",
+    recomendaciones: [
+      "Preséntate y menciona el servicio o número de contrato (puedes inventar el dato).",
+      "Describe el problema con hechos claros: desde cuándo ocurre, con qué frecuencia y en qué horario.",
+      "Explica cómo te afecta y pide una solución concreta y respetuosa.",
+      "Cierra con una despedida formal y tu nombre."
+    ],
+    criterios: [
+      {
+        id: "proposito",
+        texto: "El texto cumple su propósito: es una carta formal que describe el problema y pide una solución.",
+        ayuda: "Piensa en quién la va a leer: la empresa de internet."
+      },
+      {
+        id: "estructura",
+        texto: "Tiene las partes de una carta (lugar y fecha, saludo, cuerpo, despedida y firma) y los párrafos están bien organizados."
+      },
+      {
+        id: "desarrollo",
+        texto: "Incluyo detalles suficientes (desde cuándo, con qué frecuencia, cómo me afecta) y una petición clara."
+      },
+      {
+        id: "claridad",
+        texto: "Las ideas se entienden, los tiempos verbales son coherentes y el tono es respetuoso, aunque firme."
+      },
+      {
+        id: "lenguaje",
+        texto: "Uso conectores, reviso la ortografía, las tildes y los signos de puntuación."
+      }
+    ]
+  },
+  "colombia/saberpro/comunicacion-escrita/ejercicio": {
+    titulo: "Texto argumentativo: ¿deberían explicarse los algoritmos?",
+    genero: "Texto argumentativo",
+    consigna: "En muchas decisiones cotidianas (qué noticia ves, qué oferta recibes y a veces quién es contratado) intervienen algoritmos. Escribe un texto argumentativo en el que asumas una posición clara frente a esta pregunta: ¿deben las empresas explicar cómo funcionan los algoritmos que usan para decidir sobre las personas? Defiende tu tesis con al menos dos argumentos y un ejemplo, y cierra con una conclusión que sintetice tu postura.",
+    minPalabras: 250,
+    maxPalabras: 400,
+    tiempoSugerido: "50 minutos",
+    recomendaciones: [
+      "Empieza con un párrafo que presente el tema y deje clara tu tesis.",
+      "Desarrolla cada argumento en un párrafo distinto: idea, explicación y ejemplo o evidencia.",
+      "Anticipa y responde una objeción posible a tu posición.",
+      "Cierra con una conclusión breve que retome la tesis sin repetirla palabra por palabra.",
+      "Revisa la cohesión, la puntuación, las tildes y la concordancia antes de terminar."
+    ],
+    criterios: [
+      {
+        id: "tesis",
+        texto: "Formulo una tesis clara y la mantengo en todo el texto.",
+        ayuda: "La tesis es la idea central que quieres defender; debe poder resumirse en una oración."
+      },
+      {
+        id: "argumentacion",
+        texto: "Desarrollo al menos dos argumentos con explicación y ejemplos o evidencia."
+      },
+      {
+        id: "contraargumento",
+        texto: "Reconozco una objeción o un punto de vista distinto y respondo a ella."
+      },
+      {
+        id: "organizacion",
+        texto: "El texto tiene introducción, desarrollo y conclusión, con párrafos bien delimitados y conectores adecuados."
+      },
+      {
+        id: "lenguaje",
+        texto: "Uso un registro formal, variado y preciso, con ortografía, tildes y puntuación correctas."
+      }
+    ]
+  },
+  "brasil/enem/redaccion/ejercicio": {
+    titulo: "Redação do ENEM: inclusão digital da população idosa",
+    genero: "Texto dissertativo-argumentativo · em português",
+    consigna: "Tema: «Desafios para a inclusão digital da população idosa no Brasil». No ENEM, a redação é um texto dissertativo-argumentativo escrito em português. Escribe tu texto en portugués, como se exige en el ENEM: presenta una tesis clara, desarrolla al menos dos argumentos con ejemplos y termina con una propuesta de intervención que respete los derechos humanos. En el examen se pide una extensión de 7 a 30 líneas; aquí puedes practicar con 230 a 400 palabras.",
+    minPalabras: 230,
+    maxPalabras: 400,
+    tiempoSugerido: "60 minutos",
+    recomendaciones: [
+      "Estructura: introducción con tesis, dos párrafos de desarrollo con argumentos y ejemplos, y conclusión con una propuesta de intervención.",
+      "En la propuesta indica agente (quién), acción (qué), medio (cómo) y finalidad (para qué), siempre respetando los derechos humanos.",
+      "Usa conectores para enlazar párrafos e ideas («além disso», «portanto», «no entanto», «dessa forma»).",
+      "Evita repetir palabras: usa sinónimos y expresiones variadas.",
+      "Revisa la norma culta, la ortografía y la puntuación en portugués."
+    ],
+    criterios: [
+      {
+        id: "norma-culta",
+        texto: "Cumplo la norma culta del portugués (ortografía, concordancia, puntuación y registro formal).",
+        ayuda: "Competência 1 do ENEM: demonstrar domínio da modalidade escrita formal da língua portuguesa."
+      },
+      {
+        id: "tema-tipo",
+        texto: "Abordo el tema completo sin salirme de él y escribo un texto disertativo-argumentativo.",
+        ayuda: "Competência 2: compreender o tema e não fugir do tipo textual exigido."
+      },
+      {
+        id: "argumentacion",
+        texto: "Presento una tesis clara y la sostengo con argumentos, datos o ejemplos bien desarrollados.",
+        ayuda: "Competência 3: selecionar, relacionar e organizar informações em defesa de um ponto de vista."
+      },
+      {
+        id: "cohesion",
+        texto: "Uso conectores y recursos de cohesión para que los párrafos y las ideas estén bien enlazados.",
+        ayuda: "Competência 4: demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+      },
+      {
+        id: "intervencion",
+        texto: "Incluyo una propuesta de intervención concreta, detallada y respetuosa de los derechos humanos.",
+        ayuda: "Competência 5: elaborar proposta de intervenção para o problema abordado."
+      }
+    ]
+  }
+};

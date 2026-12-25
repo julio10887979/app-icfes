@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PreparaT</title>
+  <meta name="description" content="PreparaT: practica para tus exámenes con preguntas de selección múltiple, explicaciones, puntaje y repaso de las falladas. Elige país, prueba, área y tema. Funciona sin internet.">
+
+  <!-- Datos para que el celular reconozca la app y la pueda instalar -->
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PreparaT">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="iconos/icon-redondo-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="iconos/icon-redondo-512.png">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app">
+
+    <main id="contenido">
+
+      <!-- ================= PANTALLA DE INICIO ================= -->
+      <section id="pantalla-inicio" class="pantalla" aria-labelledby="titulo-app">
+        <div class="hero">
+          <img class="hero-icono" src="logo.svg" alt="Logo de PreparaT" width="96" height="96">
+          <p class="etiqueta">Pruebas de estado y admisión</p>
+          <h1 id="titulo-app">PreparaT</h1>
+          <p class="subtitulo">Elige país, prueba, área y tema para empezar</p>
+        </div>
+
+        <div class="tarjeta tarjeta-inicio">
+          <p class="texto-presentacion">Practica con preguntas de selección múltiple, recibe una explicación en cada una y repasa las que falles.</p>
+
+          <ul class="lista-beneficios">
+            <li>Preguntas originales con explicación paso a paso</li>
+            <li>Puntaje final y repaso de las preguntas falladas</li>
+            <li>Funciona sin internet en tu celular</li>
+          </ul>
+
+          <div id="aviso-preguntas" class="aviso-error oculto" role="alert"></div>
+
+          <div class="acciones-inicio">
+            <button id="btn-empezar" class="boton boton-primario boton-grande" type="button">Empezar práctica</button>
+            <button id="btn-instalar" class="boton boton-secundario oculto" type="button">Instalar en el celular</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PASO 1: PAÍS ================= -->
+      <section id="pantalla-paises" class="pantalla oculto" aria-labelledby="titulo-paises">
+        <div class="cabecera-practica">
+          <button id="btn-atras-paises" class="boton-texto" type="button">← Inicio</button>
+          <span class="paso-indicador">Paso 1 de 4</span>
+        </div>
+
+        <div class="encabezado-paso">
+          <p class="etiqueta">País</p>
+          <h2 id="titulo-paises" class="titulo-pantalla" tabindex="-1">¿En qué país presentas la prueba?</h2>
+          <p class="texto-ayuda">Elige el país donde vas a presentar tu examen. Los países que dicen «Próximamente» todavía no tienen preguntas.</p>
+        </div>
+
+        <div id="lista-paises" class="lista-opciones"></div>
+      </section>
+
+      <!-- ================= PASO 2: PRUEBA ================= -->
+      <section id="pantalla-pruebas" class="pantalla oculto" aria-labelledby="titulo-pruebas">
+        <div class="cabecera-practica">
+          <button id="btn-atras-pruebas" class="boton-texto" type="button">← Países</button>
+          <span class="paso-indicador">Paso 2 de 4</span>
+        </div>
+
+        <p id="contexto-pruebas" class="contexto-paso"></p>
+
+        <div class="encabezado-paso">
+          <p class="etiqueta">Prueba</p>
+          <h2 id="titulo-pruebas" class="titulo-pantalla" tabindex="-1">¿Qué prueba vas a presentar?</h2>
+          <p class="texto-ayuda">Estas son las pruebas de ese país. Las que dicen «Próximamente» todavía no tienen preguntas.</p>
+        </div>
+
+        <div id="lista-pruebas" class="lista-opciones"></div>
+      </section>
+
+      <!-- ================= PASO 3: ÁREA ================= -->
+      <section id="pantalla-areas" class="pantalla oculto" aria-labelledby="titulo-areas">
+        <div class="cabecera-practica">
+          <button id="btn-atras-areas" class="boton-texto" type="button">← Pruebas</button>
+          <span class="paso-indicador">Paso 3 de 4</span>
+        </div>
+
+        <p id="contexto-areas" class="contexto-paso"></p>
+
+        <div class="encabezado-paso">
+          <p class="etiqueta">Área</p>
+          <h2 id="titulo-areas" class="titulo-pantalla" tabindex="-1">¿Qué área quieres practicar?</h2>
+          <p class="texto-ayuda">Elige el área o materia. En el siguiente paso puedes practicar todo el área o un solo tema. Las que dicen «Próximamente» todavía no tienen preguntas.</p>
+        </div>
+
+        <div id="lista-areas" class="lista-opciones"></div>
+      </section>
+
+      <!-- ================= PASO 4: TEMA ================= -->
+      <section id="pantalla-temas" class="pantalla oculto" aria-labelledby="titulo-temas">
+        <div class="cabecera-practica">
+          <button id="btn-atras-temas" class="boton-texto" type="button">← Áreas</button>
+          <span class="paso-indicador">Paso 4 de 4</span>
+        </div>
+
+        <p id="contexto-temas" class="contexto-paso"></p>
+
+        <div class="encabezado-paso">
+          <p class="etiqueta">Tema</p>
+          <h2 id="titulo-temas" class="titulo-pantalla" tabindex="-1">¿Qué tema quieres practicar?</h2>
+          <p id="ayuda-temas" class="texto-ayuda">Elige un tema para responder solo sus preguntas, o «Practicar todo» para responder todas las preguntas del área.</p>
+        </div>
+
+        <div id="lista-temas" class="lista-opciones"></div>
+      </section>
+
+      <!-- ================= PANTALLA DE ESCRITURA ================= -->
+      <section id="pantalla-escritura" class="pantalla oculto" aria-labelledby="titulo-escritura">
+        <div class="cabecera-practica">
+          <button id="btn-atras-escritura" class="boton-texto" type="button">← Temas</button>
+          <span class="contador-practica">Escritura</span>
+        </div>
+
+        <p id="contexto-escritura" class="contexto-practica"></p>
+
+        <div class="tarjeta tarjeta-escritura">
+          <div class="etiquetas-pregunta">
+            <span id="etiqueta-escritura" class="chip chip-tema">Escritura</span>
+            <span id="genero-escritura" class="chip chip-dificultad"></span>
+          </div>
+          <h2 id="titulo-escritura" class="texto-pregunta" tabindex="-1"></h2>
+          <p id="datos-escritura" class="datos-escritura"></p>
+          <div class="bloque-consigna">
+            <p class="etiqueta-consigna">Consigna</p>
+            <p id="consigna-escritura" class="texto-consigna"></p>
+          </div>
+          <h3 class="subtitulo-escritura">Recomendaciones antes de escribir</h3>
+          <ul id="recomendaciones-escritura" class="lista-recomendaciones"></ul>
+        </div>
+
+        <div id="bloque-editor" class="tarjeta tarjeta-escritura">
+          <label for="texto-escritura" class="etiqueta-campo">Tu texto</label>
+          <textarea id="texto-escritura" class="area-escritura" rows="12" spellcheck="true" placeholder="Escribe aquí tu texto. Se guarda automáticamente en este dispositivo."></textarea>
+          <p id="contador-palabras" class="contador-palabras" aria-live="polite"></p>
+          <p id="aviso-escritura" class="aviso-escritura oculto" role="alert"></p>
+          <div class="acciones-escritura">
+            <button id="btn-autoevaluar" class="boton boton-primario boton-grande" type="button" disabled>Terminar y autoevaluar</button>
+            <button id="btn-borrar-borrador" class="boton boton-texto" type="button">Borrar texto</button>
+          </div>
+        </div>
+
+        <div id="bloque-autoevaluacion" class="oculto">
+          <div class="tarjeta tarjeta-escritura">
+            <p class="etiqueta">Autoevaluación</p>
+            <h2 id="titulo-autoevaluacion" class="titulo-pantalla" tabindex="-1">Revisa tu texto con esta lista</h2>
+            <p class="texto-ayuda">Lee otra vez lo que escribiste y marca con sinceridad cada criterio que sí cumpliste. Esta lista te ayuda a mejorar antes de entregar.</p>
+
+            <div id="texto-final-escritura" class="texto-final-escritura"></div>
+
+            <fieldset class="campo-criterios">
+              <legend>Lista de autoevaluación</legend>
+              <div id="lista-criterios" class="lista-criterios"></div>
+            </fieldset>
+
+            <div class="resumen-autoevaluacion">
+              <p class="resumen-auto-titulo"><span id="criterios-marcados">0</span> de <span id="criterios-total">0</span> criterios cumplidos</p>
+              <div id="barra-criterios" class="barra-progreso" role="progressbar" aria-label="Criterios cumplidos" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                <div id="progreso-criterios" class="progreso-relleno"></div>
+              </div>
+              <p id="mensaje-autoevaluacion" class="texto-ayuda" aria-live="polite"></p>
+            </div>
+
+            <div class="acciones-escritura">
+              <button id="btn-volver-editar" class="boton boton-secundario" type="button">Volver a mi texto</button>
+              <button id="btn-escritura-temas" class="boton boton-primario boton-grande" type="button">Terminar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANTALLA DE PRÁCTICA ================= -->
+      <section id="pantalla-practica" class="pantalla oculto" aria-labelledby="texto-pregunta">
+        <div class="cabecera-practica">
+          <button id="btn-salir" class="boton-texto" type="button">← Temas</button>
+          <span id="contador-practica" class="contador-practica">Pregunta 1 de 20</span>
+        </div>
+
+        <p id="contexto-practica" class="contexto-practica"></p>
+
+        <div id="barra-progreso" class="barra-progreso" role="progressbar" aria-label="Avance de la práctica" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+          <div id="progreso-relleno" class="progreso-relleno"></div>
+        </div>
+
+        <div class="tarjeta tarjeta-pregunta">
+          <div class="etiquetas-pregunta">
+            <span id="etiqueta-tema" class="chip"></span>
+            <span id="etiqueta-dificultad" class="chip"></span>
+          </div>
+
+          <div id="contenedor-texto"></div>
+
+          <h2 id="texto-pregunta" class="texto-pregunta" tabindex="-1"></h2>
+
+          <div id="contenedor-tabla"></div>
+
+          <div id="opciones" class="opciones" role="radiogroup" aria-labelledby="texto-pregunta"></div>
+
+          <div id="retroalimentacion" class="retroalimentacion oculto" aria-live="polite"></div>
+        </div>
+
+        <div class="acciones-practica">
+          <button id="btn-comprobar" class="boton boton-primario boton-grande" type="button" disabled>Comprobar respuesta</button>
+        </div>
+      </section>
+
+      <!-- ================= PANTALLA DE RESULTADO ================= -->
+      <section id="pantalla-resultado" class="pantalla oculto" aria-labelledby="resultado-titulo">
+        <div class="cabecera-practica">
+          <button id="btn-atras-resultado" class="boton-texto" type="button">← Temas</button>
+        </div>
+
+        <div class="tarjeta tarjeta-resultado">
+          <p id="resultado-etiqueta" class="etiqueta">Resultado de la práctica</p>
+          <p id="resultado-contexto" class="resultado-contexto"></p>
+
+          <div id="circulo-puntaje" class="circulo-puntaje" role="img" aria-label="Puntaje obtenido">
+            <div class="circulo-contenido">
+              <span id="resultado-puntaje" class="resultado-puntaje">0/0</span>
+              <span id="resultado-porcentaje" class="resultado-porcentaje">0 %</span>
+            </div>
+          </div>
+
+          <h2 id="resultado-titulo" class="resultado-titulo" tabindex="-1">¡Buen trabajo!</h2>
+          <p id="resultado-mensaje" class="resultado-mensaje"></p>
+          <p id="resultado-record" class="resultado-record oculto">¡Nuevo mejor puntaje!</p>
+          <p id="resultado-mejor" class="resultado-mejor oculto"></p>
+
+          <div class="resumen-resultado">
+            <div class="dato-resultado">
+              <span id="resultado-correctas" class="dato-numero">0</span>
+              <span class="dato-texto">Correctas</span>
+            </div>
+            <div class="dato-resultado">
+              <span id="resultado-por-repasar" class="dato-numero dato-numero-rojo">0</span>
+              <span class="dato-texto">Por repasar</span>
+            </div>
+          </div>
+
+          <div class="acciones-resultado">
+            <button id="btn-repasar" class="boton boton-primario boton-grande" type="button">Repasar las falladas</button>
+            <button id="btn-reiniciar" class="boton boton-secundario" type="button">Intentar de nuevo</button>
+            <button id="btn-inicio" class="boton-texto" type="button">Volver al inicio</button>
+          </div>
+        </div>
+
+        <div id="seccion-repaso" class="seccion-repaso oculto">
+          <h3 id="titulo-repaso" class="titulo-repaso">Repaso de las falladas</h3>
+          <div id="lista-repaso" class="lista-repaso"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="pie">
+      <p>Hecha para practicar antes de tu examen · Funciona sin internet</p>
+    </footer>
+
+  </div>
+
+  <!-- El orden importa: primero el catálogo, luego las preguntas y al final el cerebro -->
+  <script src="datos.js"></script>
+  <script src="preguntas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
