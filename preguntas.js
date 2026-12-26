@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v6)
+   CONTENIDO ACTUAL (edición preparat-v7)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -26,7 +26,7 @@
    Todas las preguntas son de selección múltiple con única
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
-   preguntas según su temario (Matemáticas tiene 25; Biología,
+   preguntas según su temario (Matemáticas tiene 31; Biología,
    Física y Química tienen 20 cada una). No hay ejercicios de
    escritura.
 
@@ -78,7 +78,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v5 a preparat-v6) para que
+     en sw.js (por ejemplo, de preparat-v6 a preparat-v7) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -466,6 +466,260 @@ const BANCO_PREGUNTAS = {
       opciones: ["1/12", "1/3", "5/36", "1/6"],
       correcta: 3,
       explicacion: "Hay 6 resultados posibles en cada dado, así que en total hay 6 × 6 = 36 parejas de resultados. Las que suman 7 son: (1,6), (2,5), (3,4), (4,3), (5,2) y (6,1): 6 casos favorables. La probabilidad es 6/36, que al simplificar (dividiendo entre 6) queda 1/6."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Media de datos en una tabla",
+      dificultad: "Medio",
+      texto: "La tabla muestra el número de hermanos que tienen los 20 estudiantes de un curso.",
+      tabla: {
+        encabezados: ["Número de hermanos", "Estudiantes"],
+        filas: [
+          ["0", "4"],
+          ["1", "8"],
+          ["2", "6"],
+          ["3", "2"],
+          ["Total", "20"]
+        ]
+      },
+      pregunta: "¿Cuál es el promedio de hermanos por estudiante en ese curso?",
+      opciones: ["1,0 hermanos", "1,3 hermanos", "1,5 hermanos", "2,0 hermanos"],
+      correcta: 1,
+      explicacion: "El promedio se calcula multiplicando cada número de hermanos por su cantidad de estudiantes, sumando los resultados y dividiendo entre el total de estudiantes. El total de estudiantes es 4 + 8 + 6 + 2 = 20. La suma de los productos es 0 × 4 + 1 × 8 + 2 × 6 + 3 × 2 = 0 + 8 + 12 + 6 = 26. Entonces el promedio es 26 ÷ 20 = 1,3 hermanos por estudiante. El valor 2,0 corresponde al número de hermanos con mayor cantidad de estudiantes, no al promedio."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Interpretación de gráficas circulares",
+      dificultad: "Medio",
+      texto: "La gráfica circular muestra cómo una familia distribuye su presupuesto mensual de $1.200.000.",
+      visual: {
+        tipo: "circular",
+        titulo: "Distribución del presupuesto mensual",
+        descripcion: "Gráfica circular. Distribución porcentual del presupuesto mensual: vivienda 40 %, alimentación 25 %, transporte 15 %, servicios 10 % y ahorro 10 %.",
+        unidad: "%",
+        datos: [
+          {
+            etiqueta: "Vivienda",
+            valor: 40
+          },
+          {
+            etiqueta: "Alimentación",
+            valor: 25
+          },
+          {
+            etiqueta: "Transporte",
+            valor: 15
+          },
+          {
+            etiqueta: "Servicios",
+            valor: 10
+          },
+          {
+            etiqueta: "Ahorro",
+            valor: 10
+          }
+        ]
+      },
+      pregunta: "¿Cuánto dinero destina la familia a transporte y servicios juntos?",
+      opciones: ["$180.000", "$240.000", "$300.000", "$420.000"],
+      correcta: 2,
+      explicacion: "Transporte representa el 15 % y servicios el 10 %, así que juntos suman 15 % + 10 % = 25 % del presupuesto. Como el presupuesto total es $1.200.000, se calcula el 25 %: 0,25 × $1.200.000 = $300.000. También se pueden calcular por separado: transporte = 0,15 × $1.200.000 = $180.000 y servicios = 0,10 × $1.200.000 = $120.000; luego $180.000 + $120.000 = $300.000. Los $180.000 corresponden solo al transporte."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Funciones lineales y gráficas de líneas",
+      dificultad: "Medio",
+      texto: "La gráfica de líneas compara el costo mensual de dos planes de telefonía celular, en miles de pesos, según los minutos usados.",
+      visual: {
+        tipo: "lineas",
+        titulo: "Costo de dos planes de telefonía",
+        descripcion: "Gráfica de líneas con dos series. Costo en miles de pesos según los minutos: Plan A: 0 minutos 10, 20 minutos 20, 40 minutos 30, 60 minutos 40. Plan B: 0 minutos 18, 20 minutos 24, 40 minutos 30, 60 minutos 36.",
+        ejeX: "Minutos",
+        ejeY: "Costo (miles de $)",
+        categorias: ["0", "20", "40", "60"],
+        series: [
+          {
+            nombre: "Plan A",
+            valores: [10, 20, 30, 40]
+          },
+          {
+            nombre: "Plan B",
+            valores: [18, 24, 30, 36]
+          }
+        ],
+        yMax: 40,
+        yPaso: 10,
+        mostrarValores: false
+      },
+      pregunta: "¿Con cuántos minutos de uso tienen los dos planes el mismo costo?",
+      opciones: ["40 minutos", "20 minutos", "30 minutos", "60 minutos"],
+      correcta: 0,
+      explicacion: "En la gráfica, las dos líneas se cruzan cuando los minutos valen 40: el Plan A cuesta 30 mil pesos y el Plan B también cuesta 30 mil pesos. Se puede comprobar con las expresiones de cada plan: el Plan A parte de 10 mil pesos y aumenta 10 mil cada 20 minutos (0,5 mil por minuto), así que su costo es 10 + 0,5m; el Plan B parte de 18 mil y aumenta 6 mil cada 20 minutos (0,3 mil por minuto), así que su costo es 18 + 0,3m. Al igualar: 10 + 0,5m = 18 + 0,3m, entonces 0,2m = 8 y m = 40 minutos. Antes de 40 minutos el Plan A es más barato y después de 40 minutos el Plan B es más barato."
+    },
+    {
+      tema: "algebra",
+      habilidad: "Proporcionalidad directa",
+      dificultad: "Fácil",
+      texto: "La tabla registra la distancia que recorre un ciclista a velocidad constante durante las primeras horas de un paseo.",
+      tabla: {
+        encabezados: ["Tiempo (horas)", "Distancia (km)"],
+        filas: [
+          ["0", "0"],
+          ["1", "12"],
+          ["2", "24"],
+          ["3", "36"]
+        ]
+      },
+      pregunta: "Si el ciclista mantiene la misma velocidad, ¿cuántos kilómetros recorre en 5 horas?",
+      opciones: ["48 km", "54 km", "60 km", "72 km"],
+      correcta: 2,
+      explicacion: "La tabla muestra que la distancia aumenta 12 km por cada hora: en 1 hora recorre 12 km, en 2 horas 24 km y en 3 horas 36 km. La velocidad es 12 km/h. Para 5 horas se multiplica 12 km/h × 5 h = 60 km. También se puede continuar la tabla: a las 4 horas son 48 km y a las 5 horas son 60 km. Los 48 km corresponden a 4 horas, no a 5 horas."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Área de figuras y partes sombreadas",
+      dificultad: "Medio",
+      texto: "El plano muestra un jardín rectangular de 9 m de largo por 5 m de ancho. En una esquina tiene una fuente cuadrada de 2 m de lado, que no se puede sembrar.",
+      visual: {
+        tipo: "figura",
+        titulo: "Jardín rectangular con una fuente cuadrada",
+        descripcion: "Figura geométrica: un jardín rectangular de 9 m de largo y 5 m de ancho con una fuente cuadrada de 2 m de lado en una de sus esquinas.",
+        ancho: 320,
+        alto: 190,
+        elementos: [
+          {
+            tipo: "rectangulo",
+            x: 58,
+            y: 46,
+            ancho: 162,
+            alto: 90,
+            relleno: "#dcfce7",
+            borde: "#15803d",
+            anchoBorde: 2.5
+          },
+          {
+            tipo: "rectangulo",
+            x: 58,
+            y: 46,
+            ancho: 36,
+            alto: 36,
+            relleno: "#bfdbfe",
+            borde: "#1d4ed8",
+            anchoBorde: 2
+          },
+          {
+            tipo: "texto",
+            x: 76,
+            y: 68,
+            texto: "fuente",
+            tamano: 9,
+            peso: 600,
+            color: "#1e3a8a"
+          },
+          {
+            tipo: "texto",
+            x: 100,
+            y: 66,
+            texto: "2 m",
+            tamano: 13,
+            peso: 700,
+            ancla: "start"
+          },
+          {
+            tipo: "texto",
+            x: 139,
+            y: 160,
+            texto: "9 m",
+            tamano: 14,
+            peso: 700
+          },
+          {
+            tipo: "texto",
+            x: 232,
+            y: 96,
+            texto: "5 m",
+            tamano: 14,
+            peso: 700,
+            ancla: "start"
+          }
+        ]
+      },
+      pregunta: "¿Cuál es el área del jardín disponible para sembrar?",
+      opciones: ["37 m²", "41 m²", "43 m²", "45 m²"],
+      correcta: 1,
+      explicacion: "Primero se calcula el área total del jardín rectangular: 9 m × 5 m = 45 m². Luego se calcula el área de la fuente cuadrada: 2 m × 2 m = 4 m². Como la fuente no se puede sembrar, se resta su área al área total: 45 m² − 4 m² = 41 m². El valor 45 m² es el área de todo el jardín, sin descontar la fuente."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Área de figuras compuestas con semicírculo",
+      dificultad: "Difícil",
+      texto: "La figura muestra una ventana formada por un rectángulo y un semicírculo encima. Las medidas están en metros; usa π ≈ 3,14.",
+      visual: {
+        tipo: "figura",
+        titulo: "Ventana con forma de rectángulo y semicírculo",
+        descripcion: "Figura geométrica: una ventana formada por un rectángulo de 4 m de base y 2 m de altura, coronado por un semicírculo de 2 m de radio.",
+        ancho: 320,
+        alto: 240,
+        elementos: [
+          {
+            tipo: "path",
+            d: "M 80 140 A 80 80 0 0 1 240 140 Z",
+            relleno: "#dbeafe",
+            borde: "#1d4ed8",
+            anchoBorde: 2.5
+          },
+          {
+            tipo: "rectangulo",
+            x: 80,
+            y: 140,
+            ancho: 160,
+            alto: 80,
+            relleno: "#eff6ff",
+            borde: "#1d4ed8",
+            anchoBorde: 2.5
+          },
+          {
+            tipo: "linea",
+            x1: 160,
+            y1: 60,
+            x2: 160,
+            y2: 140,
+            borde: "#475569",
+            anchoBorde: 1.5,
+            discontinuo: true
+          },
+          {
+            tipo: "texto",
+            x: 168,
+            y: 106,
+            texto: "2 m",
+            tamano: 13,
+            peso: 700,
+            ancla: "start"
+          },
+          {
+            tipo: "texto",
+            x: 160,
+            y: 236,
+            texto: "4 m",
+            tamano: 14,
+            peso: 700
+          },
+          {
+            tipo: "texto",
+            x: 248,
+            y: 184,
+            texto: "2 m",
+            tamano: 14,
+            peso: 700,
+            ancla: "start"
+          }
+        ]
+      },
+      pregunta: "¿Cuál es el área total de la ventana? (Usa π ≈ 3,14.)",
+      opciones: ["12,56 m²", "20,56 m²", "11,14 m²", "14,28 m²"],
+      correcta: 3,
+      explicacion: "La ventana se divide en un rectángulo y un semicírculo. El rectángulo mide 4 m de base y 2 m de altura, así que su área es 4 m × 2 m = 8 m². El semicírculo tiene radio 2 m; el área de un círculo completo sería π × r² = 3,14 × 2² = 3,14 × 4 = 12,56 m², y como es medio círculo se divide entre 2: 12,56 ÷ 2 = 6,28 m². El área total es 8 m² + 6,28 m² = 14,28 m². El valor 20,56 m² resultaría de sumar 8 m² más el círculo completo (12,56 m²) sin dividir entre 2."
     }
   ],
 

@@ -4,14 +4,14 @@ App para practicar exámenes de forma sencilla desde el celular. El estudiante e
 
 > **Nombre e ícono:** la app se llama **PreparaT**. En la pantalla de inicio se muestra el logo (`logo.svg`). Los íconos redondos (`icon-redondo-192.png` y `icon-redondo-512.png`) se usan como favicon y como íconos normales de la app; `icon-512.png` es el ícono adaptable (maskable) para Android.
 
-**Contenido de hoy (edición `preparat-v6`):** 6 países, 11 pruebas y **280 preguntas originales** de selección múltiple con explicación. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
+**Contenido de hoy (edición `preparat-v7`):** 6 países, 11 pruebas y **286 preguntas originales** de selección múltiple con explicación. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
 
 | País | Prueba | Áreas (preguntas) |
 |---|---|---|
 | Colombia | Saber 3° | Lenguaje (5), Matemáticas (5) |
 | Colombia | Saber 5° | Lenguaje (5), Matemáticas (5), Ciencias Naturales (5), Competencias Ciudadanas (5) |
 | Colombia | Saber 9° | Lenguaje (5), Matemáticas (5), Ciencias Naturales (5), Competencias Ciudadanas (5) |
-| Colombia | Saber 11 | Matemáticas (25), Lectura Crítica (5), Sociales y Ciudadanas (5), Biología (20), Física (20), Química (20), Ciencia, Tecnología y Sociedad (próximamente), Inglés (5) |
+| Colombia | Saber 11 | Matemáticas (31), Lectura Crítica (5), Sociales y Ciudadanas (5), Biología (20), Física (20), Química (20), Ciencia, Tecnología y Sociedad (próximamente), Inglés (5) |
 | Colombia | Saber TyT | Razonamiento Cuantitativo (5), Lectura Crítica (5), Competencias Ciudadanas (5), Inglés (5) |
 | Colombia | Saber Pro | Razonamiento Cuantitativo (5), Lectura Crítica (5), Competencias Ciudadanas (5), Inglés (5) |
 | Chile | PAES | Competencia Lectora (5), Matemática 1 (5), Matemática 2 (5), Ciencias (5), Historia y Ciencias Sociales (5) |
@@ -29,11 +29,11 @@ Cada área tiene sus propios **temas** (3 o 4, según la prueba) y se puede prac
 - **España (PAU):** las materias comunes (Lengua Castellana, Historia y Lengua Extranjera, en inglés) y una muestra de materias de modalidad (Matemáticas II, Historia de la Filosofía y Biología).
 - **Estados Unidos (SAT):** Reading and Writing (con sus 4 dominios oficiales) y Math (Álgebra, Advanced Math, Problem-Solving and Data Analysis, Geometry and Trigonometry). Las preguntas van en **inglés** y la explicación en español.
 
-Las preguntas son originales de práctica (no son exámenes oficiales) y son una **muestra de 5 por área** (25 en Matemáticas y 20 en Biología, Física y Química de Saber 11) para estudiar por temas, no un examen completo de la duración real.
+Las preguntas son originales de práctica (no son exámenes oficiales) y son una **muestra de 5 por área** (31 en Matemáticas y 20 en Biología, Física y Química de Saber 11) para estudiar por temas, no un examen completo de la duración real.
 
 **Saber 11 · Ciencias Naturales:** se divide en **Biología** (Célula, Genética, Evolución y Ecología; 20 preguntas), **Física** (Movimiento, Energía, Ondas y Electricidad; 20 preguntas), **Química** (Materia, Átomo, Enlaces y Reacciones; 20 preguntas) y **Ciencia, Tecnología y Sociedad**. Ciencia, Tecnología y Sociedad aparece por ahora como "Próximamente".
 
-**Tablas, gráficas y figuras:** las preguntas de Saber 11 pueden incluir una tabla (`tabla`) o una gráfica/figura (`visual`) dibujada por la propia app con HTML y SVG, sin imágenes de internet. Así funcionan sin conexión y se leen bien en el celular. Cada recurso es necesario para responder y sus datos coinciden con la respuesta correcta y la explicación. Matemáticas ya incluye 5 preguntas nuevas con tabla, gráfica de barras, gráfica de líneas, gráfica circular y figura geométrica; las demás áreas irán sumando recursos poco a poco.
+**Tablas, gráficas y figuras:** las preguntas de Saber 11 pueden incluir una tabla (`tabla`) o una gráfica/figura (`visual`) dibujada por la propia app con HTML y SVG, sin imágenes de internet. Así funcionan sin conexión y se leen bien en el celular. Cada recurso es necesario para responder y sus datos coinciden con la respuesta correcta y la explicación. Matemáticas ya incluye 11 preguntas nuevas con tabla, gráficas de barras, líneas y circular, y figuras geométricas: 12 de sus 31 preguntas tienen tabla, gráfica o figura (cerca de 4 de cada 10). Las demás áreas irán sumando recursos poco a poco.
 
 ---
 
@@ -45,7 +45,7 @@ Las preguntas son originales de práctica (no son exámenes oficiales) y son una
 | `estilos.css` | Los colores, tamaños y la apariencia. |
 | `app.js` | El cerebro: muestra país → prueba → área → tema, corrige, cuenta el puntaje y arma el repaso. |
 | `datos.js` | **El catálogo:** qué países, pruebas, áreas y temas se pueden elegir y en qué orden. |
-| `preguntas.js` | **Las 280 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
+| `preguntas.js` | **Las 286 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
 | `manifest.json` | La ficha de la app (nombre, ícono, colores) para que el celular la instale. |
 | `sw.js` | La memoria sin internet: guarda una copia de la app en el dispositivo. |
 | `logo.svg` | El logo de PreparaT que se muestra en la pantalla de inicio. |
@@ -162,7 +162,7 @@ Cada pregunta pertenece a un **tema** del área. Los ids de los temas están en 
 - `dificultad` puede ser `"Fácil"`, `"Medio"` o `"Difícil"`.
 - `texto` es **opcional**: se usa para el texto de lectura o la situación que aparece antes de la pregunta (mira una pregunta de Lectura Crítica, de Biología, de Física o de Química como ejemplo). Para separar párrafos usa `\n` dentro de las comillas.
 - `tabla` es **opcional**: si la pregunta necesita una tabla con datos (mira las preguntas de Matemáticas, Biología, Física o Química como ejemplo).
-- `visual` es **opcional**: si la pregunta necesita una gráfica o figura dibujada con SVG dentro de la app (mira las 4 preguntas nuevas de Matemáticas: barras, líneas, circular y figura geométrica). Lleva `tipo`, `titulo`, `descripcion` y los datos para dibujarla. No se usan imágenes de internet.
+- `visual` es **opcional**: si la pregunta necesita una gráfica o figura dibujada con SVG dentro de la app (mira las preguntas nuevas de Matemáticas: barras, líneas, circular y figuras geométricas). Lleva `tipo`, `titulo`, `descripcion` y los datos para dibujarla. No se usan imágenes de internet.
 - Después de guardar, recarga la página. Si hay algún error, la app te mostrará un aviso que dice el país, la prueba, el área y el número de pregunta con el problema.
 - El número total de preguntas y los temas disponibles se actualizan solos en la app.
 
@@ -204,7 +204,7 @@ Cada pregunta pertenece a un **tema** del área. Los ids de los temas están en 
 
 Los **ids** (`colombia`, `saber11`, `matematicas`, `algebra`...) deben escribirse exactamente igual en `datos.js` y en `preguntas.js`. El archivo `datos.js` tiene al inicio un resumen de estas instrucciones, y `preguntas.js` también explica los campos de cada pregunta.
 
-**Importante cuando cambies preguntas, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v6";` a `const VERSION = "preparat-v7";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
+**Importante cuando cambies preguntas, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v7";` a `const VERSION = "preparat-v8";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
 
 ---
 
@@ -221,7 +221,7 @@ Netlify es un servicio gratuito que guarda tu app en internet y te da un enlace 
 
 ### Cómo actualizarla cuando agregues preguntas
 
-1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v6` a `preparat-v7`).
+1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v7` a `preparat-v8`).
 2. Entra a `https://app.netlify.com`, abre tu sitio y ve a la pestaña **Deploys**.
 3. Arrastra otra vez la carpeta `app-icfes` a la zona de carga. El mismo enlace quedará actualizado.
 
