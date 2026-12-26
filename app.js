@@ -197,6 +197,7 @@
     etiquetaTema: $("etiqueta-tema"),
     etiquetaDificultad: $("etiqueta-dificultad"),
     contenedorTexto: $("contenedor-texto"),
+    contenedorVisual: $("contenedor-visual"),
     textoPregunta: $("texto-pregunta"),
     contenedorTabla: $("contenedor-tabla"),
     opciones: $("opciones"),
@@ -443,6 +444,164 @@
     return "«" + clave + "»";
   }
 
+  function esNumeroVisual(valor) {
+    return typeof valor === "number" && Number.isFinite(valor);
+  }
+
+  function validarEjesVisual(v) {
+    const problemas = [];
+    const categoriasValidas =
+      Array.isArray(v.categorias) &&
+      v.categorias.length > 0 &&
+      v.categorias.every(function (c) {
+        return (typeof c === "string" || typeof c === "number") && String(c).trim() !== "";
+      });
+
+    if (!categoriasValidas) {
+      problemas.push("«categorias» debe ser una lista no vacía de etiquetas.");
+    }
+
+    let maximo = 0;
+    let seriesValidas = false;
+    if (!Array.isArray(v.series) || v.series.length === 0) {
+      problemas.push("«series» debe ser una lista no vacía.");
+    } else {
+      seriesValidas = true;
+      const cantidad = Array.isArray(v.categorias) ? v.categorias.length : 0;
+      v.series.forEach(function (s, i) {
+        if (!s || typeof s !== "object" || !Array.isArray(s.valores) || s.valores.length !== cantidad) {
+          problemas.push("la serie " + (i + 1) + " debe tener un valor por cada categoría.");
+          seriesValidas = false;
+          return;
+        }
+        if (s.valores.some(function (valor) { return !esNumeroVisual(valor) || valor < 0; })) {
+          problemas.push("la serie " + (i + 1) + " tiene valores que no son números positivos o cero.");
+          seriesValidas = false;
+          return;
+        }
+        s.valores.forEach(function (valor) { if (valor > maximo) maximo = valor; });
+        if (v.series.length > 1 && (typeof s.nombre !== "string" || s.nombre.trim() === "")) {
+          problemas.push("la serie " + (i + 1) + " necesita un «nombre» para la leyenda.");
+        }
+      });
+    }
+
+    const yMaxValido = esNumeroVisual(v.yMax) && v.yMax > 0;
+    const yPasoValido = esNumeroVisual(v.yPaso) && v.yPaso > 0;
+    if (!yMaxValido) problemas.push("«yMax» debe ser un número mayor que cero.");
+    if (!yPasoValido) problemas.push("«yPaso» debe ser un número mayor que cero.");
+    if (yMaxValido && yPasoValido) {
+      const pasos = v.yMax / v.yPaso;
+      if (Math.abs(pasos - Math.round(pasos)) > 1e-9) {
+        problemas.push("«yMax» debe ser múltiplo de «yPaso».");
+      }
+      if (seriesValidas && maximo > v.yMax) {
+        problemas.push("hay valores mayores que «yMax».");
+      }
+    }
+
+    return problemas;
+  }
+
+  function validarVisual(v) {
+    const problemas = [];
+
+    if (!v || typeof v !== "object" || Array.isArray(v)) {
+      return ["el campo «visual» no tiene el formato correcto."];
+    }
+    if (typeof v.titulo !== "string" || v.titulo.trim() === "") {
+      problemas.push("el recurso visual necesita «titulo».");
+    }
+    if (typeof v.descripcion !== "string" || v.descripcion.trim().length < 20) {
+      problemas.push("el recurso visual necesita una «descripcion» clara para lectores de pantalla.");
+    }
+
+    if (["barras", "lineas", "circular", "figura"].indexOf(v.tipo) === -1) {
+      problemas.push("el tipo de recurso visual «" + String(v.tipo) + "» no es válido.");
+      return problemas;
+    }
+
+    if (v.tipo === "barras" || v.tipo === "lineas") {
+      validarEjesVisual(v).forEach(function (mensaje) { problemas.push(mensaje); });
+    } else if (v.tipo === "circular") {
+      if (!Array.isArray(v.datos) || v.datos.length < 2) {
+        problemas.push("la gráfica circular necesita al menos dos datos.");
+      } else {
+        let total = 0;
+        v.datos.forEach(function (d, i) {
+          if (
+            !d ||
+            typeof d !== "object" ||
+            typeof d.etiqueta !== "string" ||
+            d.etiqueta.trim() === "" ||
+            !esNumeroVisual(d.valor) ||
+            d.valor < 0
+          ) {
+            problemas.push("el dato " + (i + 1) + " de la gráfica circular no es válido.");
+            return;
+          }
+          total += d.valor;
+        });
+        if (total <= 0) problemas.push("la gráfica circular necesita valores mayores que cero.");
+      }
+      if (v.unidad !== undefined && typeof v.unidad !== "string") {
+        problemas.push("«unidad» debe ser texto.");
+      }
+    } else if (v.tipo === "figura") {
+      if (!esNumeroVisual(v.ancho) || v.ancho <= 0 || !esNumeroVisual(v.alto) || v.alto <= 0) {
+        problemas.push("la figura necesita «ancho» y «alto» mayores que cero.");
+      }
+      if (!Array.isArray(v.elementos) || v.elementos.length === 0) {
+        problemas.push("la figura necesita una lista «elementos».");
+      } else {
+        v.elementos.forEach(function (e, i) {
+          const ref = "el elemento " + (i + 1) + " de la figura";
+          if (!e || typeof e !== "object" || Array.isArray(e)) {
+            problemas.push(ref + " no es válido.");
+            return;
+          }
+          if (e.tipo === "poligono") {
+            const puntosValidos =
+              Array.isArray(e.puntos) &&
+              e.puntos.length >= 2 &&
+              e.puntos.every(function (p) {
+                return Array.isArray(p) && p.length === 2 && esNumeroVisual(p[0]) && esNumeroVisual(p[1]);
+              });
+            if (!puntosValidos) problemas.push(ref + " (polígono) necesita «puntos» válidos.");
+          } else if (e.tipo === "linea") {
+            if (!["x1", "y1", "x2", "y2"].every(function (k) { return esNumeroVisual(e[k]); })) {
+              problemas.push(ref + " (línea) necesita coordenadas numéricas.");
+            }
+          } else if (e.tipo === "rectangulo") {
+            if (!["x", "y", "ancho", "alto"].every(function (k) { return esNumeroVisual(e[k]); })) {
+              problemas.push(ref + " (rectángulo) necesita x, y, ancho y alto numéricos.");
+            }
+          } else if (e.tipo === "circulo") {
+            if (!["cx", "cy", "radio"].every(function (k) { return esNumeroVisual(e[k]); }) || e.radio <= 0) {
+              problemas.push(ref + " (círculo) necesita centro y radio válidos.");
+            }
+          } else if (e.tipo === "elipse") {
+            if (!["cx", "cy", "rx", "ry"].every(function (k) { return esNumeroVisual(e[k]); }) || e.rx <= 0 || e.ry <= 0) {
+              problemas.push(ref + " (elipse) necesita centro y radios válidos.");
+            }
+          } else if (e.tipo === "path") {
+            if (typeof e.d !== "string" || e.d.trim() === "") {
+              problemas.push(ref + " (trazado) necesita el atributo «d».");
+            }
+          } else if (e.tipo === "texto") {
+            if (!esNumeroVisual(e.x) || !esNumeroVisual(e.y) || typeof e.texto !== "string" || e.texto.trim() === "") {
+              problemas.push(ref + " (texto) necesita posición y contenido.");
+            }
+          } else {
+            problemas.push(ref + " tiene un tipo no válido.");
+          }
+        });
+      }
+    }
+
+    return problemas;
+  }
+
   function validarPregunta(p, ref, temasArea) {
     const problemas = [];
 
@@ -497,6 +656,12 @@
       if (!tablaValida) {
         problemas.push(ref + ": la «tabla» no tiene el formato correcto.");
       }
+    }
+
+    if (p.visual !== undefined) {
+      validarVisual(p.visual).forEach(function (mensaje) {
+        problemas.push(ref + ": " + mensaje);
+      });
     }
 
     return problemas;
@@ -605,6 +770,467 @@
     t.append(thead, tbody);
     envoltura.appendChild(t);
     return envoltura;
+  }
+
+  // ---------- Gráficas y figuras (SVG hecho en la app, sin internet) ----------
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const COLORES_VISUAL = ["#2563eb", "#15803d", "#b45309", "#b91c1c", "#6d28d9", "#0e7490", "#be185d", "#4d7c0f"];
+
+  function crearNodoSvg(etiqueta, atributos, texto) {
+    const nodo = document.createElementNS(SVG_NS, etiqueta);
+    if (atributos) {
+      Object.keys(atributos).forEach(function (nombre) {
+        if (atributos[nombre] !== undefined && atributos[nombre] !== null) {
+          nodo.setAttribute(nombre, String(atributos[nombre]));
+        }
+      });
+    }
+    if (texto !== undefined) nodo.textContent = String(texto);
+    return nodo;
+  }
+
+  function formatearNumeroVisual(valor) {
+    const redondeado = Math.round(valor * 100) / 100;
+    return String(redondeado).replace(".", ",");
+  }
+
+  function crearSvgVisual(visual, ancho, alto) {
+    const svg = crearNodoSvg("svg", {
+      viewBox: "0 0 " + ancho + " " + alto,
+      class: "visual-svg",
+      role: "img",
+      "aria-label": visual.descripcion,
+      preserveAspectRatio: "xMidYMid meet"
+    });
+    svg.appendChild(crearNodoSvg("title", null, visual.titulo || ""));
+    svg.appendChild(crearNodoSvg("desc", null, visual.descripcion || ""));
+    return svg;
+  }
+
+  function crearLeyendaVisual(items) {
+    const lista = crear("ul", "visual-leyenda");
+    items.forEach(function (item) {
+      const li = crear("li", "visual-leyenda-item");
+      const color = crear("span", "visual-leyenda-color");
+      color.style.backgroundColor = item.color;
+      color.setAttribute("aria-hidden", "true");
+      li.append(color, crear("span", "visual-leyenda-texto", item.texto));
+      lista.appendChild(li);
+    });
+    return lista;
+  }
+
+  function crearGraficaBarras(visual) {
+    const ANCHO = 380;
+    const ALTO = 250;
+    const x0 = 46;
+    const xFin = ANCHO - 14;
+    const yTop = 26;
+    const yBase = ALTO - 54;
+    const anchoPlot = xFin - x0;
+    const altoPlot = yBase - yTop;
+    const svg = crearSvgVisual(visual, ANCHO, ALTO);
+    const yMax = visual.yMax;
+    const yPaso = visual.yPaso;
+    const pasos = Math.round(yMax / yPaso);
+
+    for (let i = 0; i <= pasos; i++) {
+      const valor = i * yPaso;
+      const y = yBase - (valor / yMax) * altoPlot;
+      svg.appendChild(crearNodoSvg("line", {
+        x1: x0,
+        y1: y,
+        x2: xFin,
+        y2: y,
+        stroke: valor === 0 ? "#94a3b8" : "#e2e8f0",
+        "stroke-width": valor === 0 ? 1.2 : 1
+      }));
+      svg.appendChild(crearNodoSvg("text", {
+        x: x0 - 7,
+        y: y + 3.5,
+        "text-anchor": "end",
+        "font-size": 10.5,
+        fill: "#475569"
+      }, formatearNumeroVisual(valor)));
+    }
+
+    if (visual.ejeY) {
+      svg.appendChild(crearNodoSvg("text", {
+        x: x0,
+        y: 14,
+        "text-anchor": "start",
+        "font-size": 10.5,
+        "font-weight": 600,
+        fill: "#64748b"
+      }, visual.ejeY));
+    }
+    if (visual.ejeX) {
+      svg.appendChild(crearNodoSvg("text", {
+        x: xFin,
+        y: ALTO - 7,
+        "text-anchor": "end",
+        "font-size": 10.5,
+        "font-weight": 600,
+        fill: "#64748b"
+      }, visual.ejeX));
+    }
+
+    const categorias = visual.categorias.map(String);
+    const n = categorias.length;
+    const banda = anchoPlot / n;
+    const series = visual.series;
+    const numSeries = series.length;
+    const anchoGrupo = banda * 0.68;
+    const anchoBarra = numSeries === 1 ? Math.min(anchoGrupo, 34) : Math.max(4, anchoGrupo / numSeries - 2);
+    const rotar = categorias.some(function (c) { return c.length > 10; }) || n > 7;
+
+    for (let i = 0; i < n; i++) {
+      const centro = x0 + (i + 0.5) * banda;
+      const anchoTotal = numSeries === 1 ? anchoBarra : anchoGrupo;
+      const inicio = centro - anchoTotal / 2;
+
+      for (let j = 0; j < numSeries; j++) {
+        const valor = series[j].valores[i];
+        const altura = (valor / yMax) * altoPlot;
+        const x = numSeries === 1 ? inicio : inicio + j * (anchoGrupo / numSeries);
+        const ancho = numSeries === 1 ? anchoBarra : Math.max(4, anchoGrupo / numSeries - 2);
+
+        if (altura > 0) {
+          svg.appendChild(crearNodoSvg("rect", {
+            x: x,
+            y: yBase - altura,
+            width: ancho,
+            height: altura,
+            rx: 3,
+            fill: COLORES_VISUAL[j % COLORES_VISUAL.length],
+            "data-categoria": categorias[i],
+            "data-serie": series[j].nombre || "",
+            "data-valor": String(valor)
+          }));
+        }
+        if (visual.mostrarValores) {
+          svg.appendChild(crearNodoSvg("text", {
+            x: x + ancho / 2,
+            y: yBase - altura - 4,
+            "text-anchor": "middle",
+            "font-size": 10,
+            "font-weight": 700,
+            fill: "#334155"
+          }, formatearNumeroVisual(valor)));
+        }
+      }
+
+      const attrsEtiqueta = {
+        x: centro,
+        y: rotar ? yBase + 16 : yBase + 18,
+        "text-anchor": rotar ? "end" : "middle",
+        "font-size": 11,
+        fill: "#334155"
+      };
+      if (rotar) attrsEtiqueta.transform = "rotate(-30 " + centro + " " + (yBase + 16) + ")";
+      svg.appendChild(crearNodoSvg("text", attrsEtiqueta, categorias[i]));
+    }
+
+    return svg;
+  }
+
+  function crearGraficaLineas(visual) {
+    const ANCHO = 380;
+    const ALTO = 260;
+    const x0 = 46;
+    const xFin = ANCHO - 14;
+    const yTop = 26;
+    const yBase = ALTO - 54;
+    const anchoPlot = xFin - x0;
+    const altoPlot = yBase - yTop;
+    const svg = crearSvgVisual(visual, ANCHO, ALTO);
+    const yMax = visual.yMax;
+    const yPaso = visual.yPaso;
+    const pasos = Math.round(yMax / yPaso);
+
+    for (let i = 0; i <= pasos; i++) {
+      const valor = i * yPaso;
+      const y = yBase - (valor / yMax) * altoPlot;
+      svg.appendChild(crearNodoSvg("line", {
+        x1: x0,
+        y1: y,
+        x2: xFin,
+        y2: y,
+        stroke: valor === 0 ? "#94a3b8" : "#e2e8f0",
+        "stroke-width": valor === 0 ? 1.2 : 1
+      }));
+      svg.appendChild(crearNodoSvg("text", {
+        x: x0 - 7,
+        y: y + 3.5,
+        "text-anchor": "end",
+        "font-size": 10.5,
+        fill: "#475569"
+      }, formatearNumeroVisual(valor)));
+    }
+
+    if (visual.ejeY) {
+      svg.appendChild(crearNodoSvg("text", {
+        x: x0,
+        y: 14,
+        "text-anchor": "start",
+        "font-size": 10.5,
+        "font-weight": 600,
+        fill: "#64748b"
+      }, visual.ejeY));
+    }
+    if (visual.ejeX) {
+      svg.appendChild(crearNodoSvg("text", {
+        x: xFin,
+        y: ALTO - 7,
+        "text-anchor": "end",
+        "font-size": 10.5,
+        "font-weight": 600,
+        fill: "#64748b"
+      }, visual.ejeX));
+    }
+
+    const categorias = visual.categorias.map(String);
+    const n = categorias.length;
+    const pad = 10;
+    const xDe = function (i) {
+      return n === 1 ? x0 + anchoPlot / 2 : x0 + pad + (i / (n - 1)) * (anchoPlot - 2 * pad);
+    };
+    const yDe = function (valor) {
+      return yBase - (valor / yMax) * altoPlot;
+    };
+    const rotar = categorias.some(function (c) { return c.length > 8; }) || n > 8;
+
+    visual.series.forEach(function (serie, j) {
+      const color = COLORES_VISUAL[j % COLORES_VISUAL.length];
+      const d = serie.valores.map(function (valor, i) {
+        return (i === 0 ? "M " : "L ") + xDe(i).toFixed(2) + " " + yDe(valor).toFixed(2);
+      }).join(" ");
+      svg.appendChild(crearNodoSvg("path", {
+        d: d,
+        fill: "none",
+        stroke: color,
+        "stroke-width": 2.6,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "data-serie": serie.nombre || ""
+      }));
+
+      serie.valores.forEach(function (valor, i) {
+        const cx = xDe(i);
+        const cy = yDe(valor);
+        svg.appendChild(crearNodoSvg("circle", {
+          cx: cx,
+          cy: cy,
+          r: 4,
+          fill: "#ffffff",
+          stroke: color,
+          "stroke-width": 2.4,
+          "data-categoria": categorias[i],
+          "data-serie": serie.nombre || "",
+          "data-valor": String(valor)
+        }));
+        if (visual.mostrarValores) {
+          svg.appendChild(crearNodoSvg("text", {
+            x: cx,
+            y: cy - 9,
+            "text-anchor": "middle",
+            "font-size": 10,
+            "font-weight": 700,
+            fill: "#334155"
+          }, formatearNumeroVisual(valor)));
+        }
+      });
+    });
+
+    categorias.forEach(function (categoria, i) {
+      const x = xDe(i);
+      const attrsEtiqueta = {
+        x: x,
+        y: rotar ? yBase + 16 : yBase + 18,
+        "text-anchor": rotar ? "end" : "middle",
+        "font-size": 11,
+        fill: "#334155"
+      };
+      if (rotar) attrsEtiqueta.transform = "rotate(-30 " + x + " " + (yBase + 16) + ")";
+      svg.appendChild(crearNodoSvg("text", attrsEtiqueta, categoria));
+    });
+
+    return svg;
+  }
+
+  function puntoCirculo(cx, cy, radio, anguloGrados) {
+    const rad = ((anguloGrados - 90) * Math.PI) / 180;
+    return { x: cx + radio * Math.cos(rad), y: cy + radio * Math.sin(rad) };
+  }
+
+  function crearGraficaCircular(visual) {
+    const ANCHO = 300;
+    const ALTO = 200;
+    const cx = 150;
+    const cy = 100;
+    const radio = 80;
+    const svg = crearSvgVisual(visual, ANCHO, ALTO);
+    const datos = visual.datos;
+    const unidad = visual.unidad || "";
+    const total = datos.reduce(function (suma, d) { return suma + d.valor; }, 0);
+    const items = [];
+    let angulo = 0;
+
+    datos.forEach(function (d, i) {
+      const color = COLORES_VISUAL[i % COLORES_VISUAL.length];
+      const barrido = (d.valor / total) * 360;
+      const sufijo = unidad === "%" ? " %" : unidad ? " " + unidad : "";
+      items.push({ color: color, texto: d.etiqueta + ": " + formatearNumeroVisual(d.valor) + sufijo });
+
+      if (barrido <= 0) return;
+
+      if (barrido >= 359.999) {
+        svg.appendChild(crearNodoSvg("circle", {
+          cx: cx,
+          cy: cy,
+          r: radio,
+          fill: color,
+          stroke: "#ffffff",
+          "stroke-width": 2,
+          "data-etiqueta": d.etiqueta,
+          "data-valor": String(d.valor)
+        }));
+      } else {
+        const p0 = puntoCirculo(cx, cy, radio, angulo);
+        const p1 = puntoCirculo(cx, cy, radio, angulo + barrido);
+        const grande = barrido > 180 ? 1 : 0;
+        const dPath =
+          "M " + cx + " " + cy +
+          " L " + p0.x.toFixed(2) + " " + p0.y.toFixed(2) +
+          " A " + radio + " " + radio + " 0 " + grande + " 1 " + p1.x.toFixed(2) + " " + p1.y.toFixed(2) + " Z";
+        svg.appendChild(crearNodoSvg("path", {
+          d: dPath,
+          fill: color,
+          stroke: "#ffffff",
+          "stroke-width": 2,
+          "stroke-linejoin": "round",
+          "data-etiqueta": d.etiqueta,
+          "data-valor": String(d.valor)
+        }));
+
+        if (barrido >= 40) {
+          const medio = puntoCirculo(cx, cy, radio * 0.62, angulo + barrido / 2);
+          svg.appendChild(crearNodoSvg("text", {
+            x: medio.x.toFixed(2),
+            y: medio.y.toFixed(2),
+            dy: "0.35em",
+            "text-anchor": "middle",
+            "font-size": 11,
+            "font-weight": 700,
+            fill: "#ffffff",
+            "aria-hidden": "true"
+          }, formatearNumeroVisual(d.valor) + (unidad === "%" ? " %" : "")));
+        }
+      }
+
+      angulo += barrido;
+    });
+
+    return { svg: svg, leyenda: crearLeyendaVisual(items) };
+  }
+
+  function atributosFormaVisual(e, rellenoDefecto, bordeDefecto) {
+    const attrs = {
+      fill: e.relleno !== undefined ? e.relleno : rellenoDefecto,
+      stroke: e.borde !== undefined ? e.borde : bordeDefecto,
+      "stroke-width": e.anchoBorde !== undefined ? e.anchoBorde : 1.5,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+    };
+    if (e.discontinuo) attrs["stroke-dasharray"] = "6 5";
+    if (e.opacidad !== undefined) attrs["fill-opacity"] = e.opacidad;
+    return attrs;
+  }
+
+  function crearFiguraSvg(visual) {
+    const ancho = visual.ancho || 320;
+    const alto = visual.alto || 250;
+    const svg = crearSvgVisual(visual, ancho, alto);
+
+    visual.elementos.forEach(function (e) {
+      if (e.tipo === "poligono") {
+        const attrs = atributosFormaVisual(e, "none", "#475569");
+        attrs.points = e.puntos.map(function (p) { return p[0] + "," + p[1]; }).join(" ");
+        svg.appendChild(crearNodoSvg(e.cerrado === false ? "polyline" : "polygon", attrs));
+      } else if (e.tipo === "linea") {
+        const attrs = atributosFormaVisual(e, "none", "#475569");
+        attrs.x1 = e.x1;
+        attrs.y1 = e.y1;
+        attrs.x2 = e.x2;
+        attrs.y2 = e.y2;
+        svg.appendChild(crearNodoSvg("line", attrs));
+      } else if (e.tipo === "rectangulo") {
+        const attrs = atributosFormaVisual(e, "none", "#475569");
+        attrs.x = e.x;
+        attrs.y = e.y;
+        attrs.width = e.ancho;
+        attrs.height = e.alto;
+        if (e.radio !== undefined) attrs.rx = e.radio;
+        svg.appendChild(crearNodoSvg("rect", attrs));
+      } else if (e.tipo === "circulo") {
+        const attrs = atributosFormaVisual(e, "none", "#475569");
+        attrs.cx = e.cx;
+        attrs.cy = e.cy;
+        attrs.r = e.radio;
+        svg.appendChild(crearNodoSvg("circle", attrs));
+      } else if (e.tipo === "elipse") {
+        const attrs = atributosFormaVisual(e, "none", "#475569");
+        attrs.cx = e.cx;
+        attrs.cy = e.cy;
+        attrs.rx = e.rx;
+        attrs.ry = e.ry;
+        svg.appendChild(crearNodoSvg("ellipse", attrs));
+      } else if (e.tipo === "path") {
+        const attrs = atributosFormaVisual(e, "none", "#475569");
+        attrs.d = e.d;
+        svg.appendChild(crearNodoSvg("path", attrs));
+      } else if (e.tipo === "texto") {
+        svg.appendChild(crearNodoSvg("text", {
+          x: e.x,
+          y: e.y,
+          "text-anchor": e.ancla || "middle",
+          "font-size": e.tamano || 14,
+          "font-weight": e.peso || 600,
+          fill: e.color || "#0f172a"
+        }, e.texto));
+      }
+    });
+
+    return svg;
+  }
+
+  function crearRecursoVisual(visual) {
+    const figura = crear("figure", "recurso-visual recurso-visual-" + visual.tipo);
+    figura.dataset.tipo = visual.tipo;
+    figura.appendChild(crear("figcaption", "visual-titulo", visual.titulo || ""));
+
+    if (visual.tipo === "figura") {
+      figura.appendChild(crearFiguraSvg(visual));
+    } else if (visual.tipo === "circular") {
+      const resultado = crearGraficaCircular(visual);
+      figura.appendChild(resultado.svg);
+      if (resultado.leyenda) figura.appendChild(resultado.leyenda);
+    } else {
+      const svg = visual.tipo === "barras" ? crearGraficaBarras(visual) : crearGraficaLineas(visual);
+      figura.appendChild(svg);
+      if (Array.isArray(visual.series) && visual.series.length > 1) {
+        const items = visual.series.map(function (s, i) {
+          return {
+            color: COLORES_VISUAL[i % COLORES_VISUAL.length],
+            texto: s.nombre || "Serie " + (i + 1)
+          };
+        });
+        figura.appendChild(crearLeyendaVisual(items));
+      }
+    }
+
+    return figura;
   }
 
   // ---------- Cambiar de pantalla ----------
@@ -1011,6 +1637,12 @@
       el.contenedorTexto.appendChild(crear("div", "texto-lectura", pregunta.texto));
     }
 
+    // Gráfica o figura opcional (va antes del enunciado)
+    el.contenedorVisual.replaceChildren();
+    if (pregunta.visual) {
+      el.contenedorVisual.appendChild(crearRecursoVisual(pregunta.visual));
+    }
+
     // Enunciado y tabla opcional
     el.textoPregunta.textContent = pregunta.pregunta;
 
@@ -1224,6 +1856,11 @@
     // Lectura o texto que acompaña a la pregunta (si lo trae)
     if (typeof pregunta.texto === "string" && pregunta.texto.trim() !== "") {
       articulo.appendChild(crear("div", "texto-lectura texto-lectura-repaso", pregunta.texto));
+    }
+
+    // Gráfica o figura (si la pregunta la necesita para entenderse)
+    if (pregunta.visual) {
+      articulo.appendChild(crearRecursoVisual(pregunta.visual));
     }
 
     // Enunciado y tabla (si la pregunta la necesita para entenderse)

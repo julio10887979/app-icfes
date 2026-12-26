@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v5)
+   CONTENIDO ACTUAL (edición preparat-v6)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -26,8 +26,9 @@
    Todas las preguntas son de selección múltiple con única
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
-   preguntas según su temario (Matemáticas, Biología, Física y
-   Química tienen 20 cada una). No hay ejercicios de escritura.
+   preguntas según su temario (Matemáticas tiene 25; Biología,
+   Física y Química tienen 20 cada una). No hay ejercicios de
+   escritura.
 
    CAMPOS DE CADA PREGUNTA
    -----------------------
@@ -46,6 +47,9 @@
         explicacion: por qué esa es la correcta, paso a paso.
         tabla:       (OPCIONAL) si la pregunta necesita una tabla,
                      como varias de Biología, Física, Química o Matemáticas.
+        visual:      (OPCIONAL) gráfica o figura dibujada con SVG en la
+                     app (barras, lineas, circular o figura). Cada recurso
+                     lleva titulo, descripcion y los datos para dibujarlo.
 
    CÓMO AGREGAR PREGUNTAS A UN ÁREA Y UN TEMA QUE YA EXISTEN
    ---------------------------------------------------------
@@ -74,7 +78,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v4 a preparat-v5) para que
+     en sw.js (por ejemplo, de preparat-v5 a preparat-v6) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -83,6 +87,197 @@
 
 const BANCO_PREGUNTAS = {
   "colombia/saber11/matematicas": [
+    {
+      tema: "estadistica",
+      habilidad: "Probabilidad con tablas",
+      dificultad: "Medio",
+      texto: "La tabla muestra la cantidad de estudiantes de dos jornadas que participan en un campeonato deportivo, según el deporte que practican.",
+      tabla: {
+        encabezados: ["Jornada", "Fútbol", "Baloncesto", "Voleibol", "Total"],
+        filas: [
+          ["Mañana", "15", "5", "5", "25"],
+          ["Tarde", "10", "10", "5", "25"],
+          ["Total", "25", "15", "10", "50"]
+        ]
+      },
+      pregunta: "Si se elige al azar uno de los 50 estudiantes, ¿cuál es la probabilidad de que sea de la jornada de la tarde y practique baloncesto?",
+      opciones: ["1/5", "2/5", "1/10", "3/10"],
+      correcta: 0,
+      explicacion: "Para calcular la probabilidad se dividen los casos favorables entre los casos totales. En la tabla, la jornada de la tarde tiene 10 estudiantes que practican baloncesto y el total es 50. La probabilidad es 10/50. Al simplificar dividiendo numerador y denominador entre 10 se obtiene 1/5. Las demás fracciones no corresponden a esa razón: 2/5 equivale a 20 de 50 y 1/10 equivale a 5 de 50."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Promedio e interpretación de gráficas de barras",
+      dificultad: "Fácil",
+      texto: "La gráfica de barras muestra la cantidad de visitantes que recibió una biblioteca comunitaria de lunes a viernes.",
+      visual: {
+        tipo: "barras",
+        titulo: "Visitantes a la biblioteca por día",
+        descripcion: "Gráfica de barras. Visitantes por día: lunes 20, martes 50, miércoles 40, jueves 60 y viernes 30.",
+        ejeX: "Día",
+        ejeY: "Visitantes",
+        categorias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+        series: [
+          {
+            nombre: "Visitantes",
+            valores: [20, 50, 40, 60, 30]
+          }
+        ],
+        yMax: 60,
+        yPaso: 10,
+        mostrarValores: false
+      },
+      pregunta: "¿Cuál fue el promedio de visitantes por día durante esos cinco días?",
+      opciones: ["30 visitantes", "40 visitantes", "50 visitantes", "60 visitantes"],
+      correcta: 1,
+      explicacion: "El promedio se obtiene sumando los visitantes de los cinco días y dividiendo entre 5. Al leer las barras: lunes 20, martes 50, miércoles 40, jueves 60 y viernes 30. La suma es 20 + 50 + 40 + 60 + 30 = 200; entonces 200 ÷ 5 = 40 visitantes por día. El valor 50 es solo la cantidad del martes, no el promedio."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Interpretación de gráficas de líneas",
+      dificultad: "Difícil",
+      texto: "La gráfica de líneas muestra el volumen de agua que contiene un tanque durante 6 horas.",
+      visual: {
+        tipo: "lineas",
+        titulo: "Volumen de agua en el tanque",
+        descripcion: "Gráfica de líneas. Volumen de agua en litros por hora: hora 0: 0; hora 1: 10; hora 2: 20; hora 3: 50; hora 4: 60; hora 5: 70; hora 6: 80.",
+        ejeX: "Tiempo (horas)",
+        ejeY: "Volumen (litros)",
+        categorias: ["0", "1", "2", "3", "4", "5", "6"],
+        series: [
+          {
+            nombre: "Volumen",
+            valores: [0, 10, 20, 50, 60, 70, 80]
+          }
+        ],
+        yMax: 80,
+        yPaso: 10,
+        mostrarValores: false
+      },
+      pregunta: "¿Cuál fue el mayor aumento de volumen, en litros por hora, entre dos horas consecutivas?",
+      opciones: ["10 L/h", "20 L/h", "30 L/h", "50 L/h"],
+      correcta: 2,
+      explicacion: "Cada aumento entre horas consecutivas se obtiene restando el volumen de una hora menos el de la hora anterior: 10 − 0 = 10 L; 20 − 10 = 10 L; 50 − 20 = 30 L; 60 − 50 = 10 L; 70 − 60 = 10 L; 80 − 70 = 10 L. El mayor aumento ocurrió entre la hora 2 y la hora 3: 30 litros en una hora, es decir, 30 L/h. El valor 50 L de la hora 3 es el volumen acumulado, no el aumento."
+    },
+    {
+      tema: "estadistica",
+      habilidad: "Interpretación de gráficas circulares",
+      dificultad: "Medio",
+      texto: "La gráfica circular muestra el medio de transporte que utilizan 240 estudiantes para llegar a su colegio.",
+      visual: {
+        tipo: "circular",
+        titulo: "Medio de transporte de 240 estudiantes",
+        descripcion: "Gráfica circular. Bus: 35 %; caminando: 25 %; bicicleta: 20 %; transporte escolar: 15 %; moto: 5 %.",
+        unidad: "%",
+        datos: [
+          {
+            etiqueta: "Bus",
+            valor: 35
+          },
+          {
+            etiqueta: "Caminando",
+            valor: 25
+          },
+          {
+            etiqueta: "Bicicleta",
+            valor: 20
+          },
+          {
+            etiqueta: "Transporte escolar",
+            valor: 15
+          },
+          {
+            etiqueta: "Moto",
+            valor: 5
+          }
+        ]
+      },
+      pregunta: "¿Cuántos estudiantes más usan bus que bicicleta?",
+      opciones: ["12 estudiantes", "24 estudiantes", "48 estudiantes", "36 estudiantes"],
+      correcta: 3,
+      explicacion: "El bus lo usa el 35 % de 240 estudiantes: 0,35 × 240 = 84. La bicicleta la usa el 20 %: 0,20 × 240 = 48. La diferencia es 84 − 48 = 36 estudiantes. También se puede calcular directamente con la diferencia de porcentajes: 35 % − 20 % = 15 % y 0,15 × 240 = 36 estudiantes."
+    },
+    {
+      tema: "geometria",
+      habilidad: "Área de figuras compuestas",
+      dificultad: "Medio",
+      texto: "El plano muestra el terreno que heredó una familia; está formado por un rectángulo y un triángulo que comparten la misma base. Las medidas están en metros.",
+      visual: {
+        tipo: "figura",
+        titulo: "Terreno formado por un rectángulo y un triángulo",
+        descripcion: "Figura geométrica: un terreno formado por un rectángulo de 12 m de base y 8 m de altura, y un triángulo sobre esa misma base de 12 m con una altura de 5 m.",
+        ancho: 320,
+        alto: 250,
+        elementos: [
+          {
+            tipo: "poligono",
+            puntos: [
+              [76, 224],
+              [244, 224],
+              [244, 112],
+              [160, 42],
+              [76, 112]
+            ],
+            relleno: "#dbeafe",
+            borde: "#1d4ed8",
+            anchoBorde: 2.5
+          },
+          {
+            tipo: "linea",
+            x1: 160,
+            y1: 42,
+            x2: 160,
+            y2: 112,
+            borde: "#475569",
+            anchoBorde: 1.5,
+            discontinuo: true
+          },
+          {
+            tipo: "poligono",
+            puntos: [
+              [160, 104],
+              [168, 104],
+              [168, 112]
+            ],
+            cerrado: false,
+            relleno: "none",
+            borde: "#475569",
+            anchoBorde: 1.2
+          },
+          {
+            tipo: "texto",
+            x: 160,
+            y: 243,
+            texto: "12 m",
+            tamano: 14,
+            peso: 700,
+            ancla: "middle"
+          },
+          {
+            tipo: "texto",
+            x: 252,
+            y: 174,
+            texto: "8 m",
+            tamano: 14,
+            peso: 700,
+            ancla: "start"
+          },
+          {
+            tipo: "texto",
+            x: 166,
+            y: 80,
+            texto: "5 m",
+            tamano: 14,
+            peso: 700,
+            ancla: "start"
+          }
+        ]
+      },
+      pregunta: "¿Cuál es el área total del terreno?",
+      opciones: ["126 m²", "156 m²", "108 m²", "96 m²"],
+      correcta: 0,
+      explicacion: "El terreno se divide en un rectángulo y un triángulo. El área del rectángulo es base × altura = 12 m × 8 m = 96 m². El triángulo tiene la misma base de 12 m y una altura de 5 m: su área es (base × altura) ÷ 2 = (12 m × 5 m) ÷ 2 = 60 ÷ 2 = 30 m². El área total es 96 + 30 = 126 m². El valor 156 m² resultaría de no dividir entre 2 el área del triángulo."
+    },
     {
       tema: "algebra",
       habilidad: "Porcentajes",
