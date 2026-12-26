@@ -4,14 +4,14 @@ App para practicar exámenes de forma sencilla desde el celular. El estudiante e
 
 > **Nombre e ícono:** la app se llama **PreparaT**. En la pantalla de inicio se muestra el logo (`logo.svg`). Los íconos redondos (`icon-redondo-192.png` y `icon-redondo-512.png`) se usan como favicon y como íconos normales de la app; `icon-512.png` es el ícono adaptable (maskable) para Android.
 
-**Contenido de hoy (edición `preparat-v3`):** 6 países, 11 pruebas y **235 preguntas originales** de selección múltiple con explicación. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
+**Contenido de hoy (edición `preparat-v4`):** 6 países, 11 pruebas y **255 preguntas originales** de selección múltiple con explicación. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
 
 | País | Prueba | Áreas (preguntas) |
 |---|---|---|
 | Colombia | Saber 3° | Lenguaje (5), Matemáticas (5) |
 | Colombia | Saber 5° | Lenguaje (5), Matemáticas (5), Ciencias Naturales (5), Competencias Ciudadanas (5) |
 | Colombia | Saber 9° | Lenguaje (5), Matemáticas (5), Ciencias Naturales (5), Competencias Ciudadanas (5) |
-| Colombia | Saber 11 | Matemáticas (20), Lectura Crítica (5), Sociales y Ciudadanas (5), Biología (20), Física (próximamente), Química (próximamente), Ciencia, Tecnología y Sociedad (próximamente), Inglés (5) |
+| Colombia | Saber 11 | Matemáticas (20), Lectura Crítica (5), Sociales y Ciudadanas (5), Biología (20), Física (20), Química (próximamente), Ciencia, Tecnología y Sociedad (próximamente), Inglés (5) |
 | Colombia | Saber TyT | Razonamiento Cuantitativo (5), Lectura Crítica (5), Competencias Ciudadanas (5), Inglés (5) |
 | Colombia | Saber Pro | Razonamiento Cuantitativo (5), Lectura Crítica (5), Competencias Ciudadanas (5), Inglés (5) |
 | Chile | PAES | Competencia Lectora (5), Matemática 1 (5), Matemática 2 (5), Ciencias (5), Historia y Ciencias Sociales (5) |
@@ -29,9 +29,9 @@ Cada área tiene sus propios **temas** (3 o 4, según la prueba) y se puede prac
 - **España (PAU):** las materias comunes (Lengua Castellana, Historia y Lengua Extranjera, en inglés) y una muestra de materias de modalidad (Matemáticas II, Historia de la Filosofía y Biología).
 - **Estados Unidos (SAT):** Reading and Writing (con sus 4 dominios oficiales) y Math (Álgebra, Advanced Math, Problem-Solving and Data Analysis, Geometry and Trigonometry). Las preguntas van en **inglés** y la explicación en español.
 
-Las preguntas son originales de práctica (no son exámenes oficiales) y son una **muestra de 5 por área** (20 en Matemáticas y Biología de Saber 11) para estudiar por temas, no un examen completo de la duración real.
+Las preguntas son originales de práctica (no son exámenes oficiales) y son una **muestra de 5 por área** (20 en Matemáticas, Biología y Física de Saber 11) para estudiar por temas, no un examen completo de la duración real.
 
-**Saber 11 · Ciencias Naturales:** se divide en **Biología** (Célula, Genética, Evolución y Ecología; 20 preguntas), **Física** (Movimiento, Energía, Ondas y Electricidad), **Química** (Materia, Átomo, Enlaces y Reacciones) y **Ciencia, Tecnología y Sociedad**. Física, Química y Ciencia, Tecnología y Sociedad aparecen por ahora como "Próximamente".
+**Saber 11 · Ciencias Naturales:** se divide en **Biología** (Célula, Genética, Evolución y Ecología; 20 preguntas), **Física** (Movimiento, Energía, Ondas y Electricidad; 20 preguntas), **Química** (Materia, Átomo, Enlaces y Reacciones) y **Ciencia, Tecnología y Sociedad**. Química y Ciencia, Tecnología y Sociedad aparecen por ahora como "Próximamente".
 
 ---
 
@@ -43,7 +43,7 @@ Las preguntas son originales de práctica (no son exámenes oficiales) y son una
 | `estilos.css` | Los colores, tamaños y la apariencia. |
 | `app.js` | El cerebro: muestra país → prueba → área → tema, corrige, cuenta el puntaje y arma el repaso. |
 | `datos.js` | **El catálogo:** qué países, pruebas, áreas y temas se pueden elegir y en qué orden. |
-| `preguntas.js` | **Las 235 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
+| `preguntas.js` | **Las 255 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
 | `manifest.json` | La ficha de la app (nombre, ícono, colores) para que el celular la instale. |
 | `sw.js` | La memoria sin internet: guarda una copia de la app en el dispositivo. |
 | `logo.svg` | El logo de PreparaT que se muestra en la pantalla de inicio. |
@@ -95,9 +95,9 @@ Prueba este recorrido completo:
 1. Pulsa **Empezar práctica**.
 2. En **Paso 1 de 4** elige un país: **Colombia, Chile, México, Brasil, España o Estados Unidos**. Los seis están disponibles.
 3. En **Paso 2 de 4** elige una prueba. En Colombia están **Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT y Saber Pro**; en los demás países, PAES, EXANI-II, ENEM, PAU y SAT. Cada tarjeta dice cuántas áreas y preguntas tiene.
-4. En **Paso 3 de 4** elige un área. Cada tarjeta dice cuántas preguntas y temas tiene; si ya practicaste, muestra tu mejor puntaje del área. En Saber 11 verás Biología disponible y Física, Química y Ciencia, Tecnología y Sociedad como "Próximamente".
-5. En **Paso 4 de 4** elige **Practicar todo** o un tema específico. Por ejemplo, en Saber 11 · Matemáticas puedes elegir Estadística y probabilidad, Geometría o Álgebra y cálculo; en Saber 11 · Biología, Célula, Genética, Evolución o Ecología. "Practicar todo" usa todas las preguntas del área.
-6. En cada pregunta elige una opción (A, B, C o D) y pulsa **Comprobar respuesta**. Revisa que muestre si acertaste o fallaste, cuál era la correcta y la explicación. En las áreas de lectura verás el texto antes de la pregunta; en algunas preguntas de Biología o Matemáticas verás una tabla con datos.
+4. En **Paso 3 de 4** elige un área. Cada tarjeta dice cuántas preguntas y temas tiene; si ya practicaste, muestra tu mejor puntaje del área. En Saber 11 verás Biología y Física disponibles, y Química y Ciencia, Tecnología y Sociedad como "Próximamente".
+5. En **Paso 4 de 4** elige **Practicar todo** o un tema específico. Por ejemplo, en Saber 11 · Matemáticas puedes elegir Estadística y probabilidad, Geometría o Álgebra y cálculo; en Saber 11 · Biología, Célula, Genética, Evolución o Ecología; en Saber 11 · Física, Movimiento, Energía, Ondas o Electricidad. "Practicar todo" usa todas las preguntas del área.
+6. En cada pregunta elige una opción (A, B, C o D) y pulsa **Comprobar respuesta**. Revisa que muestre si acertaste o fallaste, cuál era la correcta y la explicación. En las áreas de lectura verás el texto antes de la pregunta; en algunas preguntas de Biología, Física o Matemáticas verás una tabla con datos.
 7. Al final mira tu puntaje, el porcentaje, tu mejor puntaje y la lista de preguntas falladas (en una práctica por tema, la numeración empieza en 1 dentro de ese tema).
 8. Pulsa **Repasar las falladas** y responde solo esas. El repaso no cambia tu mejor puntaje.
 9. Vuelve con **← Temas** (o **Volver al inicio**). En la pantalla de temas verás el mejor puntaje de "Practicar todo" y el de cada tema; al volver a **← Áreas**, la tarjeta del área muestra el mejor puntaje de "Practicar todo".
@@ -158,8 +158,8 @@ Cada pregunta pertenece a un **tema** del área. Los ids de los temas están en 
 - `opciones` debe tener **4 respuestas** (A, B, C y D), siempre.
 - `correcta` indica cuál es la buena: **0 = A**, **1 = B**, **2 = C**, **3 = D**. En el ejemplo, `2` es la opción C.
 - `dificultad` puede ser `"Fácil"`, `"Medio"` o `"Difícil"`.
-- `texto` es **opcional**: se usa para el texto de lectura o la situación que aparece antes de la pregunta (mira una pregunta de Lectura Crítica o de Biología como ejemplo). Para separar párrafos usa `\n` dentro de las comillas.
-- `tabla` es **opcional**: si la pregunta necesita una tabla con datos (mira una pregunta de Biología o la pregunta 13 de Matemáticas como ejemplo).
+- `texto` es **opcional**: se usa para el texto de lectura o la situación que aparece antes de la pregunta (mira una pregunta de Lectura Crítica, de Biología o de Física como ejemplo). Para separar párrafos usa `\n` dentro de las comillas.
+- `tabla` es **opcional**: si la pregunta necesita una tabla con datos (mira una pregunta de Biología o Física, o la pregunta 13 de Matemáticas como ejemplo).
 - Después de guardar, recarga la página. Si hay algún error, la app te mostrará un aviso que dice el país, la prueba, el área y el número de pregunta con el problema.
 - El número total de preguntas y los temas disponibles se actualizan solos en la app.
 
@@ -201,7 +201,7 @@ Cada pregunta pertenece a un **tema** del área. Los ids de los temas están en 
 
 Los **ids** (`colombia`, `saber11`, `matematicas`, `algebra`...) deben escribirse exactamente igual en `datos.js` y en `preguntas.js`. El archivo `datos.js` tiene al inicio un resumen de estas instrucciones, y `preguntas.js` también explica los campos de cada pregunta.
 
-**Importante cuando cambies preguntas, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v3";` a `const VERSION = "preparat-v4";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
+**Importante cuando cambies preguntas, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v4";` a `const VERSION = "preparat-v5";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
 
 ---
 
@@ -218,7 +218,7 @@ Netlify es un servicio gratuito que guarda tu app en internet y te da un enlace 
 
 ### Cómo actualizarla cuando agregues preguntas
 
-1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v2` a `preparat-v3`).
+1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v3` a `preparat-v4`).
 2. Entra a `https://app.netlify.com`, abre tu sitio y ve a la pestaña **Deploys**.
 3. Arrastra otra vez la carpeta `app-icfes` a la zona de carga. El mismo enlace quedará actualizado.
 

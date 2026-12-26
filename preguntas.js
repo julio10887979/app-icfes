@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v3)
+   CONTENIDO ACTUAL (edición preparat-v4)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -26,8 +26,8 @@
    Todas las preguntas son de selección múltiple con única
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
-   preguntas según su temario (por ejemplo, Biología tiene 20).
-   No hay ejercicios de escritura.
+   preguntas según su temario (Matemáticas, Biología y Física
+   tienen 20 cada una). No hay ejercicios de escritura.
 
    CAMPOS DE CADA PREGUNTA
    -----------------------
@@ -74,7 +74,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v2 a preparat-v3) para que
+     en sw.js (por ejemplo, de preparat-v3 a preparat-v4) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -747,6 +747,378 @@ const BANCO_PREGUNTAS = {
       ],
       correcta: 0,
       explicacion: "Entre los años 0 y 6 la población crece rápido, pero luego el crecimiento se frena y se estabiliza alrededor de 490-495 individuos. Esa meseta indica que la población se acercó a la capacidad de carga del ambiente: al haber menos alimento y espacio disponible por individuo, la competencia hace que nazcan menos crías y mueran más, hasta que los nacimientos y las muertes se equilibran. No es crecimiento exponencial ilimitado ni una extinción: la población se mantiene estable cerca de 490 individuos."
+    }
+  ],
+
+  "colombia/saber11/fisica": [
+    {
+      tema: "movimiento",
+      habilidad: "Explicación de fenómenos · Cinemática",
+      dificultad: "Fácil",
+      texto: "En una etapa plana, un ciclista mantiene una rapidez constante de 15 m/s durante 20 s.",
+      pregunta: "¿Qué distancia recorre el ciclista en ese tiempo?",
+      opciones: [
+        "300 m",
+        "35 m",
+        "150 m",
+        "600 m"
+      ],
+      correcta: 0,
+      explicacion: "Con rapidez constante, la distancia es el producto de la rapidez por el tiempo: d = v · t = 15 m/s × 20 s = 300 m. Sumar 15 y 20 o dividir la rapidez entre el tiempo no corresponde a la relación entre distancia, rapidez y tiempo."
+    },
+    {
+      tema: "movimiento",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "En una prueba de frenado, un auto viaja en línea recta y frena de manera uniforme. La tabla registra su velocidad en cada segundo.",
+      tabla: {
+        encabezados: ["Tiempo (s)", "Velocidad (m/s)"],
+        filas: [
+          ["0", "20"],
+          ["1", "15"],
+          ["2", "10"],
+          ["3", "5"],
+          ["4", "0"]
+        ]
+      },
+      pregunta: "¿Qué distancia recorre el auto durante los 4 s de frenado?",
+      opciones: [
+        "20 m",
+        "40 m",
+        "80 m",
+        "100 m"
+      ],
+      correcta: 1,
+      explicacion: "La velocidad disminuye de forma uniforme de 20 m/s a 0 m/s en 4 s, así que la velocidad media es (20 + 0) ÷ 2 = 10 m/s. La distancia es d = velocidad media × tiempo = 10 m/s × 4 s = 40 m. Multiplicar 20 m/s por 4 s da 80 m, pero eso supondría que el auto mantuvo la velocidad inicial todo el tiempo."
+    },
+    {
+      tema: "movimiento",
+      habilidad: "Uso comprensivo del conocimiento científico · Dinámica",
+      dificultad: "Fácil",
+      texto: "Un carrito de 2 kg está sobre una superficie horizontal sin fricción. Se le aplica una fuerza horizontal neta de 6 N.",
+      pregunta: "¿Qué aceleración adquiere el carrito?",
+      opciones: [
+        "12 m/s²",
+        "0,33 m/s²",
+        "3 m/s²",
+        "6 m/s²"
+      ],
+      correcta: 2,
+      explicacion: "Según la segunda ley de Newton, la aceleración es la fuerza neta dividida entre la masa: a = F ÷ m = 6 N ÷ 2 kg = 3 m/s². Multiplicar la fuerza por la masa, dividir la masa entre la fuerza o igualar la aceleración a la fuerza no corresponde a esa relación."
+    },
+    {
+      tema: "movimiento",
+      habilidad: "Explicación de fenómenos · Fuerzas y movimiento",
+      dificultad: "Medio",
+      texto: "Un camión se mueve en línea recta por una carretera plana con rapidez constante. El motor ejerce una fuerza hacia adelante y el aire y el pavimento ejercen fuerzas de resistencia hacia atrás.",
+      pregunta: "¿Cuál es la fuerza neta que actúa sobre el camión?",
+      opciones: [
+        "La fuerza del motor, porque es la que impulsa el movimiento.",
+        "Una fuerza neta hacia adelante, porque el camión se mueve hacia adelante.",
+        "Una fuerza neta hacia atrás, porque el aire y el pavimento se oponen al movimiento.",
+        "Cero, porque las fuerzas hacia adelante y hacia atrás se equilibran y la velocidad no cambia."
+      ],
+      correcta: 3,
+      explicacion: "Si la rapidez y la dirección no cambian, la aceleración es cero y, por la segunda ley de Newton, la fuerza neta también es cero. Eso no significa que no haya fuerzas, sino que la fuerza del motor y las de resistencia tienen la misma magnitud y sentidos opuestos, y se cancelan."
+    },
+    {
+      tema: "movimiento",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "Un objeto se lanza verticalmente hacia arriba desde el suelo con una velocidad inicial de 20 m/s. Se desprecia el rozamiento con el aire y se toma g = 10 m/s². La tabla muestra su velocidad en distintos instantes; los valores negativos indican movimiento hacia abajo.",
+      tabla: {
+        encabezados: ["Tiempo (s)", "Velocidad (m/s)"],
+        filas: [
+          ["0", "20"],
+          ["1", "10"],
+          ["2", "0"],
+          ["3", "-10"],
+          ["4", "-20"]
+        ]
+      },
+      pregunta: "¿Cuál es la altura máxima que alcanza el objeto y en qué instante la alcanza?",
+      opciones: [
+        "20 m, a los 2 s.",
+        "10 m, a los 1 s.",
+        "40 m, a los 2 s.",
+        "20 m, a los 4 s."
+      ],
+      correcta: 0,
+      explicacion: "El objeto deja de subir cuando su velocidad se hace cero, lo que ocurre a los 2 s según la tabla. La distancia recorrida hacia arriba es el área bajo la gráfica de velocidad-tiempo entre 0 y 2 s: un triángulo de base 2 s y altura 20 m/s, cuya área es (2 s × 20 m/s) ÷ 2 = 20 m. También se obtiene con h = (velocidad inicial)² ÷ (2g) = (20 m/s)² ÷ (2 × 10 m/s²) = 20 m."
+    },
+    {
+      tema: "energia",
+      habilidad: "Uso comprensivo del conocimiento científico · Energía mecánica",
+      dificultad: "Fácil",
+      texto: "Una maceta de 2 kg está en el borde de un balcón ubicado a 10 m de altura sobre el suelo. Se toma g = 10 m/s².",
+      pregunta: "¿Cuál es la energía potencial gravitacional de la maceta respecto al suelo?",
+      opciones: [
+        "20 J",
+        "200 J",
+        "100 J",
+        "2000 J"
+      ],
+      correcta: 1,
+      explicacion: "La energía potencial gravitacional es energía potencial = masa × gravedad × altura = 2 kg × 10 m/s² × 10 m = 200 J. El resultado se expresa en julios (J), la unidad de energía. Sumar masa, gravedad y altura, o multiplicar solo masa por altura, no corresponde a la fórmula."
+    },
+    {
+      tema: "energia",
+      habilidad: "Explicación de fenómenos · Conservación de la energía",
+      dificultad: "Medio",
+      texto: "En una pista de montaña rusa sin rozamiento, un carrito parte del reposo desde una altura de 20 m sobre el punto más bajo. Se toma g = 10 m/s².",
+      pregunta: "¿Con qué rapidez llega el carrito al punto más bajo?",
+      opciones: [
+        "10 m/s",
+        "14,1 m/s",
+        "20 m/s",
+        "400 m/s"
+      ],
+      correcta: 2,
+      explicacion: "Por conservación de la energía mecánica, la energía potencial inicial se transforma en energía cinética en el punto más bajo: masa × gravedad × altura = ½ × masa × velocidad². La masa se cancela y queda v = √(2 × g × h) = √(2 × 10 m/s² × 20 m) = √(400 m²/s²) = 20 m/s. Si se olvida el factor 2 se obtiene √200 ≈ 14,1 m/s, y 400 m/s es el valor de v², no de v."
+    },
+    {
+      tema: "energia",
+      habilidad: "Uso comprensivo del conocimiento científico · Transformaciones de energía",
+      dificultad: "Fácil",
+      texto: "Una linterna funciona con pilas. Al encenderla, la energía almacenada en las pilas se transforma hasta que sale luz por el bombillo.",
+      pregunta: "¿Qué cadena de transformaciones de energía describe mejor lo que ocurre?",
+      opciones: [
+        "Eléctrica → química → sonora",
+        "Solar → química → eléctrica",
+        "Mecánica → eléctrica → química",
+        "Química → eléctrica → luminosa"
+      ],
+      correcta: 3,
+      explicacion: "Las pilas almacenan energía química; las reacciones químicas producen energía eléctrica que circula por el circuito y el bombillo la convierte en energía luminosa (y algo de energía térmica). Las demás cadenas no corresponden a lo que ocurre en una linterna: no usa luz solar como fuente, no almacena energía química al encenderse ni funciona con energía mecánica como fuente principal."
+    },
+    {
+      tema: "energia",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "Un estudiante deja caer una pelota desde 5 m de altura sobre el piso y registra la altura máxima que alcanza después de cada rebote. La tabla resume sus datos.",
+      tabla: {
+        encabezados: ["Rebote", "Altura máxima (m)"],
+        filas: [
+          ["0 (caída inicial)", "5,0"],
+          ["1", "3,2"],
+          ["2", "2,0"],
+          ["3", "1,3"],
+          ["4", "0,8"]
+        ]
+      },
+      pregunta: "La altura máxima disminuye después de cada rebote. ¿Cuál es la mejor explicación?",
+      opciones: [
+        "En cada choque con el piso, parte de la energía mecánica se transforma en energía térmica y sonora; la energía total se conserva.",
+        "La energía se destruye en cada rebote, por eso cada vez queda menos energía mecánica.",
+        "La gravedad aumenta después de cada rebote y atrae con más fuerza a la pelota.",
+        "La pelota pierde masa cada vez que choca con el piso y por eso rebota menos."
+      ],
+      correcta: 0,
+      explicacion: "En los choques con el piso, la pelota se deforma y produce sonido y calor: parte de su energía mecánica se transforma en energía térmica y sonora, que no vuelve a convertirse en energía mecánica del rebote. La energía total del sistema se conserva (no se destruye), y la masa y la gravedad no cambian de esa manera."
+    },
+    {
+      tema: "energia",
+      habilidad: "Indagación · Trabajo y potencia",
+      dificultad: "Difícil",
+      texto: "Un montacargas eleva cajas de 50 kg hasta una altura de 6 m, con rapidez constante, en tres ensayos. Se toma g = 10 m/s². La tabla muestra el tiempo y la potencia media desarrollada en cada ensayo.",
+      tabla: {
+        encabezados: ["Ensayo", "Tiempo (s)", "Potencia media (W)"],
+        filas: [
+          ["1", "5", "600"],
+          ["2", "10", "300"],
+          ["3", "15", "200"]
+        ]
+      },
+      pregunta: "En el ensayo 1, el motor del montacargas consume 5000 J de energía eléctrica. ¿Cuál es el rendimiento (eficiencia) del montacargas en ese ensayo?",
+      opciones: [
+        "40 %",
+        "60 %",
+        "80 %",
+        "100 %"
+      ],
+      correcta: 1,
+      explicacion: "El trabajo útil para elevar la caja es masa × gravedad × altura = 50 kg × 10 m/s² × 6 m = 3000 J. En la tabla, el ensayo 1 desarrolla 600 W durante 5 s, y potencia × tiempo = 600 W × 5 s = 3000 J, lo que confirma el cálculo. La eficiencia es energía útil ÷ energía total consumida × 100 = 3000 J ÷ 5000 J × 100 = 60 %. El 40 % restante se disipa principalmente como calor y rozamiento."
+    },
+    {
+      tema: "ondas",
+      habilidad: "Uso comprensivo del conocimiento científico · Características de las ondas",
+      dificultad: "Fácil",
+      texto: "Una onda periódica viaja por una cuerda con una frecuencia de 2 Hz y una longitud de onda de 3 m.",
+      pregunta: "¿Cuál es la rapidez de la onda?",
+      opciones: [
+        "1,5 m/s",
+        "0,67 m/s",
+        "6 m/s",
+        "12 m/s"
+      ],
+      correcta: 2,
+      explicacion: "La rapidez de una onda es el producto de la frecuencia por la longitud de onda: v = f · λ = 2 Hz × 3 m = 6 m/s. Recuerda que 1 Hz equivale a 1 oscilación por segundo. Dividir la frecuencia entre la longitud de onda o multiplicar por el doble no corresponde a la fórmula."
+    },
+    {
+      tema: "ondas",
+      habilidad: "Explicación de fenómenos · Propagación del sonido",
+      dificultad: "Medio",
+      texto: "Durante una tormenta, una persona ve primero el destello de un rayo y 3 s después escucha el trueno. La luz del rayo llega casi instantáneamente, mientras que el sonido viaja en el aire a unos 340 m/s.",
+      pregunta: "¿A qué distancia aproximada de la persona cayó el rayo?",
+      opciones: [
+        "340 m",
+        "34 m",
+        "3000 m",
+        "1020 m"
+      ],
+      correcta: 3,
+      explicacion: "Como la luz llega prácticamente al instante, los 3 s son el tiempo que tarda el sonido en recorrer la distancia hasta la persona. d = v · t = 340 m/s × 3 s = 1020 m, cerca de 1 km. El resultado se obtiene multiplicando la velocidad del sonido por el tiempo de retraso; 340 m correspondería a 1 s de retraso."
+    },
+    {
+      tema: "ondas",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "En el laboratorio se generan tres ondas que viajan por el mismo medio. La tabla registra la frecuencia y la longitud de onda de cada una.",
+      tabla: {
+        encabezados: ["Onda", "Frecuencia (Hz)", "Longitud de onda (m)"],
+        filas: [
+          ["A", "2", "4"],
+          ["B", "4", "2"],
+          ["C", "8", "1"]
+        ]
+      },
+      pregunta: "¿Qué conclusión es coherente con los datos de la tabla?",
+      opciones: [
+        "Las tres ondas tienen la misma rapidez, 8 m/s; al duplicarse la frecuencia, la longitud de onda se reduce a la mitad.",
+        "La onda A es la más rápida, porque tiene la mayor longitud de onda.",
+        "La onda C es la más rápida, porque tiene la mayor frecuencia.",
+        "La onda A es la más lenta, porque su frecuencia es 2 Hz."
+      ],
+      correcta: 0,
+      explicacion: "La rapidez se calcula con v = f · λ. Para la onda A: 2 Hz × 4 m = 8 m/s; para la B: 4 Hz × 2 m = 8 m/s; para la C: 8 Hz × 1 m = 8 m/s. Las tres viajan a la misma rapidez porque están en el mismo medio. Además, cada vez que la frecuencia se duplica, la longitud de onda se reduce a la mitad, de modo que el producto se mantiene constante."
+    },
+    {
+      tema: "ondas",
+      habilidad: "Explicación de fenómenos · Reflexión del sonido",
+      dificultad: "Medio",
+      texto: "En una habitación grande, una persona aplaude una sola vez frente a una pared y escucha el eco 0,2 s después. La velocidad del sonido en el aire es 340 m/s.",
+      pregunta: "¿A qué distancia está la pared de la persona?",
+      opciones: [
+        "68 m",
+        "34 m",
+        "17 m",
+        "170 m"
+      ],
+      correcta: 1,
+      explicacion: "El sonido viaja desde la persona hasta la pared y luego regresa hasta sus oídos, así que recorre dos veces la misma distancia en 0,2 s. La distancia total es 340 m/s × 0,2 s = 68 m; la mitad, que es la distancia a la pared, es 34 m. Si no se divide entre dos, se obtiene equivocadamente 68 m."
+    },
+    {
+      tema: "ondas",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "Un estudiante agita el extremo de una cuerda y registra cuántas oscilaciones completas produce en cierto tiempo y la distancia entre dos crestas consecutivas (longitud de onda). La tabla muestra sus mediciones para dos ondas.",
+      tabla: {
+        encabezados: ["Onda", "Número de oscilaciones", "Tiempo (s)", "Distancia entre crestas (m)"],
+        filas: [
+          ["A", "15", "5", "2,0"],
+          ["B", "20", "4", "1,5"]
+        ]
+      },
+      pregunta: "¿Cuál es la rapidez de cada onda?",
+      opciones: [
+        "Onda A: 3 m/s; onda B: 5 m/s.",
+        "Onda A: 6 m/s; onda B: 5 m/s.",
+        "Onda A: 6 m/s; onda B: 7,5 m/s.",
+        "Onda A: 30 m/s; onda B: 30 m/s."
+      ],
+      correcta: 2,
+      explicacion: "Primero se calcula la frecuencia dividiendo las oscilaciones entre el tiempo. Onda A: f = 15 ÷ 5 s = 3 Hz, y v = f · λ = 3 Hz × 2,0 m = 6 m/s. Onda B: f = 20 ÷ 4 s = 5 Hz, y v = f · λ = 5 Hz × 1,5 m = 7,5 m/s. Si se multiplican las oscilaciones por la longitud de onda sin dividir entre el tiempo, se obtiene 30 m/s en ambos casos."
+    },
+    {
+      tema: "electricidad",
+      habilidad: "Uso comprensivo del conocimiento científico · Carga eléctrica",
+      dificultad: "Fácil",
+      texto: "Al frotar un globo con un paño de lana, el globo queda cargado con electricidad estática. Luego, el globo atrae pequeños trozos de papel que están sobre una mesa.",
+      pregunta: "¿Cuál es la mejor explicación de lo que ocurre?",
+      opciones: [
+        "El globo adquiere propiedades magnéticas y por eso atrae los papeles, que son de hierro.",
+        "El paño le transmite masa al globo y por eso los papeles se pegan a su superficie.",
+        "El globo y los papeles quedan con cargas del mismo signo y por eso se atraen.",
+        "Al frotarse, el globo gana electrones y queda cargado eléctricamente; esa carga atrae los papeles por atracción electrostática."
+      ],
+      correcta: 3,
+      explicacion: "Al frotar el globo con la lana, pasan electrones de un material a otro y el globo queda con carga eléctrica neta. Esa carga atrae pequeños objetos ligeros como los papelitos, porque induce cargas de signo opuesto en ellos. Las cargas del mismo signo se repelen; las de signo opuesto se atraen, y el papel no es un material magnético como el hierro."
+    },
+    {
+      tema: "electricidad",
+      habilidad: "Uso comprensivo del conocimiento científico · Circuitos en serie y en paralelo",
+      dificultad: "Medio",
+      texto: "Dos bombillos idénticos se conectan, primero en serie y luego en paralelo, a una misma batería. En ambos casos la batería funciona correctamente.",
+      pregunta: "¿En cuál conexión brillan más los bombillos y por qué?",
+      opciones: [
+        "En paralelo, porque cada bombillo recibe todo el voltaje de la batería; en serie, el voltaje se reparte entre los dos.",
+        "En serie, porque la corriente tiene que pasar por los dos bombillos y se hace más fuerte.",
+        "En paralelo, porque la corriente total se divide y llega menos corriente a cada bombillo.",
+        "Brillan igual en los dos casos, porque son los mismos bombillos y la misma batería."
+      ],
+      correcta: 0,
+      explicacion: "En una conexión en paralelo, cada bombillo está conectado directamente a los dos polos de la batería y recibe todo su voltaje, así que la corriente por cada uno es mayor y brillan más (la batería entrega más corriente total). En serie, el mismo voltaje se reparte entre los dos bombillos y la corriente que pasa por ambos es menor, por lo que brillan menos. La resistencia de cada bombillo no cambia por conectarlos de una u otra forma."
+    },
+    {
+      tema: "electricidad",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "Para estudiar un resistor, un grupo de estudiantes midió el voltaje aplicado y la corriente que pasa por él. La tabla muestra los datos.",
+      tabla: {
+        encabezados: ["Voltaje (V)", "Corriente (A)"],
+        filas: [
+          ["6", "0,30"],
+          ["12", "0,60"],
+          ["18", "0,90"],
+          ["24", "1,20"]
+        ]
+      },
+      pregunta: "¿Cuál es la resistencia del resistor y qué relación muestran los datos?",
+      opciones: [
+        "20 Ω; la corriente disminuye cuando aumenta el voltaje.",
+        "20 Ω; la corriente es directamente proporcional al voltaje.",
+        "0,05 Ω; la corriente es directamente proporcional al voltaje.",
+        "2 Ω; la corriente aumenta de forma independiente del voltaje."
+      ],
+      correcta: 1,
+      explicacion: "Según la ley de Ohm, R = V ÷ I. Con cualquier pareja de datos se obtiene el mismo valor: 6 V ÷ 0,30 A = 20 Ω; 12 V ÷ 0,60 A = 20 Ω; 18 V ÷ 0,90 A = 20 Ω. La tabla también muestra que, al duplicar o triplicar el voltaje, la corriente se duplica o triplica, es decir, son directamente proporcionales. Dividir la corriente entre el voltaje daría 0,05, que no es la resistencia."
+    },
+    {
+      tema: "electricidad",
+      habilidad: "Uso comprensivo del conocimiento científico · Potencia eléctrica",
+      dificultad: "Medio",
+      texto: "En una casa con voltaje de 120 V se conecta una plancha eléctrica que trabaja a 1200 W. Cuando la plancha está encendida, funciona normalmente.",
+      pregunta: "¿Cuál es la corriente que pasa por la plancha?",
+      opciones: [
+        "0,1 A",
+        "12 A",
+        "10 A",
+        "144 000 A"
+      ],
+      correcta: 2,
+      explicacion: "La potencia eléctrica es el producto del voltaje por la corriente: P = V · I. Por eso I = P ÷ V = 1200 W ÷ 120 V = 10 A. Multiplicar potencia y voltaje daría 144 000 A, un valor absurdo para una plancha, y dividir al revés daría 0,1 A. Una corriente de 10 A es razonable para una plancha eléctrica."
+    },
+    {
+      tema: "electricidad",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "Dos resistencias, R1 y R2, se conectan juntas a una batería de 12 V. En el circuito se mide una corriente de 0,2 A que pasa por ambas resistencias, y el voltaje entre los extremos de cada una es 4 V y 8 V, respectivamente. La tabla resume las mediciones.",
+      tabla: {
+        encabezados: ["Resistencia", "Voltaje (V)", "Corriente (A)"],
+        filas: [
+          ["R1", "4", "0,20"],
+          ["R2", "8", "0,20"]
+        ]
+      },
+      pregunta: "¿Cómo están conectadas las resistencias y cuáles son sus resistencias aproximadas?",
+      opciones: [
+        "En paralelo, con R1 = 20 Ω y R2 = 40 Ω.",
+        "En serie, con R1 = 40 Ω y R2 = 20 Ω.",
+        "En paralelo, con R1 = 0,05 Ω y R2 = 0,025 Ω.",
+        "En serie, con R1 = 20 Ω y R2 = 40 Ω."
+      ],
+      correcta: 3,
+      explicacion: "En una conexión en serie, la corriente que pasa por todas las resistencias es la misma (0,20 A) y los voltajes se suman (4 V + 8 V = 12 V, el voltaje de la batería); en paralelo, en cambio, el voltaje sería el mismo en ambas y la corriente se repartiría. Aplicando la ley de Ohm, R1 = V1 ÷ I = 4 V ÷ 0,20 A = 20 Ω y R2 = 8 V ÷ 0,20 A = 40 Ω. La resistencia equivalente es 20 Ω + 40 Ω = 60 Ω, y 12 V ÷ 60 Ω = 0,20 A, lo que confirma la medición."
     }
   ],
 
