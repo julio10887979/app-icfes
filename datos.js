@@ -29,7 +29,7 @@
    Lo que no tenga contenido aparece con el aviso "Próximamente"
    y no se puede abrir.
 
-   AHORA MISMO (edición preparat-v4):
+   AHORA MISMO (edición preparat-v5):
    ---------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.

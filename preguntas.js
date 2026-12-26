@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v4)
+   CONTENIDO ACTUAL (edición preparat-v5)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -26,8 +26,8 @@
    Todas las preguntas son de selección múltiple con única
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
-   preguntas según su temario (Matemáticas, Biología y Física
-   tienen 20 cada una). No hay ejercicios de escritura.
+   preguntas según su temario (Matemáticas, Biología, Física y
+   Química tienen 20 cada una). No hay ejercicios de escritura.
 
    CAMPOS DE CADA PREGUNTA
    -----------------------
@@ -45,7 +45,7 @@
                      0 = A, 1 = B, 2 = C, 3 = D.
         explicacion: por qué esa es la correcta, paso a paso.
         tabla:       (OPCIONAL) si la pregunta necesita una tabla,
-                     como varias de Biología o Matemáticas.
+                     como varias de Biología, Física, Química o Matemáticas.
 
    CÓMO AGREGAR PREGUNTAS A UN ÁREA Y UN TEMA QUE YA EXISTEN
    ---------------------------------------------------------
@@ -74,7 +74,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v3 a preparat-v4) para que
+     en sw.js (por ejemplo, de preparat-v4 a preparat-v5) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -1119,6 +1119,376 @@ const BANCO_PREGUNTAS = {
       ],
       correcta: 3,
       explicacion: "En una conexión en serie, la corriente que pasa por todas las resistencias es la misma (0,20 A) y los voltajes se suman (4 V + 8 V = 12 V, el voltaje de la batería); en paralelo, en cambio, el voltaje sería el mismo en ambas y la corriente se repartiría. Aplicando la ley de Ohm, R1 = V1 ÷ I = 4 V ÷ 0,20 A = 20 Ω y R2 = 8 V ÷ 0,20 A = 40 Ω. La resistencia equivalente es 20 Ω + 40 Ω = 60 Ω, y 12 V ÷ 60 Ω = 0,20 A, lo que confirma la medición."
+    }
+  ],
+
+  "colombia/saber11/quimica": [
+    {
+      tema: "materia",
+      habilidad: "Uso comprensivo del conocimiento científico · Densidad",
+      dificultad: "Fácil",
+      texto: "En el laboratorio, un estudiante mide la masa y el volumen de un trozo irregular de metal: obtiene 54 g y 20 cm³, respectivamente.",
+      pregunta: "¿Cuál es la densidad del metal?",
+      opciones: [
+        "2,7 g/cm³",
+        "0,37 g/cm³",
+        "74 g/cm³",
+        "1080 g/cm³"
+      ],
+      correcta: 0,
+      explicacion: "La densidad es la masa dividida entre el volumen: 54 g ÷ 20 cm³ = 2,7 g/cm³. Dividir al revés da 0,37, sumar masa y volumen da 74 y multiplicar ambos da 1080; ninguna de esas operaciones corresponde a la densidad. Un valor de 2,7 g/cm³ es característico de metales ligeros como el aluminio."
+    },
+    {
+      tema: "materia",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "La tabla muestra la solubilidad del nitrato de potasio en agua a diferentes temperaturas. A 40 °C se preparan 100 g de agua con 50 g de nitrato de potasio y se agita hasta que todo se disuelve; después, la disolución se enfría lentamente hasta 20 °C.",
+      tabla: {
+        encabezados: ["Temperatura (°C)", "Solubilidad (g de sal por 100 g de agua)"],
+        filas: [
+          ["20", "32"],
+          ["40", "64"],
+          ["60", "110"]
+        ]
+      },
+      pregunta: "¿Qué ocurre con la sal cuando la disolución llega a 20 °C?",
+      opciones: [
+        "Se disuelven 50 g y no cristaliza nada, porque el agua siempre puede disolver cualquier cantidad de sal.",
+        "Permanecen disueltos 32 g y cristalizan 18 g de sal, porque a 20 °C solo caben 32 g en 100 g de agua.",
+        "Cristalizan los 50 g, porque el agua fría no disuelve ninguna sal.",
+        "Permanecen disueltos 18 g y cristalizan 32 g, porque a 20 °C la solubilidad baja a 18 g."
+      ],
+      correcta: 1,
+      explicacion: "A 40 °C la solubilidad es 64 g por 100 g de agua, así que los 50 g se disuelven completamente. Al enfriar a 20 °C la solubilidad baja a 32 g por 100 g de agua: esos 32 g permanecen disueltos y el resto cristaliza, es decir, 50 g − 32 g = 18 g. El agua fría sí disuelve sal, pero en menor cantidad."
+    },
+    {
+      tema: "materia",
+      habilidad: "Explicación de fenómenos · Separación de mezclas",
+      dificultad: "Medio",
+      texto: "Una mezcla sólida está formada por limaduras de hierro, arena y sal común. Un estudiante quiere separar y recuperar los tres componentes por separado.",
+      pregunta: "¿Cuál es la secuencia de procedimientos más adecuada?",
+      opciones: [
+        "Filtrar la mezcla directamente y recoger por separado el hierro, la arena y la sal.",
+        "Calentar la mezcla hasta que se funda la sal y luego retirar el hierro con la mano.",
+        "Pasar un imán para retirar las limaduras de hierro, agregar agua y filtrar para separar la arena; luego evaporar el agua del filtrado para recuperar la sal.",
+        "Agregar agua, destilar primero para separar la arena y luego usar un imán para obtener la sal."
+      ],
+      correcta: 2,
+      explicacion: "El hierro es la única sustancia de la mezcla atraída por un imán, así que se retira primero. La sal se disuelve en agua y la arena no, por lo que al filtrar la arena queda en el papel y la sal pasa al líquido. Finalmente, al evaporar el agua se recupera la sal sólida. La filtración directa no separa sustancias disueltas ni atrae el hierro, y calentar no es un método selectivo correcto para estos tres componentes."
+    },
+    {
+      tema: "materia",
+      habilidad: "Explicación de fenómenos · Cambios de estado",
+      dificultad: "Fácil",
+      texto: "En un día húmedo y caluroso, una persona llena un vaso con agua muy fría y lo deja sobre la mesa. Después de unos minutos, observa pequeñas gotas de agua en la superficie exterior del vaso.",
+      pregunta: "¿Qué proceso explica la aparición de esas gotas?",
+      opciones: [
+        "El agua del interior atraviesa el vidrio y sale por los poros del vaso.",
+        "El agua del interior se evapora y sale empujando las gotas hacia afuera.",
+        "El agua del vaso se congela y el hielo se pega por fuera del vidrio.",
+        "El vapor de agua del aire se condensa al entrar en contacto con la superficie fría del vaso."
+      ],
+      correcta: 3,
+      explicacion: "El vaso contiene agua fría, así que su pared exterior también está fría. El vapor de agua que hay en el aire choca contra esa superficie, pierde energía y pasa de gas a líquido: ese cambio de estado se llama condensación. El vidrio no tiene poros por donde salga el agua, y no hay hielo ni ebullición en este caso."
+    },
+    {
+      tema: "materia",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "Un gas se encuentra encerrado en un recipiente con émbolo móvil y se mantiene a temperatura constante. La tabla registra la presión y el volumen del gas en tres mediciones.",
+      tabla: {
+        encabezados: ["Presión (kPa)", "Volumen (L)"],
+        filas: [
+          ["100", "2,0"],
+          ["200", "1,0"],
+          ["400", "0,5"]
+        ]
+      },
+      pregunta: "¿Qué relación muestran los datos y qué volumen ocupará el gas si la presión se aumenta a 500 kPa a la misma temperatura?",
+      opciones: [
+        "La presión y el volumen son inversamente proporcionales (P × V ≈ 200 kPa·L); a 500 kPa el volumen será 0,4 L.",
+        "La presión y el volumen son directamente proporcionales; a 500 kPa el volumen será 2,5 L.",
+        "La presión y el volumen son inversamente proporcionales, pero P × V cambia en cada medición; a 500 kPa el volumen será 0,2 L.",
+        "No hay relación entre la presión y el volumen; a 500 kPa el volumen será 1,0 L."
+      ],
+      correcta: 0,
+      explicacion: "Al multiplicar presión por volumen en cada medición se obtiene el mismo valor: 100 × 2,0 = 200; 200 × 1,0 = 200; 400 × 0,5 = 200 kPa·L. Cuando la presión aumenta, el volumen disminuye en la misma proporción: es la ley de Boyle (magnitudes inversamente proporcionales a temperatura constante). A 500 kPa, el volumen es 200 kPa·L ÷ 500 kPa = 0,4 L."
+    },
+    {
+      tema: "atomo",
+      habilidad: "Uso comprensivo del conocimiento científico · Estructura atómica",
+      dificultad: "Fácil",
+      texto: "En el laboratorio se estudia un átomo neutro de sodio (Na) que tiene número atómico 11 y número másico 23.",
+      pregunta: "¿Cuántos protones, neutrones y electrones tiene ese átomo?",
+      opciones: [
+        "11 protones, 11 neutrones y 23 electrones.",
+        "11 protones, 12 neutrones y 11 electrones.",
+        "23 protones, 12 neutrones y 23 electrones.",
+        "12 protones, 11 neutrones y 12 electrones."
+      ],
+      correcta: 1,
+      explicacion: "El número atómico (11) indica la cantidad de protones. Como el átomo es neutro, tiene el mismo número de electrones que de protones: 11 electrones. El número másico (23) es la suma de protones y neutrones, así que los neutrones son 23 − 11 = 12."
+    },
+    {
+      tema: "atomo",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "La tabla muestra la composición de tres partículas diferentes de carbono que se encuentran en la naturaleza.",
+      tabla: {
+        encabezados: ["Partícula", "Protones", "Neutrones", "Electrones"],
+        filas: [
+          ["Carbono-12", "6", "6", "6"],
+          ["Carbono-13", "6", "7", "6"],
+          ["Carbono-14", "6", "8", "6"]
+        ]
+      },
+      pregunta: "¿Cuál afirmación es correcta sobre estas tres partículas?",
+      opciones: [
+        "Son tres elementos distintos, porque tienen diferente número másico.",
+        "Son tres iones del mismo elemento, porque tienen igual número de electrones.",
+        "Son isótopos del mismo elemento: tienen igual número de protones y difieren en el número de neutrones.",
+        "Son la misma partícula, porque todas tienen 6 electrones y son neutras."
+      ],
+      correcta: 2,
+      explicacion: "Los isótopos son átomos del mismo elemento (igual número atómico, es decir, igual número de protones) que difieren en su número de neutrones y, por tanto, en su número másico. Las tres partículas tienen 6 protones y 6 electrones (son neutras), pero sus neutrones son 6, 7 y 8, respectivamente."
+    },
+    {
+      tema: "atomo",
+      habilidad: "Uso comprensivo del conocimiento científico · Configuración electrónica",
+      dificultad: "Medio",
+      texto: "Un átomo neutro de un elemento químico tiene la configuración electrónica 1s² 2s² 2p⁶ 3s¹.",
+      pregunta: "¿Cuántos niveles de energía ocupa y cuántos electrones de valencia tiene?",
+      opciones: [
+        "1 nivel de energía y 3 electrones de valencia.",
+        "3 niveles de energía y 11 electrones de valencia.",
+        "2 niveles de energía y 8 electrones de valencia.",
+        "3 niveles de energía y 1 electrón de valencia."
+      ],
+      correcta: 3,
+      explicacion: "Los niveles de energía se indican con los números 1, 2 y 3 delante de los orbitales, así que el átomo ocupa tres niveles (en total tiene 2 + 8 + 1 = 11 electrones, como el sodio). Los electrones de valencia son los del último nivel, en este caso el único electrón del orbital 3s: hay 1 electrón de valencia."
+    },
+    {
+      tema: "atomo",
+      habilidad: "Explicación de fenómenos · Formación de iones",
+      dificultad: "Medio",
+      texto: "El magnesio (Mg) tiene número atómico 12 y configuración electrónica 2, 8, 2. El cloro (Cl) tiene número atómico 17 y configuración electrónica 2, 8, 7.",
+      pregunta: "¿Qué iones se forman más probablemente cuando estos elementos se combinan y por qué?",
+      opciones: [
+        "Mg²⁺ y Cl⁻, porque el magnesio pierde 2 electrones y el cloro gana 1, y ambos alcanzan una configuración más estable.",
+        "Mg²⁻ y Cl⁺, porque el magnesio gana 2 electrones y el cloro pierde 1.",
+        "Mg⁺ y Cl⁻, porque ambos elementos pierden un electrón para igualarse.",
+        "Mg²⁺ y Cl²⁻, porque ambos necesitan ganar dos electrones para completar ocho."
+      ],
+      correcta: 0,
+      explicacion: "Los átomos ganan o pierden electrones para alcanzar una configuración electrónica más estable, por lo general con ocho electrones en el último nivel (octeto). El magnesio tiene 2 electrones en su último nivel y le resulta más fácil perderlos: forma Mg²⁺ con configuración 2, 8. El cloro tiene 7 electrones de valencia y necesita 1 para completar ocho: forma Cl⁻ con configuración 2, 8, 8. Las cargas opuestas hacen que los iones se atraigan y formen un compuesto iónico."
+    },
+    {
+      tema: "atomo",
+      habilidad: "Explicación de fenómenos · Iones y estructura atómica",
+      dificultad: "Difícil",
+      texto: "Un catión X²⁺ tiene 18 electrones y su número másico es 40. Se sabe que proviene de un átomo neutro que perdió dos electrones.",
+      pregunta: "¿Cuántos protones y neutrones tiene ese átomo?",
+      opciones: [
+        "18 protones y 22 neutrones.",
+        "20 protones y 20 neutrones.",
+        "22 protones y 18 neutrones.",
+        "18 protones y 20 neutrones."
+      ],
+      correcta: 1,
+      explicacion: "El catión X²⁺ perdió 2 electrones, así que el átomo neutro del que proviene tenía 18 + 2 = 20 electrones; como es neutro, también tiene 20 protones (número atómico 20, como el calcio). El número másico es la suma de protones y neutrones: 40 = 20 + neutrones, de donde neutrones = 40 − 20 = 20."
+    },
+    {
+      tema: "enlaces",
+      habilidad: "Uso comprensivo del conocimiento científico · Enlace iónico",
+      dificultad: "Fácil",
+      texto: "El cloruro de sodio (NaCl) se forma cuando un átomo de sodio cede un electrón a un átomo de cloro y ambos quedan cargados eléctricamente.",
+      pregunta: "¿Qué tipo de enlace se forma y por qué el NaCl sólido no conduce la electricidad, pero sí lo hace disuelto en agua?",
+      opciones: [
+        "Enlace covalente apolar; el agua rompe los enlaces covalentes y libera electrones.",
+        "Enlace metálico; los iones quedan fijos en el sólido y se mueven libres en el agua.",
+        "Enlace iónico; en el sólido los iones están fijos en una red y no pueden moverse, pero disueltos en agua se separan y pueden transportar carga.",
+        "Enlace covalente polar; en el sólido los electrones saltan entre moléculas y en el agua se detienen."
+      ],
+      correcta: 2,
+      explicacion: "La transferencia de un electrón del sodio (metal) al cloro (no metal) produce iones Na⁺ y Cl⁻ que se atraen electrostáticamente: es un enlace iónico. En el estado sólido los iones ocupan posiciones fijas en una red cristalina y no pueden desplazarse, por eso no conduce electricidad. Al disolverse en agua, las moléculas polares del agua separan los iones y estos pueden moverse y transportar carga eléctrica."
+    },
+    {
+      tema: "enlaces",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "Un laboratorio analiza tres sustancias puras y resume sus propiedades en la tabla. La conductividad eléctrica se probó en estado sólido y también disuelta o fundida.",
+      tabla: {
+        encabezados: ["Sustancia", "Punto de fusión (°C)", "Conduce electricidad en estado sólido", "Conduce electricidad disuelta o fundida"],
+        filas: [
+          ["A", "801", "No", "Sí"],
+          ["B", "186", "No", "No"],
+          ["C", "1085", "Sí", "Sí"]
+        ]
+      },
+      pregunta: "¿Qué tipo de enlace o estructura corresponde mejor a cada sustancia?",
+      opciones: [
+        "A: metálico; B: iónico; C: covalente molecular.",
+        "A: covalente molecular; B: metálico; C: iónico.",
+        "A: metálico; B: covalente molecular; C: iónico.",
+        "A: iónico; B: covalente molecular; C: metálico."
+      ],
+      correcta: 3,
+      explicacion: "La sustancia A tiene punto de fusión alto y conduce electricidad solo cuando está fundida o disuelta, lo que indica iones que quedan libres al romperse la red: enlace iónico (como la sal). La sustancia B funde a baja temperatura y no conduce electricidad en ningún estado, típico de un sólido covalente molecular (como el azúcar). La sustancia C conduce electricidad incluso en estado sólido y tiene punto de fusión alto, propiedad de los metales con electrones libres."
+    },
+    {
+      tema: "enlaces",
+      habilidad: "Explicación de fenómenos · Polaridad",
+      dificultad: "Medio",
+      texto: "Al mezclar agua con aceite y agitar, se forman gotas de aceite que luego se separan y quedan sobre el agua. Las moléculas de agua son polares y forman puentes de hidrógeno entre sí; las del aceite son apolares.",
+      pregunta: "¿Cuál es la mejor explicación de que el agua y el aceite no se mezclen?",
+      opciones: [
+        "Las fuerzas entre las moléculas polares del agua son más fuertes que las interacciones entre el agua y el aceite apolar, así que las moléculas de agua se atraen entre sí y excluyen al aceite.",
+        "El agua y el aceite son ambos apolares, por eso no se atraen entre sí.",
+        "Las moléculas de aceite son polares y forman puentes de hidrógeno más fuertes que los del agua.",
+        "El agua y el aceite forman un enlace covalente entre ellos, pero la agitación lo rompe."
+      ],
+      correcta: 0,
+      explicacion: "Sustancias polares se disuelven bien en sustancias polares y las apolares en apolares («semejante disuelve a semejante»). El agua es polar y sus moléculas se atraen fuertemente mediante puentes de hidrógeno; el aceite es apolar y no puede formar ese tipo de interacciones con el agua. Como las atracciones agua–agua son más fuertes que las posibles interacciones agua–aceite, las moléculas de aceite se agrupan entre sí y forman una fase separada."
+    },
+    {
+      tema: "enlaces",
+      habilidad: "Explicación de fenómenos · Geometría molecular",
+      dificultad: "Medio",
+      texto: "El metano (CH4) y el agua (H2O) tienen enlaces covalentes polares entre sus átomos. Sin embargo, experimentos con campo eléctrico muestran que la molécula de metano no se orienta, mientras que la de agua sí se orienta.",
+      pregunta: "¿Cuál es la mejor explicación de esta diferencia?",
+      opciones: [
+        "El CH4 es polar porque tiene cuatro enlaces, y el H2O es apolar porque tiene solo dos.",
+        "En el CH4 los enlaces están distribuidos de forma tetraédrica y simétrica, así que sus polaridades se cancelan; el H2O tiene forma angular y sus enlaces polares no se cancelan.",
+        "El H2O es apolar porque el oxígeno es más electronegativo que el hidrógeno.",
+        "Ninguna de las dos moléculas es polar, pero el agua pesa más y por eso se orienta."
+      ],
+      correcta: 1,
+      explicacion: "Que un enlace sea polar no implica que toda la molécula lo sea: depende también de su geometría. El metano tiene cuatro enlaces C–H dispuestos en forma tetraédrica, muy simétrica; los momentos dipolares se cancelan y la molécula resulta apolar. El agua tiene forma angular (no lineal), de modo que los dos enlaces polares O–H no se cancelan y la molécula tiene un momento dipolar neto: es polar y se orienta en un campo eléctrico."
+    },
+    {
+      tema: "enlaces",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "La tabla compara la masa molar y el punto de ebullición de cuatro hidruros del grupo 16.",
+      tabla: {
+        encabezados: ["Hidruro", "Masa molar (g/mol)", "Punto de ebullición (°C)"],
+        filas: [
+          ["H2O", "18", "100"],
+          ["H2S", "34", "-60"],
+          ["H2Se", "81", "-41"],
+          ["H2Te", "130", "-2"]
+        ]
+      },
+      pregunta: "El H2O tiene la menor masa molar, pero el punto de ebullición más alto. ¿Cuál es la mejor explicación?",
+      opciones: [
+        "El H2O tiene enlaces covalentes más débiles que los otros hidruros y por eso hierve a mayor temperatura.",
+        "El H2O forma enlaces iónicos entre sus moléculas, mientras que los demás forman enlaces covalentes.",
+        "El H2O forma puentes de hidrógeno entre sus moléculas, fuerzas intermoleculares más fuertes que las fuerzas dipolo-dipolo y de London de los otros hidruros.",
+        "El punto de ebullición depende solo de la masa molar, así que los datos de la tabla son incorrectos."
+      ],
+      correcta: 2,
+      explicacion: "El punto de ebullición depende de la fuerza de las atracciones entre moléculas. El agua puede formar puentes de hidrógeno, que son interacciones intermoleculares más fuertes que las fuerzas dipolo-dipolo o de dispersión de London que predominan en H2S, H2Se y H2Te. Por eso, aunque el agua tiene menor masa molar, necesita más energía para pasar al estado gaseoso y hierve a 100 °C."
+    },
+    {
+      tema: "reacciones",
+      habilidad: "Uso comprensivo del conocimiento científico · Tipos de reacciones",
+      dificultad: "Fácil",
+      texto: "Al encender una vela, la cera (un combustible formado sobre todo por carbono e hidrógeno) reacciona con el oxígeno del aire y produce dióxido de carbono y vapor de agua, con desprendimiento de luz y calor.",
+      pregunta: "¿Qué tipo de reacción ocurre y cómo se reconoce?",
+      opciones: [
+        "Una síntesis, porque se unen dos sustancias para formar la cera.",
+        "Una descomposición, porque la cera se separa en sus elementos sin usar oxígeno.",
+        "Una reacción endotérmica, porque absorbe calor del entorno para mantener la llama.",
+        "Una combustión (oxidación rápida) exotérmica, porque reacciona con oxígeno y libera energía en forma de luz y calor."
+      ],
+      correcta: 3,
+      explicacion: "La combustión es una reacción de oxidación rápida en la que un combustible reacciona con oxígeno y libera energía, generalmente en forma de calor y luz, como ocurre con la vela. Se llama exotérmica porque cede energía al entorno. En una síntesis se combinan sustancias para formar un producto, en una descomposición una sustancia se separa en otras más simples, y una reacción endotérmica absorbe energía."
+    },
+    {
+      tema: "reacciones",
+      habilidad: "Uso comprensivo del conocimiento científico · Balanceo de ecuaciones",
+      dificultad: "Medio",
+      texto: "La combustión completa del metano se representa con la ecuación sin balancear: CH4 + O2 → CO2 + H2O.",
+      pregunta: "¿Cuáles son los coeficientes que balancean correctamente la ecuación?",
+      opciones: [
+        "1, 2, 1 y 2.",
+        "1, 1, 1 y 1.",
+        "1, 2, 2 y 2.",
+        "2, 2, 1 y 2."
+      ],
+      correcta: 0,
+      explicacion: "La ecuación balanceada es CH4 + 2 O2 → CO2 + 2 H2O. Se necesitan 2 moléculas de oxígeno para aportar 4 átomos de oxígeno (2 en CO2 y 2 en 2 H2O), y al colocar 2 H2O se equilibran los 4 átomos de hidrógeno del metano. La ley de conservación de la masa exige el mismo número de átomos de cada elemento en reactivos y productos."
+    },
+    {
+      tema: "reacciones",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "Al calentar carbonato de calcio (CaCO3) puro, se descompone en óxido de calcio (CaO) y dióxido de carbono (CO2): CaCO3 → CaO + CO2. La tabla muestra los resultados de dos experimentos completos.",
+      tabla: {
+        encabezados: ["Experimento", "CaCO3 (g)", "CaO (g)", "CO2 (g)"],
+        filas: [
+          ["1", "100", "56", "44"],
+          ["2", "50", "28", "22"]
+        ]
+      },
+      pregunta: "En un tercer experimento se descomponen 250 g de CaCO3 puro y se recogen 110 g de CO2. ¿Cuánto CaO se debe obtener y qué ley se cumple?",
+      opciones: [
+        "110 g de CaO; se cumple la ley de conservación de la masa.",
+        "140 g de CaO; se cumple la ley de conservación de la masa, porque 250 g = 140 g + 110 g.",
+        "250 g de CaO; la masa de los productos no cambia respecto al reactivo.",
+        "196 g de CaO; se cumple la ley de las proporciones definidas y no se conserva la masa."
+      ],
+      correcta: 1,
+      explicacion: "En los dos primeros experimentos, la masa de CaCO3 es igual a la suma de las masas de CaO y CO2 (100 = 56 + 44; 50 = 28 + 22), lo que confirma la ley de conservación de la masa. En el tercer experimento, la masa de CaO debe ser 250 g − 110 g = 140 g. Además, las proporciones se mantienen: 140/110 es la misma relación que 56/44."
+    },
+    {
+      tema: "reacciones",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Fácil",
+      texto: "La tabla presenta el pH aproximado de varias sustancias de uso cotidiano, medido a la misma temperatura. El pH indica la acidez o basicidad de una disolución.",
+      tabla: {
+        encabezados: ["Sustancia", "pH"],
+        filas: [
+          ["Jugo de limón", "2"],
+          ["Vinagre", "3"],
+          ["Leche", "6"],
+          ["Agua pura", "7"],
+          ["Bicarbonato de sodio en agua", "9"],
+          ["Agua con jabón", "10"]
+        ]
+      },
+      pregunta: "¿Cuál sustancia tiene la mayor concentración de iones H⁺ y cuál la menor?",
+      opciones: [
+        "El agua con jabón tiene la mayor concentración de H⁺ y el jugo de limón la menor.",
+        "El agua pura tiene la mayor concentración de H⁺ y el vinagre la menor.",
+        "El jugo de limón (pH 2) tiene la mayor concentración de H⁺ y el agua con jabón (pH 10) la menor.",
+        "El bicarbonato de sodio tiene la mayor concentración de H⁺ porque su pH es básico."
+      ],
+      correcta: 2,
+      explicacion: "El pH indica la acidez de una disolución: cuanto menor es el pH, mayor es la concentración de iones H⁺. El jugo de limón tiene el pH más bajo de la tabla (2), así que es el más ácido y tiene más iones H⁺; el agua con jabón tiene el pH más alto (10), es la más básica y tiene la menor concentración de H⁺. El agua pura, con pH 7, es neutra."
+    },
+    {
+      tema: "reacciones",
+      habilidad: "Indagación · Cálculos estequiométricos",
+      dificultad: "Difícil",
+      texto: "El hidrógeno reacciona con el oxígeno para formar agua según la ecuación balanceada: 2 H2 + O2 → 2 H2O. En un recipiente se mezclan 2 g de H2 con 32 g de O2. La tabla muestra las masas molares.",
+      tabla: {
+        encabezados: ["Sustancia", "Masa disponible (g)", "Masa molar (g/mol)"],
+        filas: [
+          ["H2", "2", "2"],
+          ["O2", "32", "32"],
+          ["H2O", "—", "18"]
+        ]
+      },
+      pregunta: "¿Cuál es el reactivo limitante y qué masa máxima de agua se puede formar?",
+      opciones: [
+        "El O2 es el reactivo limitante y se forman 36 g de H2O.",
+        "El O2 es el reactivo limitante y se forman 18 g de H2O.",
+        "El H2 es el reactivo limitante y se forman 36 g de H2O.",
+        "El H2 es el reactivo limitante y se forman 18 g de H2O."
+      ],
+      correcta: 3,
+      explicacion: "Primero se pasan las masas a moles: 2 g de H2 ÷ 2 g/mol = 1 mol de H2, y 32 g de O2 ÷ 32 g/mol = 1 mol de O2. La ecuación pide 2 mol de H2 por cada 1 mol de O2; para 1 mol de H2 solo se necesita 0,5 mol de O2, así que el O2 está en exceso y el H2 es el reactivo limitante. Un mol de H2 produce un mol de H2O: 1 mol × 18 g/mol = 18 g de agua como máximo. Sobran 0,5 mol de O2 (16 g)."
     }
   ],
 
