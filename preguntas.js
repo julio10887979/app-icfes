@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v7)
+   CONTENIDO ACTUAL (edición preparat-v8)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -26,8 +26,9 @@
    Todas las preguntas son de selección múltiple con única
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
-   preguntas según su temario (Matemáticas tiene 31; Biología,
-   Física y Química tienen 20 cada una). No hay ejercicios de
+   preguntas según su temario (Matemáticas tiene 31; Ciencia,
+   Tecnología y Sociedad tiene 10; Biología, Física y Química
+   tienen 20 cada una). No hay ejercicios de
    escritura.
 
    CAMPOS DE CADA PREGUNTA
@@ -46,7 +47,7 @@
                      0 = A, 1 = B, 2 = C, 3 = D.
         explicacion: por qué esa es la correcta, paso a paso.
         tabla:       (OPCIONAL) si la pregunta necesita una tabla,
-                     como varias de Biología, Física, Química o Matemáticas.
+                     como varias de Biología, Física, Química, CTS o Matemáticas.
         visual:      (OPCIONAL) gráfica o figura dibujada con SVG en la
                      app (barras, lineas, circular o figura). Cada recurso
                      lleva titulo, descripcion y los datos para dibujarlo.
@@ -78,7 +79,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v6 a preparat-v7) para que
+     en sw.js (por ejemplo, de preparat-v7 a preparat-v8) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -1938,6 +1939,262 @@ const BANCO_PREGUNTAS = {
       ],
       correcta: 3,
       explicacion: "Primero se pasan las masas a moles: 2 g de H2 ÷ 2 g/mol = 1 mol de H2, y 32 g de O2 ÷ 32 g/mol = 1 mol de O2. La ecuación pide 2 mol de H2 por cada 1 mol de O2; para 1 mol de H2 solo se necesita 0,5 mol de O2, así que el O2 está en exceso y el H2 es el reactivo limitante. Un mol de H2 produce un mol de H2O: 1 mol × 18 g/mol = 18 g de agua como máximo. Sobran 0,5 mol de O2 (16 g)."
+    }
+  ],
+
+  "colombia/saber11/ciencia-tecnologia-sociedad": [
+    {
+      tema: "cts",
+      habilidad: "Uso comprensivo del conocimiento científico · Transgénicos",
+      dificultad: "Fácil",
+      texto: "Un grupo de agricultores siembra maíz modificado genéticamente para que produzca una proteína que mata a una plaga de insectos. Una norma exige dejar una franja de maíz no modificado alrededor del cultivo. En la franja sobreviven insectos sensibles a la proteína, que se cruzan con los pocos insectos resistentes que aparecen en el cultivo modificado.",
+      pregunta: "¿Cuál es el propósito principal de dejar la franja de maíz no modificado?",
+      opciones: ["Reducir la aparición de plagas resistentes, porque los insectos sensibles que sobreviven allí se cruzan con los resistentes.", "Aumentar la cantidad de proteína insecticida que produce el maíz modificado.", "Evitar que el polen del maíz modificado llegue a los cultivos vecinos.", "Servir de abono para que el maíz modificado crezca más rápido."],
+      correcta: 0,
+      explicacion: "La franja de maíz no modificado actúa como refugio de insectos sensibles. Cuando estos se cruzan con los pocos insectos resistentes que sobreviven en el cultivo modificado, la descendencia pierde o diluye la resistencia, y esta tarda más en extenderse por toda la plaga. La franja no aumenta la proteína del maíz, no impide el transporte de polen y no funciona como abono."
+    },
+    {
+      tema: "cts",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Medio",
+      texto: "Para planear una campaña ambiental, el gobierno escolar pesó durante una semana los residuos que se producen en el descanso. La tabla muestra los resultados y el manejo recomendado para cada tipo de residuo.",
+      tabla: {
+        encabezados: ["Tipo de residuo", "Cantidad (kg)", "Manejo recomendado"],
+        filas: [
+          ["Restos de fruta y comida", "18", "Compostaje"],
+          ["Papel y cartón limpios", "12", "Reciclaje"],
+          ["Botellas plásticas", "6", "Reciclaje"],
+          ["Servilletas usadas y mezclas", "14", "Relleno sanitario"],
+          ["Total", "50", "—"]
+        ]
+      },
+      pregunta: "Si se aprovechan todos los residuos que se pueden reciclar o compostar, ¿cuántos kilogramos por semana dejarían de enviarse al relleno sanitario?",
+      opciones: ["14 kg", "30 kg", "36 kg", "50 kg"],
+      correcta: 2,
+      explicacion: "Los residuos que se pueden aprovechar son los restos de fruta y comida (18 kg, compostaje) y el papel, el cartón y las botellas plásticas (12 kg + 6 kg = 18 kg, reciclaje). En total: 18 + 12 + 6 = 36 kg por semana. Los 14 kg de servilletas usadas y mezclas no se pueden aprovechar con esos manejos y seguirían yendo al relleno sanitario. La opción 30 kg no corresponde a la suma de los residuos aprovechables y 50 kg es el total de residuos producidos."
+    },
+    {
+      tema: "cts",
+      habilidad: "Explicación de fenómenos · Deforestación",
+      dificultad: "Medio",
+      texto: "En una cuenca, una comunidad taló un bosque ubicado en la orilla de un río para ampliar la ganadería. Un año después, el río llevaba menos agua en la época seca y, en la época de lluvias, las crecientes arrastraban más suelo hacia la parte baja.",
+      pregunta: "¿Cuál es la mejor explicación de lo que ocurrió en la cuenca?",
+      opciones: ["La ganadería hizo que el agua del río se evaporara más rápido y por eso el nivel bajó en la época seca.", "Al quitar los árboles, el suelo perdió raíces que lo sostenían y el bosque dejó de retener agua; así, llegó más sedimento al río en las lluvias y quedó menos agua almacenada para la época seca.", "Antes de la tala, los árboles absorbían todo el suelo de la orilla y por eso el río no arrastraba sedimentos.", "La tala cambió el nacimiento del río, que ahora brota en la parte baja de la cuenca."],
+      correcta: 1,
+      explicacion: "Las raíces de los árboles sujetan el suelo y el bosque ayuda a infiltrar y retener agua. Al talarlo, la lluvia golpea directamente el suelo, se pierde la capacidad de retener agua y las crecientes arrastran más sedimentos. Por eso el río lleva más sedimento en las lluvias y menos agua almacenada en la época seca. El texto no habla de evaporación causada por la ganadería ni de un cambio en el nacimiento del río."
+    },
+    {
+      tema: "cts",
+      habilidad: "Uso comprensivo del conocimiento científico · Efecto invernadero",
+      dificultad: "Medio",
+      texto: "Una alcaldía contrató un estudio para conocer las principales fuentes de gases de efecto invernadero del municipio. La gráfica muestra las emisiones anuales estimadas de cuatro actividades, medidas en toneladas de dióxido de carbono equivalente (t CO₂ eq).",
+      visual: {
+        tipo: "barras",
+        titulo: "Emisiones anuales de gases de efecto invernadero por actividad",
+        descripcion: "Gráfica de barras con las emisiones anuales de cuatro actividades: Transporte 6000, Ganadería 2800, Residuos 1200 y Deforestación 1500 toneladas de dióxido de carbono equivalente.",
+        ejeX: "Actividad",
+        ejeY: "Toneladas de CO₂ eq. al año",
+        categorias: ["Transporte", "Ganadería", "Residuos", "Deforestación"],
+        series: [
+          {
+            nombre: "Emisiones",
+            valores: [6000, 2800, 1200, 1500]
+          }
+        ],
+        yMax: 6000,
+        yPaso: 1000,
+        mostrarValores: true
+      },
+      pregunta: "Según la gráfica, ¿cuál de estas conclusiones está mejor respaldada por los datos?",
+      opciones: ["La ganadería emite más gases de efecto invernadero que el transporte.", "Los residuos son la actividad que más gases de efecto invernadero emite.", "La deforestación emite menos gases que los residuos.", "El transporte es la actividad que más emite y su cantidad supera a la de las otras tres actividades juntas."],
+      correcta: 3,
+      explicacion: "La barra del transporte llega a 6000 t CO₂ eq, la más alta de la gráfica. Las otras tres actividades suman 2800 + 1200 + 1500 = 5500 t CO₂ eq, una cantidad menor que 6000. Por eso la conclusión correcta es que el transporte es la mayor fuente y supera a las otras tres juntas. La ganadería emite menos que el transporte, los residuos son la actividad que menos emite y la deforestación (1500 t) emite más que los residuos (1200 t)."
+    },
+    {
+      tema: "cts",
+      habilidad: "Indagación · Diseño experimental",
+      dificultad: "Medio",
+      texto: "Dos grupos de estudiantes hicieron compost con restos de frutas y verduras. El grupo 1 lo dejó al sol y lo revolvió cada dos días; el grupo 2 lo dejó a la sombra y no lo revolvió. A las cuatro semanas, el grupo 1 obtuvo compuesto más rápido y concluyó que «revolver el compost acelera su descomposición».",
+      pregunta: "¿Qué limitación tiene la conclusión del grupo 1?",
+      opciones: ["No se puede saber si la diferencia se debió a revolver el compost o a la exposición al sol, porque se cambiaron dos condiciones al mismo tiempo.", "El compost no se puede elaborar con restos de frutas y verduras.", "Cuatro semanas es demasiado poco tiempo para observar cualquier cambio en el compost.", "Los resultados no sirven porque no se pesó el compost el primer día."],
+      correcta: 0,
+      explicacion: "Para atribuir una diferencia a una sola causa, los dos grupos deben ser iguales en todo menos en esa causa. Aquí el grupo 1 estuvo al sol y se revolvió, mientras que el grupo 2 estuvo a la sombra y no se revolvió. Como se cambiaron dos condiciones a la vez, no se sabe cuál de las dos produjo el resultado. La conclusión sería más sólida si ambos grupos estuvieran en el mismo lugar y solo se diferenciaran en si se revolvían o no."
+    },
+    {
+      tema: "cts",
+      habilidad: "Explicación de fenómenos · Tratamiento de basuras",
+      dificultad: "Fácil",
+      texto: "En un relleno sanitario, la basura se entierra en capas sobre un recubrimiento de arcilla. Al descomponerse sin oxígeno, los residuos producen un gas llamado metano. El esquema muestra cómo se captura ese gas y se lleva a una planta para generar electricidad.",
+      visual: {
+        tipo: "figura",
+        titulo: "Esquema de un relleno sanitario con captura de gas",
+        descripcion: "Esquema en corte de un relleno sanitario: los residuos enterrados descansan sobre una capa de arcilla impermeable y bajo el suelo; una tubería captura el gas metano que producen los residuos y lo conduce a una planta de generación eléctrica.",
+        ancho: 340,
+        alto: 230,
+        elementos: [
+          {
+            tipo: "rectangulo",
+            x: 15,
+            y: 150,
+            ancho: 310,
+            alto: 45,
+            relleno: "#e7d8b5",
+            borde: "#a1885b"
+          },
+          {
+            tipo: "rectangulo",
+            x: 15,
+            y: 185,
+            ancho: 310,
+            alto: 12,
+            relleno: "#cbd5e1",
+            borde: "#64748b"
+          },
+          {
+            tipo: "poligono",
+            puntos: [[45, 185], [170, 92], [295, 185]],
+            relleno: "#8a6f4d",
+            borde: "#5b4630"
+          },
+          {
+            tipo: "linea",
+            x1: 170,
+            y1: 100,
+            x2: 170,
+            y2: 48,
+            borde: "#b91c1c",
+            anchoBorde: 4
+          },
+          {
+            tipo: "linea",
+            x1: 170,
+            y1: 48,
+            x2: 252,
+            y2: 48,
+            borde: "#b91c1c",
+            anchoBorde: 4
+          },
+          {
+            tipo: "rectangulo",
+            x: 252,
+            y: 25,
+            ancho: 76,
+            alto: 46,
+            relleno: "#fef3c7",
+            borde: "#b45309",
+            radio: 4
+          },
+          {
+            tipo: "texto",
+            x: 30,
+            y: 178,
+            texto: "Suelo",
+            ancla: "start",
+            tamano: 11,
+            color: "#57431f"
+          },
+          {
+            tipo: "texto",
+            x: 170,
+            y: 214,
+            texto: "Arcilla impermeable",
+            tamano: 11,
+            color: "#334155"
+          },
+          {
+            tipo: "texto",
+            x: 170,
+            y: 155,
+            texto: "Residuos enterrados",
+            tamano: 12,
+            color: "#ffffff"
+          },
+          {
+            tipo: "texto",
+            x: 172,
+            y: 34,
+            texto: "Gas capturado (metano)",
+            tamano: 11,
+            color: "#7f1d1d"
+          },
+          {
+            tipo: "texto",
+            x: 290,
+            y: 45,
+            texto: "Planta",
+            tamano: 12,
+            color: "#78350f"
+          },
+          {
+            tipo: "texto",
+            x: 290,
+            y: 60,
+            texto: "eléctrica",
+            tamano: 12,
+            color: "#78350f"
+          }
+        ]
+      },
+      pregunta: "Según el esquema, ¿cuál es el beneficio ambiental principal de capturar y quemar el metano para generar electricidad en lugar de dejarlo escapar a la atmósfera?",
+      opciones: ["Evita por completo que se sigan produciendo residuos en la ciudad.", "Hace que la basura enterrada desaparezca más rápido.", "Aprovecha un gas que contribuye al efecto invernadero, reduce las emisiones que llegan a la atmósfera y obtiene electricidad.", "Elimina la necesidad de colocar una capa de arcilla debajo de los residuos."],
+      correcta: 2,
+      explicacion: "El metano es un gas que contribuye al efecto invernadero. Al capturarlo y quemarlo en una planta eléctrica, se evita que escape a la atmósfera y se aprovecha su energía para generar electricidad. Sin embargo, el relleno sigue recibiendo residuos, la basura no desaparece más rápido y la arcilla sigue siendo necesaria para evitar que los líquidos contaminen el suelo."
+    },
+    {
+      tema: "cts",
+      habilidad: "Explicación de fenómenos · Explotación de recursos",
+      dificultad: "Medio",
+      texto: "En una vereda se extrae arena del río para la construcción. La actividad da empleo a varias familias y abarata el material para las obras del pueblo; sin embargo, los vecinos notaron que las orillas se están erosionando y que el agua se enturbia más después de las lluvias.",
+      pregunta: "¿Qué afirmación describe mejor la situación de la vereda?",
+      opciones: ["La extracción de arena solo tiene efectos negativos, porque erosiona las orillas del río.", "La extracción de arena trae beneficios económicos a la comunidad y, al mismo tiempo, efectos ambientales negativos sobre el río.", "La extracción de arena no afecta el río, porque la arena se vuelve a formar en pocos días.", "Los beneficios económicos hacen que la erosión de las orillas desaparezca."],
+      correcta: 1,
+      explicacion: "El texto presenta dos aspectos de la misma actividad: por un lado, da empleo y abarata el material de construcción; por otro, erosiona las orillas y enturbia el agua. La respuesta correcta reconoce ambos. Decir que solo tiene efectos negativos ignora los beneficios, y afirmar que no afecta el río o que la erosión desaparece contradice lo que observaron los vecinos."
+    },
+    {
+      tema: "cts",
+      habilidad: "Uso comprensivo del conocimiento científico · Eficiencia energética",
+      dificultad: "Fácil",
+      texto: "En una tienda se comparan dos bombillos que producen la misma cantidad de luz: uno incandescente de 60 W y uno LED de 9 W. El LED cuesta más al comprarlo, pero dura diez veces más y consume menos electricidad para iluminar igual.",
+      pregunta: "¿Cuál conclusión es más coherente con la información?",
+      opciones: ["El bombillo incandescente es mejor a largo plazo porque cuesta menos al comprarlo.", "El bombillo LED no consume electricidad cuando está encendido.", "Los dos bombillos consumen la misma electricidad porque producen la misma luz.", "El bombillo LED reduce el consumo de electricidad y, aunque cuesta más al inicio, puede resultar más económico a largo plazo."],
+      correcta: 3,
+      explicacion: "El bombillo LED usa 9 W para dar la misma luz que el incandescente de 60 W, así que consume menos electricidad. Aunque su precio inicial es mayor, dura diez veces más y gasta menos energía, por lo que a largo plazo puede compensar el costo. No se afirma que no consuma electricidad; de hecho, usa 9 W, y dos bombillos que dan la misma luz no tienen por qué consumir lo mismo."
+    },
+    {
+      tema: "cts",
+      habilidad: "Indagación · Análisis de datos",
+      dificultad: "Difícil",
+      texto: "Un equipo de investigadores midió cada año el área de bosque de una vereda entre 2015 y 2019. La gráfica muestra los resultados en hectáreas.",
+      visual: {
+        tipo: "lineas",
+        titulo: "Área de bosque en una vereda (2015-2019)",
+        descripcion: "Gráfica de líneas que muestra el área de bosque en hectáreas: 520 en 2015, 500 en 2016, 470 en 2017, 430 en 2018 y 400 en 2019.",
+        ejeX: "Año",
+        ejeY: "Bosque (hectáreas)",
+        categorias: ["2015", "2016", "2017", "2018", "2019"],
+        series: [
+          {
+            nombre: "Bosque",
+            valores: [520, 500, 470, 430, 400]
+          }
+        ],
+        yMax: 600,
+        yPaso: 100
+      },
+      pregunta: "Entre 2015 y 2019, ¿cuál fue la pérdida promedio de bosque por año?",
+      opciones: ["24 hectáreas por año", "40 hectáreas por año", "30 hectáreas por año", "120 hectáreas por año"],
+      correcta: 2,
+      explicacion: "El bosque pasó de 520 hectáreas en 2015 a 400 hectáreas en 2019, así que la pérdida total fue 520 − 400 = 120 hectáreas. Entre 2015 y 2019 transcurrieron 4 años (2015 a 2016, 2016 a 2017, 2017 a 2018 y 2018 a 2019). La pérdida promedio anual es 120 ÷ 4 = 30 hectáreas por año. Dividir 120 entre 5 daría 24, pero son 4 intervalos; 40 es la mayor caída en un solo año (de 2017 a 2018) y 120 es la pérdida total, sin dividir."
+    },
+    {
+      tema: "cts",
+      habilidad: "Indagación · Evaluación de argumentos",
+      dificultad: "Difícil",
+      texto: "Un concejal propone prohibir las bolsas plásticas en el municipio y argumenta: «En una encuesta hecha solo en dos barrios cercanos al mercado central, el 80 % de las personas dijo que usa bolsas reutilizables cuando va al mercado. Por eso, prohibir las bolsas plásticas reducirá de inmediato la contaminación del río». Además, se sabe que buena parte de las bolsas que llegan al río viene de municipios vecinos.",
+      pregunta: "¿Cuál es la principal debilidad del argumento del concejal?",
+      opciones: ["Da por hecho que la encuesta representa a todo el municipio y que las bolsas del río provienen solo de allí, sin evidencia suficiente.", "Las encuestas nunca sirven para tomar decisiones sobre el ambiente.", "Prohibir las bolsas plásticas no tiene ninguna relación con la contaminación de los ríos.", "El 80 % es un porcentaje demasiado bajo para justificar una prohibición."],
+      correcta: 0,
+      explicacion: "La encuesta se hizo solo en dos barrios cercanos al mercado, así que no representa necesariamente a todo el municipio. Además, si buena parte de las bolsas del río viene de municipios vecinos, prohibirlas solo en este municipio difícilmente reducirá de inmediato toda la contaminación del río. La conclusión es más fuerte de lo que permiten los datos. Las otras opciones exageran: las encuestas sí pueden aportar si se hacen con una muestra adecuada, la prohibición sí puede ayudar en algo y el 80 % no es un porcentaje bajo."
     }
   ],
 
