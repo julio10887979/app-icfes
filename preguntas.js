@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v10)
+   CONTENIDO ACTUAL (edición preparat-v11)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -27,9 +27,9 @@
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
    preguntas según su temario (Matemáticas tiene 31; Lectura
-   Crítica, Sociales y Ciudadanas y Ciencia, Tecnología y Sociedad
-   tienen 10 cada una; Biología, Física y Química tienen 20 cada
-   una). No hay ejercicios de escritura.
+   Crítica, Sociales y Ciudadanas, Ciencia, Tecnología y Sociedad
+   e Inglés tienen 10 cada una; Biología, Física y Química tienen
+   20 cada una). No hay ejercicios de escritura.
 
    CAMPOS DE CADA PREGUNTA
    -----------------------
@@ -83,7 +83,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v9 a preparat-v10) para que
+     en sw.js (por ejemplo, de preparat-v10 a preparat-v11) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -3026,6 +3026,132 @@ const BANCO_PREGUNTAS = {
       opciones: ["His office is far from his house.", "It was raining heavily.", "He woke up late.", "He wanted to arrive early."],
       correcta: 1,
       explicacion: "El texto dice que ha estado lloviendo mucho toda la semana y que, por eso, esta mañana Tom decidió tomar el bus («it has been raining heavily all week, so this morning he decided to take the bus»). No es porque la oficina quede lejos: el texto dice que está a diez minutos. Que se despertó tarde o que quería llegar temprano no aparece en el texto."
+    },
+
+    {
+      tema: "lectura",
+      habilidad: "Notice · Purpose",
+      dificultad: "Fácil",
+      texto: "Read this notice and answer the question.",
+      visual: {
+        tipo: "infografia",
+        estilo: "aviso",
+        titulo: "NOTICE",
+        descripcion: "Aviso en inglés titulado «NOTICE»: «Water service interruption. Tuesday, 8:00 a.m. to 2:00 p.m. Our building will not have water while workers repair the main pipe. Please keep some water for basic needs such as drinking and cooking. Building administration.»",
+        subtitulo: "Water service interruption",
+        bloques: [
+          {
+            dato: "Tuesday",
+            titulo: "8:00 a.m. – 2:00 p.m.",
+            texto: "Our building will not have water while workers repair the main pipe."
+          },
+          {
+            titulo: "Please save water",
+            texto: "Keep some water for basic needs such as drinking and cooking."
+          }
+        ],
+        nota: "Building administration"
+      },
+      pregunta: "What is the main purpose of this notice?",
+      opciones: ["To explain how to repair a water pipe at home.", "To inform residents about a water service interruption on Tuesday.", "To invite people to a competition about saving water.", "To advertise a new water company in the building."],
+      correcta: 1,
+      explicacion: "El aviso informa que el edificio no tendrá agua el martes de 8:00 a. m. a 2:00 p. m. porque unos trabajadores repararán la tubería principal, y pide guardar agua para necesidades básicas como beber y cocinar. Por eso su propósito principal es informar a los residentes sobre la interrupción del servicio. No explica cómo reparar tuberías en casa, no invita a una competencia ni promociona una empresa de agua."
+    },
+
+    {
+      tema: "lectura",
+      habilidad: "Conversation · Best response",
+      dificultad: "Medio",
+      texto: "Read the text messages and choose the best reply for Sofía.",
+      visual: {
+        tipo: "infografia",
+        estilo: "mensaje",
+        titulo: "Text messages",
+        descripcion: "Conversación en inglés por mensajes de texto. Sofía escribe: «Daniel, can you help me with my English homework tonight?». Daniel responde: «Sorry, I can't. I have basketball practice until eight. How about tomorrow afternoon?». La nota indica: «Choose Sofía's best reply.».",
+        subtitulo: "Monday, 4:05 p.m.",
+        bloques: [
+          {
+            titulo: "Sofía",
+            texto: "Daniel, can you help me with my English homework tonight?"
+          },
+          {
+            titulo: "Daniel",
+            texto: "Sorry, I can't. I have basketball practice until eight. How about tomorrow afternoon?"
+          }
+        ],
+        nota: "Choose Sofía's best reply."
+      },
+      pregunta: "Which message is the best reply for Sofía?",
+      opciones: ["Sure! Tomorrow afternoon is fine. Thanks!", "You're welcome. I have basketball practice too.", "Sorry, I can't. I have basketball practice until eight.", "No problem. I don't like English homework."],
+      correcta: 0,
+      explicacion: "Sofía pide ayuda con su tarea de inglés para esta noche. Daniel no puede porque tiene entrenamiento de baloncesto hasta las ocho y propone estudiar mañana por la tarde («How about tomorrow afternoon?»). La respuesta más adecuada es aceptar esa propuesta: «Sure! Tomorrow afternoon is fine. Thanks!». «You're welcome» se usa para responder a un agradecimiento, no para aceptar una propuesta; la tercera repite la disculpa de Daniel y no responde a la propuesta; y la última no tiene relación con la conversación."
+    },
+
+    {
+      tema: "lectura",
+      habilidad: "Schedule · Literal reading",
+      dificultad: "Fácil",
+      texto: "Read the school clubs schedule and answer the question.",
+      tabla: {
+        encabezados: ["Club", "Day and time", "Place"],
+        filas: [
+          ["Photography", "Monday, 3:15 – 4:15 p.m.", "Room 105"],
+          ["Chess", "Wednesday, 3:15 – 4:15 p.m.", "Library"],
+          ["Robotics", "Thursday, 3:15 – 4:45 p.m.", "Science lab"],
+          ["Music", "Friday, 2:30 – 3:30 p.m.", "Room 210"]
+        ]
+      },
+      pregunta: "Ana wants to join a club that meets in the library. Which club can she join, and when does it meet?",
+      opciones: ["Photography, on Monday from 3:15 to 4:15 p.m.", "Robotics, on Thursday from 3:15 to 4:45 p.m.", "Chess, on Wednesday from 3:15 to 4:15 p.m.", "Music, on Friday from 2:30 to 3:30 p.m."],
+      correcta: 2,
+      explicacion: "Según la tabla, el club Chess se reúne en la biblioteca (Library) los miércoles (Wednesday) de 3:15 a 4:15 p. m. Photography se reúne en el salón 105, Robotics en el laboratorio de ciencias y Music en el salón 210, así que ninguno de esos clubs cumple la condición de reunirse en la biblioteca."
+    },
+
+    {
+      tema: "lectura",
+      habilidad: "Poster · Main purpose",
+      dificultad: "Medio",
+      texto: "Read the poster and answer the question.",
+      visual: {
+        tipo: "infografia",
+        estilo: "afiche",
+        titulo: "Green Club: Clean-up Day",
+        descripcion: "Afiche en inglés del Green Club titulado «Clean-up Day», con el lema «Let's take care of our neighborhood!». Invita a participar el sábado 16 de mayo de 9:00 a. m. a 12:00 p. m. (mediodía); el punto de encuentro es la entrada del parque, donde se recogerán plástico y papel. Pide llevar guantes y una bolsa reutilizable, usar ropa y zapatos cómodos y llevar gorra. Después habrá refrigerios gratis, música y juegos para los voluntarios a las 12:00 p. m. Organiza el Green Club del Colegio San Rafael y pide inscribirse con el director de curso.",
+        subtitulo: "Let's take care of our neighborhood!",
+        bloques: [
+          {
+            dato: "Saturday, May 16",
+            titulo: "9:00 a.m. – 12:00 p.m.",
+            texto: "Meet at the park entrance. We will collect plastic and paper."
+          },
+          {
+            dato: "Bring",
+            titulo: "Gloves and a reusable bag",
+            texto: "Wear comfortable clothes and shoes, and bring a hat."
+          },
+          {
+            dato: "After",
+            titulo: "Free snacks for volunteers",
+            texto: "Music and games at 12:00 p.m."
+          }
+        ],
+        nota: "Organized by the Green Club of Colegio San Rafael. Sign up with your homeroom teacher."
+      },
+      pregunta: "What is the main purpose of this poster?",
+      opciones: ["To sell gloves and bags for a school event.", "To announce that the neighborhood park will close on Saturday.", "To explain how to recycle plastic and paper at home.", "To invite students to help clean up the neighborhood park."],
+      correcta: 3,
+      explicacion: "El afiche del Green Club invita a participar en el Clean-up Day el sábado 16 de mayo, con encuentro en la entrada del parque para recoger plástico y papel. Por eso su propósito principal es invitar a los estudiantes a ayudar a limpiar el parque del barrio. No vende guantes ni bolsas, no anuncia que el parque cerrará y no explica cómo reciclar en casa."
+    },
+
+    {
+      tema: "gramatica",
+      habilidad: "Past continuous in context",
+      dificultad: "Medio",
+      texto: "Last Saturday, my family and I visited my grandmother in the countryside. My father drove us there in his car because the bus was full. When we arrived, my grandmother ______ lunch. After lunch, we walked around her garden and took many photos. We went home at 6:00 p.m.",
+      pregunta: "Which option correctly completes the text?",
+      opciones: ["was cooking", "cooks", "is cooking", "has cooked"],
+      correcta: 0,
+      explicacion: "El texto cuenta una historia en pasado («Last Saturday», «visited», «drove», «arrived»). La acción de preparar el almuerzo estaba en curso cuando la familia llegó, así que se usa el pasado continuo: «When we arrived, my grandmother was cooking lunch». «Cooks» es presente simple; «is cooking» es presente continuo; y «has cooked» es presente perfecto, que no corresponde a una narración de un hecho terminado en el pasado."
     }
   ],
 
