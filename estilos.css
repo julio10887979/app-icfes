@@ -752,10 +752,11 @@ body {
 
 .infografia-dato {
   color: var(--azul);
-  font-size: 1.35rem;
+  font-size: clamp(1.05rem, 4.8vw, 1.35rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .infografia-bloque-titulo {

@@ -9,11 +9,11 @@
    IMPORTANTE:
    Cada vez que cambies las preguntas, el catálogo o cualquier
    archivo de la app, sube el número de VERSION (por ejemplo de
-   preparat-v8 a preparat-v9). Así los celulares descargan la
+   preparat-v9 a preparat-v10). Así los celulares descargan la
    versión nueva.
    ============================================================ */
 
-const VERSION = "preparat-v9";
+const VERSION = "preparat-v10";
 
 const ARCHIVOS = [
   "./",

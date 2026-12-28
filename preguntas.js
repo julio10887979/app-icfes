@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v9)
+   CONTENIDO ACTUAL (edición preparat-v10)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -27,9 +27,9 @@
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
    preguntas según su temario (Matemáticas tiene 31; Lectura
-   Crítica y Ciencia, Tecnología y Sociedad tienen 10 cada una;
-   Biología, Física y Química tienen 20 cada una). No hay
-   ejercicios de escritura.
+   Crítica, Sociales y Ciudadanas y Ciencia, Tecnología y Sociedad
+   tienen 10 cada una; Biología, Física y Química tienen 20 cada
+   una). No hay ejercicios de escritura.
 
    CAMPOS DE CADA PREGUNTA
    -----------------------
@@ -83,7 +83,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v8 a preparat-v9) para que
+     en sw.js (por ejemplo, de preparat-v9 a preparat-v10) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -1311,6 +1311,299 @@ const BANCO_PREGUNTAS = {
       opciones: ["La acción de tutela.", "El referendo.", "La moción de censura.", "El plebiscito."],
       correcta: 0,
       explicacion: "La acción de tutela sirve para reclamar la protección inmediata de los derechos fundamentales, como la salud cuando está en riesgo la vida o la integridad de una persona. El referendo y el plebiscito son mecanismos de participación ciudadana, y la moción de censura es un control político que ejerce el Congreso sobre los ministros."
+    },
+
+    {
+      tema: "geografia",
+      habilidad: "Pisos térmicos · Infografía",
+      dificultad: "Fácil",
+      texto: "En una clase de Geografía se presenta esta infografía sobre los pisos térmicos de una ladera de la región Andina.",
+      visual: {
+        tipo: "infografia",
+        estilo: "infografia",
+        titulo: "Pisos térmicos de una ladera andina",
+        descripcion: "Infografía sobre los pisos térmicos de una ladera andina: de 0 a 1000 m, tierra caliente (unos 24 °C), con plátano, cacao y caña; de 1000 a 2000 m, tierra templada (unos 18 °C), con café, maíz y frutales; de 2000 a 3000 m, tierra fría (unos 12 °C), con papa, cebolla y pastos para ganado; y por encima de 3000 m, páramo (unos 6 °C), con frailejones y nacimientos de agua, sin zona de cultivos.",
+        subtitulo: "Temperatura promedio y cultivos típicos según la altitud",
+        bloques: [
+          {
+            dato: "0–1000 m",
+            titulo: "Tierra caliente",
+            texto: "Unos 24 °C. Plátano, cacao y caña."
+          },
+          {
+            dato: "1000–2000 m",
+            titulo: "Tierra templada",
+            texto: "Unos 18 °C. Café, maíz y frutales."
+          },
+          {
+            dato: "2000–3000 m",
+            titulo: "Tierra fría",
+            texto: "Unos 12 °C. Papa, cebolla y pastos para ganado."
+          },
+          {
+            dato: "Más de 3000 m",
+            titulo: "Páramo",
+            texto: "Unos 6 °C. Frailejones y nacimientos de agua; no es zona de cultivos."
+          }
+        ],
+        nota: "La temperatura desciende aproximadamente 6 °C por cada 1000 m que se sube."
+      },
+      pregunta: "En una ladera de la región Andina se quiere sembrar café. Según la infografía, ¿cuál es el piso térmico más adecuado y por qué?",
+      opciones: ["Tierra caliente (0–1000 m), porque es el piso con mayor temperatura y el café necesita mucho calor.", "Tierra fría (2000–3000 m), porque el café solo crece donde hay temperaturas bajas y heladas frecuentes.", "Tierra templada (1000–2000 m), porque allí se ubica el café y las temperaturas son moderadas.", "Páramo (más de 3000 m), porque los nacimientos de agua riegan los cafetales."],
+      correcta: 2,
+      explicacion: "La infografía ubica el cultivo del café en la tierra templada, entre 1000 y 2000 m de altitud, donde la temperatura promedio es de unos 18 °C. En la tierra caliente (0–1000 m) se cultivan plátano, cacao y caña; en la tierra fría (2000–3000 m), papa, cebolla y pastos para ganado; y en el páramo (más de 3000 m) hay frailejones y nacimientos de agua, pero no es zona de cultivos."
+    },
+
+    {
+      tema: "historia",
+      habilidad: "Fuentes históricas · Línea de tiempo",
+      dificultad: "Medio",
+      texto: "Un estudiante elabora esta línea de tiempo para comparar cuatro constituciones de Colombia.",
+      visual: {
+        tipo: "figura",
+        titulo: "Línea de tiempo: cuatro constituciones de Colombia",
+        descripcion: "Línea de tiempo con cuatro constituciones de Colombia: 1821, Constitución de Cúcuta, que organiza la Gran Colombia con régimen centralista; 1863, Constitución de Rionegro, que establece los Estados Unidos de Colombia con régimen federal; 1886, La Regeneración, con una constitución centralista y un presidente fortalecido; y 1991, Constitución de 1991, que define un Estado Social de Derecho y reconoce la diversidad cultural.",
+        ancho: 340,
+        alto: 260,
+        elementos: [
+          {
+            tipo: "linea",
+            x1: 38,
+            y1: 18,
+            x2: 38,
+            y2: 246,
+            borde: "#64748b",
+            anchoBorde: 3
+          },
+          {
+            tipo: "circulo",
+            cx: 38,
+            cy: 42,
+            radio: 9,
+            relleno: "#1d4ed8",
+            borde: "#ffffff",
+            anchoBorde: 2
+          },
+          {
+            tipo: "circulo",
+            cx: 38,
+            cy: 102,
+            radio: 9,
+            relleno: "#0f766e",
+            borde: "#ffffff",
+            anchoBorde: 2
+          },
+          {
+            tipo: "circulo",
+            cx: 38,
+            cy: 162,
+            radio: 9,
+            relleno: "#b45309",
+            borde: "#ffffff",
+            anchoBorde: 2
+          },
+          {
+            tipo: "circulo",
+            cx: 38,
+            cy: 222,
+            radio: 9,
+            relleno: "#6d28d9",
+            borde: "#ffffff",
+            anchoBorde: 2
+          },
+          {
+            tipo: "rectangulo",
+            x: 58,
+            y: 18,
+            ancho: 272,
+            alto: 48,
+            relleno: "#eff6ff",
+            borde: "#93c5fd",
+            radio: 8,
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 35,
+            texto: "1821 · Constitución de Cúcuta",
+            tamano: 10,
+            color: "#1e3a8a",
+            peso: 800,
+            ancla: "start"
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 52,
+            texto: "Organiza la Gran Colombia con régimen centralista.",
+            tamano: 8.5,
+            color: "#334155",
+            peso: 500,
+            ancla: "start"
+          },
+          {
+            tipo: "rectangulo",
+            x: 58,
+            y: 78,
+            ancho: 272,
+            alto: 48,
+            relleno: "#ecfdf5",
+            borde: "#6ee7b7",
+            radio: 8,
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 95,
+            texto: "1863 · Constitución de Rionegro",
+            tamano: 10,
+            color: "#065f46",
+            peso: 800,
+            ancla: "start"
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 112,
+            texto: "Estados Unidos de Colombia: régimen federal.",
+            tamano: 8.5,
+            color: "#334155",
+            peso: 500,
+            ancla: "start"
+          },
+          {
+            tipo: "rectangulo",
+            x: 58,
+            y: 138,
+            ancho: 272,
+            alto: 48,
+            relleno: "#fffbeb",
+            borde: "#fcd34d",
+            radio: 8,
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 155,
+            texto: "1886 · La Regeneración",
+            tamano: 10,
+            color: "#92400e",
+            peso: 800,
+            ancla: "start"
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 172,
+            texto: "Constitución centralista con un presidente fortalecido.",
+            tamano: 8.5,
+            color: "#334155",
+            peso: 500,
+            ancla: "start"
+          },
+          {
+            tipo: "rectangulo",
+            x: 58,
+            y: 198,
+            ancho: 272,
+            alto: 48,
+            relleno: "#f5f3ff",
+            borde: "#c4b5fd",
+            radio: 8,
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 215,
+            texto: "1991 · Constitución de 1991",
+            tamano: 10,
+            color: "#5b21b6",
+            peso: 800,
+            ancla: "start"
+          },
+          {
+            tipo: "texto",
+            x: 68,
+            y: 232,
+            texto: "Estado Social de Derecho y diversidad cultural.",
+            tamano: 8.5,
+            color: "#334155",
+            peso: 500,
+            ancla: "start"
+          }
+        ]
+      },
+      pregunta: "Según la línea de tiempo, ¿qué cambio político se produjo entre la Constitución de 1863 y la de 1886?",
+      opciones: ["Se pasó de un régimen federal, con estados con poder propio, a un régimen centralista con un presidente más fuerte.", "Se pasó de una monarquía a una república federal.", "Se eliminó el poder del presidente y se entregó todo el poder a los estados.", "Se pasó de un Estado centralista a un Estado federal que reconoció la diversidad cultural."],
+      correcta: 0,
+      explicacion: "La línea de tiempo muestra que la Constitución de 1863 (Rionegro) organizó los Estados Unidos de Colombia con un régimen federal, mientras que la Constitución de 1886, impulsada durante la Regeneración, estableció una república centralista y fortaleció al presidente. Colombia no pasó de una monarquía a una república en ese período, porque ya era una república desde la independencia. Tampoco se eliminó la Presidencia ni se pasó del centralismo al federalismo en 1886; el reconocimiento de la diversidad cultural y el Estado Social de Derecho llegaron con la Constitución de 1991."
+    },
+
+    {
+      tema: "constitucion",
+      habilidad: "Organización del Estado · Tabla",
+      dificultad: "Fácil",
+      texto: "Un estudiante consulta esta tabla sobre la organización del Estado colombiano.",
+      tabla: {
+        encabezados: ["Rama del poder público", "Quiénes la integran", "Función principal"],
+        filas: [
+          ["Legislativa", "Congreso de la República (Senado y Cámara)", "Elaborar las leyes, reformar la Constitución y hacer control político."],
+          ["Ejecutiva", "Presidente de la República, ministros y demás autoridades del Gobierno", "Dirigir la acción del Gobierno, ejecutar y reglamentar las leyes."],
+          ["Judicial", "Jueces y magistrados de las cortes y tribunales", "Administrar justicia y resolver los conflictos que la ley somete a su decisión."]
+        ]
+      },
+      pregunta: "El Congreso aprueba una ley que crea un programa de alimentación escolar. Según la tabla, ¿qué rama del poder público debe encargarse de ponerla en funcionamiento y reglamentarla?",
+      opciones: ["La Legislativa, porque es la encargada de elaborar las leyes.", "La Judicial, porque resuelve los conflictos que surgen de las leyes.", "Ninguna, porque los programas escolares dependen únicamente de cada colegio.", "La Ejecutiva, porque dirige la acción del Gobierno y ejecuta y reglamenta las leyes."],
+      correcta: 3,
+      explicacion: "La tabla indica que la rama Ejecutiva dirige la acción del Gobierno y se encarga de ejecutar y reglamentar las leyes. Por eso, después de que el Congreso aprueba la ley que crea el programa, el Gobierno debe reglamentarla y ponerla en funcionamiento. La rama Legislativa elabora las leyes, pero no las ejecuta; la Judicial administra justicia y resuelve conflictos; y los programas escolares no dependen únicamente de los colegios cuando son creados por una ley."
+    },
+
+    {
+      tema: "geografia",
+      habilidad: "Perspectivas · Conflicto socioambiental",
+      dificultad: "Medio",
+      texto: "En el concejo municipal se debate un proyecto minero en el páramo El Cóndor. Una emisora local presenta esta infografía con tres voces.",
+      visual: {
+        tipo: "infografia",
+        estilo: "infografia",
+        titulo: "Debate por el uso del suelo en el páramo El Cóndor",
+        descripcion: "Infografía con tres voces sobre un proyecto minero en un páramo: la Junta de Acueducto Rural teme que la minería reduzca el caudal y contamine el agua de 600 familias; la Empresa Minera del Oriente dice que genera 140 empleos y recursos para obras, y que recirculará el agua; la Mesa Ambiental del Municipio propone un estudio técnico independiente y una consulta pública antes de decidir.",
+        subtitulo: "Tres voces del debate en el concejo municipal",
+        bloques: [
+          {
+            titulo: "Junta de Acueducto Rural",
+            texto: "El páramo abastece de agua a 600 familias. Tememos que la minería reduzca el caudal y contamine las fuentes."
+          },
+          {
+            titulo: "Empresa Minera del Oriente",
+            texto: "La mina genera 140 empleos y aporta recursos para obras del municipio. Nos comprometemos a recircular el agua."
+          },
+          {
+            titulo: "Mesa Ambiental del Municipio",
+            texto: "Proponemos un estudio técnico independiente y una consulta pública antes de decidir."
+          }
+        ],
+        nota: "El concejo municipal debe decidir si autoriza o no el proyecto minero."
+      },
+      pregunta: "Según la infografía, ¿qué propuesta permitiría tomar una decisión que considere el agua, el empleo y la opinión de la comunidad?",
+      opciones: ["Autorizar la minería de inmediato, sin estudios, para no perder los empleos.", "Prohibir cualquier actividad económica en el municipio para proteger el páramo.", "Hacer un estudio técnico independiente sobre el efecto en el agua y decidir con participación ciudadana, con medidas para cuidar el caudal.", "Trasladar el acueducto a otro municipio sin informar a las familias."],
+      correcta: 2,
+      explicacion: "La Mesa Ambiental propone un estudio técnico independiente y una consulta pública antes de decidir; la Junta de Acueducto pide proteger el agua de 600 familias y la empresa defiende los 140 empleos y ofrece recircular el agua. Una decisión que considere el agua, el empleo y la comunidad debe evaluar técnicamente los efectos, escuchar a los actores y acordar medidas para cuidar el caudal. Las otras opciones ignoran a algún actor o impiden evaluar los efectos antes de decidir."
+    },
+
+    {
+      tema: "constitucion",
+      habilidad: "Decisiones públicas · Dimensiones",
+      dificultad: "Difícil",
+      texto: "En un municipio, la alcaldía propone prohibir la circulación de carros y motos particulares en el centro histórico entre las 6:00 a. m. y las 8:00 p. m., para reducir la contaminación y los trancones. Los comerciantes de la zona temen perder clientes; las organizaciones ambientales apoyan la medida; y los habitantes de barrios alejados piden que primero se mejoren las rutas de bus. La alcaldía quiere aprobar la medida en un mes, sin hacer cambios.",
+      pregunta: "Si el concejo municipal quiere evaluar la propuesta de manera sistémica, ¿cuál de las siguientes acciones sería más adecuada?",
+      opciones: ["Aprobar la medida tal como está, porque solo importa el beneficio ambiental.", "Analizar cómo afecta la medida al comercio, al empleo y al acceso al centro de quienes viven lejos, y considerar mejorar primero el transporte público.", "Consultar únicamente a las organizaciones ambientales, porque son las que conocen el tema.", "Rechazar cualquier medida ambiental, porque las actividades económicas siempre deben tener prioridad."],
+      correcta: 1,
+      explicacion: "Evaluar de manera sistémica implica reconocer que una decisión pública tiene efectos en varias dimensiones —ambiental, económica y social— y en distintos actores. La propuesta de la alcaldía puede reducir la contaminación y los trancones, pero también afectar las ventas de los comerciantes y la movilidad de quienes viven lejos del centro. Por eso conviene analizar esos efectos y considerar alternativas como mejorar el transporte público antes de decidir. Las otras opciones miran una sola dimensión o excluyen a algunos actores."
     }
   ],
 
