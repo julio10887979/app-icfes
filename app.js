@@ -516,7 +516,7 @@
       problemas.push("el recurso visual necesita una «descripcion» clara para lectores de pantalla.");
     }
 
-    if (["barras", "lineas", "circular", "figura"].indexOf(v.tipo) === -1) {
+    if (["barras", "lineas", "circular", "figura", "infografia"].indexOf(v.tipo) === -1) {
       problemas.push("el tipo de recurso visual «" + String(v.tipo) + "» no es válido.");
       return problemas;
     }
@@ -594,6 +594,36 @@
             }
           } else {
             problemas.push(ref + " tiene un tipo no válido.");
+          }
+        });
+      }
+    } else if (v.tipo === "infografia") {
+      if (v.estilo !== undefined && ["infografia", "afiche", "aviso", "etiqueta", "mensaje"].indexOf(v.estilo) === -1) {
+        problemas.push("el estilo de la infografía «" + String(v.estilo) + "» no es válido.");
+      }
+      if (v.subtitulo !== undefined && (typeof v.subtitulo !== "string" || v.subtitulo.trim() === "")) {
+        problemas.push("el campo «subtitulo» de la infografía debe ser texto.");
+      }
+      if (v.nota !== undefined && (typeof v.nota !== "string" || v.nota.trim() === "")) {
+        problemas.push("el campo «nota» de la infografía debe ser texto.");
+      }
+      if (!Array.isArray(v.bloques) || v.bloques.length === 0) {
+        problemas.push("la infografía necesita una lista «bloques».");
+      } else {
+        v.bloques.forEach(function (b, i) {
+          const ref = "el bloque " + (i + 1) + " de la infografía";
+          if (!b || typeof b !== "object" || Array.isArray(b)) {
+            problemas.push(ref + " no es válido.");
+            return;
+          }
+          if (typeof b.titulo !== "string" || b.titulo.trim() === "") {
+            problemas.push(ref + " necesita «titulo».");
+          }
+          if (typeof b.texto !== "string" || b.texto.trim() === "") {
+            problemas.push(ref + " necesita «texto».");
+          }
+          if (b.dato !== undefined && (typeof b.dato !== "string" || b.dato.trim() === "")) {
+            problemas.push(ref + " tiene un «dato» vacío.");
           }
         });
       }
@@ -1205,6 +1235,35 @@
     return svg;
   }
 
+  function crearInfografia(visual) {
+    const estilo = visual.estilo || "infografia";
+    const cuerpo = crear("div", "infografia-cuerpo infografia-estilo-" + estilo);
+
+    if (typeof visual.subtitulo === "string" && visual.subtitulo.trim() !== "") {
+      cuerpo.appendChild(crear("p", "infografia-subtitulo", visual.subtitulo));
+    }
+
+    const bloques = crear("div", "infografia-bloques");
+    visual.bloques.forEach(function (b) {
+      const bloque = crear("div", "infografia-bloque");
+      if (typeof b.dato === "string" && b.dato.trim() !== "") {
+        bloque.appendChild(crear("span", "infografia-dato", b.dato));
+      }
+      bloque.appendChild(crear("span", "infografia-bloque-titulo", b.titulo));
+      bloque.appendChild(crear("span", "infografia-bloque-texto", b.texto));
+      bloques.appendChild(bloque);
+    });
+    cuerpo.appendChild(bloques);
+
+    if (typeof visual.nota === "string" && visual.nota.trim() !== "") {
+      cuerpo.appendChild(crear("p", "infografia-nota", visual.nota));
+    }
+
+    // Descripción para lectores de pantalla (visualmente oculta, siempre presente)
+    cuerpo.appendChild(crear("p", "visual-descripcion", visual.descripcion || ""));
+    return cuerpo;
+  }
+
   function crearRecursoVisual(visual) {
     const figura = crear("figure", "recurso-visual recurso-visual-" + visual.tipo);
     figura.dataset.tipo = visual.tipo;
@@ -1212,6 +1271,8 @@
 
     if (visual.tipo === "figura") {
       figura.appendChild(crearFiguraSvg(visual));
+    } else if (visual.tipo === "infografia") {
+      figura.appendChild(crearInfografia(visual));
     } else if (visual.tipo === "circular") {
       const resultado = crearGraficaCircular(visual);
       figura.appendChild(resultado.svg);

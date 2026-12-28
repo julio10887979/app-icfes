@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v8)
+   CONTENIDO ACTUAL (edición preparat-v9)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.
@@ -26,10 +26,10 @@
    Todas las preguntas son de selección múltiple con única
    respuesta y tienen 4 opciones (A, B, C y D). Cada área tiene
    5 preguntas, salvo las áreas de Saber 11 que tienen más
-   preguntas según su temario (Matemáticas tiene 31; Ciencia,
-   Tecnología y Sociedad tiene 10; Biología, Física y Química
-   tienen 20 cada una). No hay ejercicios de
-   escritura.
+   preguntas según su temario (Matemáticas tiene 31; Lectura
+   Crítica y Ciencia, Tecnología y Sociedad tienen 10 cada una;
+   Biología, Física y Química tienen 20 cada una). No hay
+   ejercicios de escritura.
 
    CAMPOS DE CADA PREGUNTA
    -----------------------
@@ -48,9 +48,13 @@
         explicacion: por qué esa es la correcta, paso a paso.
         tabla:       (OPCIONAL) si la pregunta necesita una tabla,
                      como varias de Biología, Física, Química, CTS o Matemáticas.
-        visual:      (OPCIONAL) gráfica o figura dibujada con SVG en la
-                     app (barras, lineas, circular o figura). Cada recurso
-                     lleva titulo, descripcion y los datos para dibujarlo.
+        visual:      (OPCIONAL) gráfica, figura o infografía dibujada por
+                     la app sin internet (barras, lineas, circular, figura
+                     o infografia). Cada recurso lleva titulo, descripcion
+                     y los datos para dibujarlo. La infografia lleva
+                     "bloques" (titulo y texto, opcionalmente "dato") y
+                     puede usar "estilo": infografia, afiche, aviso,
+                     etiqueta o mensaje.
 
    CÓMO AGREGAR PREGUNTAS A UN ÁREA Y UN TEMA QUE YA EXISTEN
    ---------------------------------------------------------
@@ -79,7 +83,7 @@
    - Si dentro de un texto necesitas comillas, usa « » o ' '.
    - Cuida las comas: cada campo termina en coma, menos el último.
    - Después de cambiar este archivo, sube el número de VERSION
-     en sw.js (por ejemplo, de preparat-v7 a preparat-v8) para que
+     en sw.js (por ejemplo, de preparat-v8 a preparat-v9) para que
      los celulares que ya tienen la app descarguen los cambios.
    - Si te equivocas en algo, la app mostrará un aviso que dice
      el país, la prueba, el área y el número de la pregunta con
@@ -774,6 +778,491 @@ const BANCO_PREGUNTAS = {
       opciones: ["No explica qué es una tablet.", "Generaliza a partir de un solo caso personal.", "Utiliza palabras demasiado difíciles.", "No menciona la marca de la tablet."],
       correcta: 1,
       explicacion: "El columnista concluye que todos los estudiantes aprenderían más rápido con tablets, pero solo presenta la experiencia de su sobrino. Un caso aislado no basta para demostrar una regla general. Ese error se llama generalizar a partir de un caso personal; los otros puntos no afectan la fuerza del argumento."
+    },
+
+    {
+      tema: "comprension",
+      habilidad: "Infografía · Información local",
+      dificultad: "Medio",
+      texto: "La personera de un colegio presentó esta infografía con los resultados de una encuesta sobre el formato en el que más leen los estudiantes de grado 11.º.",
+      visual: {
+        tipo: "infografia",
+        estilo: "infografia",
+        titulo: "¿Cómo leemos los estudiantes de 11.º?",
+        descripcion: "Infografía de una encuesta a 200 estudiantes de grado 11.º sobre el formato en el que más leen: libro impreso 48 %, celular 32 %, tableta o computador 14 % y audiolibro 6 %. Cada estudiante eligió un solo formato principal.",
+        subtitulo: "Encuesta a 200 estudiantes de grado 11.º · cada uno eligió un solo formato principal",
+        bloques: [
+          {
+            dato: "48 %",
+            titulo: "Libro impreso",
+            texto: "El formato más elegido para estudiar y leer por gusto."
+          },
+          {
+            dato: "32 %",
+            titulo: "Celular",
+            texto: "Se usa sobre todo para leer noticias, cuentos cortos y redes."
+          },
+          {
+            dato: "14 %",
+            titulo: "Tableta o computador",
+            texto: "Se prefiere para consultar información y hacer tareas."
+          },
+          {
+            dato: "6 %",
+            titulo: "Audiolibro",
+            texto: "Se escucha principalmente en el transporte."
+          }
+        ],
+        nota: "La encuesta se aplicó en marzo a todos los estudiantes de grado 11.º del colegio."
+      },
+      pregunta: "Según la infografía, ¿cuántos estudiantes prefieren leer principalmente en el celular?",
+      opciones: ["32 estudiantes", "48 estudiantes", "64 estudiantes", "96 estudiantes"],
+      correcta: 2,
+      explicacion: "La infografía indica que el 32 % de los 200 estudiantes encuestados prefiere el celular. Para calcular cuántos son, se multiplica 200 × 32 ÷ 100 = 64 estudiantes. La opción 32 estudiantes confunde el porcentaje con la cantidad; 48 estudiantes confunde el 48 % del libro impreso con una cantidad de estudiantes, y 96 estudiantes es el 48 % del total, que prefiere el libro impreso."
+    },
+
+    {
+      tema: "inferencia",
+      habilidad: "Caricatura · Sentido implícito",
+      dificultad: "Medio",
+      texto: "En una caricatura publicada en el periódico escolar se ve a dos estudiantes frente a un cartel del colegio.",
+      visual: {
+        tipo: "figura",
+        titulo: "Caricatura: el día sin celular",
+        descripcion: "Caricatura de dos estudiantes frente a un cartel que dice «Hoy: día sin celular. Conversa cara a cara». El estudiante de la izquierda sostiene un celular y dice «¡Lo comparto en mis redes!», mientras su compañera le pregunta «¿Hoy no era sin celular?».",
+        ancho: 340,
+        alto: 240,
+        elementos: [
+          {
+            tipo: "rectangulo",
+            x: 110,
+            y: 10,
+            ancho: 118,
+            alto: 76,
+            relleno: "#fef3c7",
+            borde: "#b45309",
+            radio: 6,
+            anchoBorde: 2
+          },
+          {
+            tipo: "texto",
+            x: 169,
+            y: 27,
+            texto: "HOY",
+            tamano: 10,
+            color: "#92400e",
+            peso: 700
+          },
+          {
+            tipo: "texto",
+            x: 169,
+            y: 44,
+            texto: "DÍA SIN",
+            tamano: 13,
+            color: "#7c2d12",
+            peso: 800
+          },
+          {
+            tipo: "texto",
+            x: 169,
+            y: 59,
+            texto: "CELULAR",
+            tamano: 13,
+            color: "#7c2d12",
+            peso: 800
+          },
+          {
+            tipo: "texto",
+            x: 169,
+            y: 75,
+            texto: "Conversa cara a cara",
+            tamano: 9.5,
+            color: "#92400e",
+            peso: 600
+          },
+          {
+            tipo: "poligono",
+            puntos: [[46, 62], [62, 62], [53, 78]],
+            relleno: "#ffffff",
+            borde: "#334155",
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "rectangulo",
+            x: 6,
+            y: 8,
+            ancho: 98,
+            alto: 54,
+            relleno: "#ffffff",
+            borde: "#334155",
+            radio: 10,
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "texto",
+            x: 55,
+            y: 27,
+            texto: "¡Lo comparto",
+            tamano: 11.5,
+            color: "#0f172a",
+            peso: 700
+          },
+          {
+            tipo: "texto",
+            x: 55,
+            y: 44,
+            texto: "en mis redes!",
+            tamano: 11.5,
+            color: "#0f172a",
+            peso: 700
+          },
+          {
+            tipo: "poligono",
+            puntos: [[270, 62], [286, 62], [277, 78]],
+            relleno: "#ffffff",
+            borde: "#334155",
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "rectangulo",
+            x: 234,
+            y: 8,
+            ancho: 100,
+            alto: 54,
+            relleno: "#ffffff",
+            borde: "#334155",
+            radio: 10,
+            anchoBorde: 1.5
+          },
+          {
+            tipo: "texto",
+            x: 284,
+            y: 27,
+            texto: "¿Hoy no era",
+            tamano: 11.5,
+            color: "#0f172a",
+            peso: 700
+          },
+          {
+            tipo: "texto",
+            x: 284,
+            y: 44,
+            texto: "sin celular?",
+            tamano: 11.5,
+            color: "#0f172a",
+            peso: 700
+          },
+          {
+            tipo: "linea",
+            x1: 8,
+            y1: 235,
+            x2: 332,
+            y2: 235,
+            borde: "#94a3b8",
+            anchoBorde: 2
+          },
+          {
+            tipo: "rectangulo",
+            x: 46,
+            y: 204,
+            ancho: 11,
+            alto: 28,
+            relleno: "#1e3a8a",
+            borde: "#1e3a8a",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 64,
+            y: 204,
+            ancho: 11,
+            alto: 28,
+            relleno: "#1e3a8a",
+            borde: "#1e3a8a",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 42,
+            y: 228,
+            ancho: 17,
+            alto: 7,
+            relleno: "#0f172a",
+            borde: "#0f172a",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 62,
+            y: 228,
+            ancho: 17,
+            alto: 7,
+            relleno: "#0f172a",
+            borde: "#0f172a",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 38,
+            y: 146,
+            ancho: 44,
+            alto: 58,
+            relleno: "#2563eb",
+            borde: "#1e3a8a",
+            radio: 9,
+            anchoBorde: 2
+          },
+          {
+            tipo: "circulo",
+            cx: 60,
+            cy: 122,
+            radio: 19,
+            relleno: "#f2c48d",
+            borde: "#92400e",
+            anchoBorde: 2
+          },
+          {
+            tipo: "path",
+            d: "M41 120 Q44 96 64 99 Q82 97 80 120 Q72 108 58 109 Q48 108 41 120 Z",
+            relleno: "#1f2937",
+            borde: "#1f2937"
+          },
+          {
+            tipo: "circulo",
+            cx: 53,
+            cy: 124,
+            radio: 1.6,
+            relleno: "#1f2937",
+            borde: "#1f2937"
+          },
+          {
+            tipo: "circulo",
+            cx: 67,
+            cy: 124,
+            radio: 1.6,
+            relleno: "#1f2937",
+            borde: "#1f2937"
+          },
+          {
+            tipo: "linea",
+            x1: 82,
+            y1: 160,
+            x2: 94,
+            y2: 169,
+            borde: "#f2c48d",
+            anchoBorde: 6
+          },
+          {
+            tipo: "rectangulo",
+            x: 90,
+            y: 150,
+            ancho: 17,
+            alto: 30,
+            relleno: "#0f172a",
+            borde: "#111827",
+            radio: 2.5,
+            anchoBorde: 2
+          },
+          {
+            tipo: "rectangulo",
+            x: 93,
+            y: 154,
+            ancho: 11,
+            alto: 21,
+            relleno: "#93c5fd",
+            borde: "#93c5fd",
+            radio: 1
+          },
+          {
+            tipo: "rectangulo",
+            x: 266,
+            y: 204,
+            ancho: 11,
+            alto: 28,
+            relleno: "#166534",
+            borde: "#166534",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 284,
+            y: 204,
+            ancho: 11,
+            alto: 28,
+            relleno: "#166534",
+            borde: "#166534",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 262,
+            y: 228,
+            ancho: 17,
+            alto: 7,
+            relleno: "#0f172a",
+            borde: "#0f172a",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 282,
+            y: 228,
+            ancho: 17,
+            alto: 7,
+            relleno: "#0f172a",
+            borde: "#0f172a",
+            radio: 3
+          },
+          {
+            tipo: "rectangulo",
+            x: 258,
+            y: 146,
+            ancho: 44,
+            alto: 58,
+            relleno: "#15803d",
+            borde: "#166534",
+            radio: 9,
+            anchoBorde: 2
+          },
+          {
+            tipo: "linea",
+            x1: 260,
+            y1: 162,
+            x2: 240,
+            y2: 152,
+            borde: "#d99a6c",
+            anchoBorde: 6
+          },
+          {
+            tipo: "circulo",
+            cx: 238,
+            cy: 151,
+            radio: 4,
+            relleno: "#d99a6c",
+            borde: "#7c2d12"
+          },
+          {
+            tipo: "linea",
+            x1: 300,
+            y1: 162,
+            x2: 312,
+            y2: 186,
+            borde: "#d99a6c",
+            anchoBorde: 6
+          },
+          {
+            tipo: "circulo",
+            cx: 280,
+            cy: 122,
+            radio: 19,
+            relleno: "#d99a6c",
+            borde: "#7c2d12",
+            anchoBorde: 2
+          },
+          {
+            tipo: "path",
+            d: "M261 120 Q264 97 283 99 Q301 97 299 122 Q296 108 279 109 Q268 110 261 120 Z",
+            relleno: "#3f2a1d",
+            borde: "#3f2a1d"
+          },
+          {
+            tipo: "circulo",
+            cx: 273,
+            cy: 124,
+            radio: 1.6,
+            relleno: "#3f2a1d",
+            borde: "#3f2a1d"
+          },
+          {
+            tipo: "circulo",
+            cx: 287,
+            cy: 124,
+            radio: 1.6,
+            relleno: "#3f2a1d",
+            borde: "#3f2a1d"
+          }
+        ]
+      },
+      pregunta: "¿Qué crítica presenta la caricatura?",
+      opciones: ["Que se puede participar en una campaña contra el uso excesivo del celular sin dejar de usarlo.", "Que los estudiantes prefieren conversar cara a cara antes que usar las redes sociales.", "Que las campañas del colegio siempre fracasan porque nadie las conoce.", "Que el celular sirve únicamente para compartir anuncios del colegio."],
+      correcta: 0,
+      explicacion: "El cartel invita a un «día sin celular» y a conversar cara a cara, pero el estudiante de la izquierda usa el celular para compartir la campaña en sus redes mientras su compañera le recuerda que ese día era sin celular. La caricatura critica esa contradicción: participar en la campaña sin dejar de usar el celular. No dice que los estudiantes prefieran conversar cara a cara, que las campañas siempre fracasen ni que el celular sirva únicamente para compartir anuncios."
+    },
+
+    {
+      tema: "argumentos",
+      habilidad: "Afiche · Estrategia persuasiva",
+      dificultad: "Fácil",
+      texto: "En la cartelera de un barrio aparece este afiche de una campaña de lectura.",
+      visual: {
+        tipo: "infografia",
+        estilo: "afiche",
+        titulo: "Afiche de la campaña «Leer nos acerca»",
+        descripcion: "Afiche de una campaña de lectura con dos bloques: «20 min de lectura al día» para mejorar la concentración y ampliar el vocabulario, y «Gratis» en la Biblioteca al parque, con libros, wifi y talleres para todas las edades. Al pie indica que abre de lunes a sábado en la Carrera 5 n.º 12-30.",
+        subtitulo: "Campaña de lectura del barrio",
+        bloques: [
+          {
+            dato: "20 min",
+            titulo: "de lectura al día",
+            texto: "Mejora tu concentración y amplía tu vocabulario."
+          },
+          {
+            dato: "Gratis",
+            titulo: "Biblioteca al parque",
+            texto: "Libros, wifi y talleres para todas las edades."
+          }
+        ],
+        nota: "Abierta de lunes a sábado · Carrera 5 n.º 12-30"
+      },
+      pregunta: "¿Con qué recurso principal busca convencer el afiche a quienes lo leen?",
+      opciones: ["Cita estudios científicos con los nombres de sus autores.", "Presenta una queja contra las personas que no leen.", "Compara los precios de las librerías del barrio.", "Muestra un beneficio fácil de lograr y lo asocia con un servicio gratuito y cercano."],
+      correcta: 3,
+      explicacion: "El afiche propone algo sencillo de cumplir —leer 20 minutos al día— y promete beneficios claros, como mejorar la concentración y ampliar el vocabulario. Además, asocia la lectura con un servicio gratuito y cercano, la Biblioteca al parque. No cita estudios científicos, no se queja de quienes no leen ni compara precios de librerías."
+    },
+
+    {
+      tema: "comprension",
+      habilidad: "Etiqueta · Información local",
+      dificultad: "Fácil",
+      texto: "Un estudiante lee la etiqueta de un paquete de galletas antes de comerlas.",
+      visual: {
+        tipo: "infografia",
+        estilo: "etiqueta",
+        titulo: "Galletas integrales de avena · La Espiga",
+        descripcion: "Etiqueta de un paquete de galletas integrales de avena La Espiga. Contenido neto: 180 g (6 galletas de 30 g). Ingredientes: harina integral de trigo, avena (25 %), azúcar, aceite de girasol, huevo y canela. Información nutricional por porción (2 galletas, 60 g): 140 kcal, azúcares 6 g y fibra 3 g. Conservar en lugar fresco y seco.",
+        subtitulo: "Producto de panadería · La Espiga",
+        bloques: [
+          {
+            dato: "180 g",
+            titulo: "Contenido neto",
+            texto: "6 galletas de 30 g cada una."
+          },
+          {
+            titulo: "Ingredientes",
+            texto: "Harina integral de trigo, avena (25 %), azúcar, aceite de girasol, huevo y canela."
+          },
+          {
+            titulo: "Información nutricional",
+            texto: "Por porción (2 galletas, 60 g): 140 kcal, azúcares 6 g y fibra 3 g."
+          }
+        ],
+        nota: "Conservar en lugar fresco y seco."
+      },
+      pregunta: "Según la etiqueta, ¿cuál de estas afirmaciones es correcta?",
+      opciones: ["El producto no contiene azúcar entre sus ingredientes.", "Una porción de dos galletas aporta 3 g de fibra.", "La avena es el ingrediente que está en mayor cantidad.", "El paquete rinde para seis porciones."],
+      correcta: 1,
+      explicacion: "La información nutricional dice que una porción son 2 galletas (60 g) y que esa porción aporta 3 g de fibra. La etiqueta sí incluye azúcar entre los ingredientes y anuncia 6 g de azúcares por porción. La avena no es el ingrediente en mayor cantidad: en la lista aparece después de la harina integral de trigo, y los ingredientes se enumeran de mayor a menor cantidad. El paquete trae 6 galletas, es decir, 3 porciones de 2 galletas, no 6 porciones."
+    },
+
+    {
+      tema: "argumentos",
+      habilidad: "Supuesto del argumento",
+      dificultad: "Difícil",
+      texto: "En un debate sobre seguridad, un concejal afirma: «Si abrimos la biblioteca pública hasta la medianoche, los jóvenes dejarán de reunirse en las esquinas y bajará la inseguridad del municipio. La biblioteca tiene computadores y libros; por eso, mientras más horas esté abierta, menos jóvenes habrá en la calle a altas horas de la noche».",
+      pregunta: "¿Cuál de los siguientes supuestos es necesario para que el argumento del concejal sea válido?",
+      opciones: ["Todos los jóvenes del municipio saben usar computadores.", "Las bibliotecas públicas de las ciudades vecinas también abren hasta la medianoche.", "Los jóvenes que se reúnen en las esquinas a altas horas irían a la biblioteca si estuviera abierta y no buscarían otro lugar.", "La inseguridad del municipio se debe únicamente a los jóvenes que se reúnen en las esquinas."],
+      correcta: 2,
+      explicacion: "El concejal pasa de una medida —abrir la biblioteca hasta la medianoche— a una consecuencia —que menos jóvenes estarán en la calle—. Para que ese paso sea válido, debe suponer que los jóvenes que hoy se reúnen en las esquinas usarían la biblioteca si estuviera abierta; si no lo hicieran, la medida no lograría sacarlos de la calle. Saber usar computadores no es necesario, porque también hay libros; lo que hagan las bibliotecas vecinas no afecta el argumento; y atribuir toda la inseguridad a los jóvenes es una afirmación mucho más fuerte de lo que el argumento necesita."
     }
   ],
 
