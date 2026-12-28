@@ -4,7 +4,9 @@ App para practicar exámenes de forma sencilla desde el celular. El estudiante e
 
 > **Nombre e ícono:** la app se llama **PreparaT**. En la pantalla de inicio se muestra el logo (`logo.svg`). Los íconos redondos (`icon-redondo-192.png` y `icon-redondo-512.png`) se usan como favicon y como íconos normales de la app; `icon-512.png` es el ícono adaptable (maskable) para Android.
 
-**Contenido de hoy (edición `preparat-v11`):** 6 países, 11 pruebas y **311 preguntas originales** de selección múltiple con explicación. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
+> **Ventana de carga e inicio de sesión (demostración):** al abrir la app aparece una ventana de carga con el logo de PreparaT y, al terminar, la pantalla **Inicia sesión**. Por ahora el acceso es solo por correo y es local (de demostración): correo **ADMIN** y contraseña **juliogod**. La sesión se recuerda en el dispositivo; para volver a la pantalla de inicio de sesión, pulsa **Cerrar sesión** al pie de la página. Cuando la app tenga un servidor real, este acceso se reemplazará por un inicio de sesión seguro.
+
+**Contenido de hoy (edición `preparat-v12`):** 6 países, 11 pruebas y **311 preguntas originales** de selección múltiple con explicación. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
 
 | País | Prueba | Áreas (preguntas) |
 |---|---|---|
@@ -47,9 +49,9 @@ Las preguntas son originales de práctica (no son exámenes oficiales) y son una
 
 | Archivo o carpeta | Para qué sirve |
 |---|---|
-| `index.html` | El esqueleto de la página (las pantallas). |
-| `estilos.css` | Los colores, tamaños y la apariencia. |
-| `app.js` | El cerebro: muestra país → prueba → área → tema, corrige, cuenta el puntaje y arma el repaso. |
+| `index.html` | El esqueleto de la página (la ventana de carga, el inicio de sesión y las pantallas). |
+| `estilos.css` | Los colores, tamaños y la apariencia (incluida la ventana de carga). |
+| `app.js` | El cerebro: ventana de carga, inicio de sesión local, país → prueba → área → tema, corrige, cuenta el puntaje y arma el repaso. |
 | `datos.js` | **El catálogo:** qué países, pruebas, áreas y temas se pueden elegir y en qué orden. |
 | `preguntas.js` | **Las 311 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
 | `manifest.json` | La ficha de la app (nombre, ícono, colores) para que el celular la instale. |
@@ -100,16 +102,19 @@ http://localhost:8000
 
 Prueba este recorrido completo:
 
-1. Pulsa **Empezar práctica**.
-2. En **Paso 1 de 4** elige un país: **Colombia, Chile, México, Brasil, España o Estados Unidos**. Los seis están disponibles.
-3. En **Paso 2 de 4** elige una prueba. En Colombia están **Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT y Saber Pro**; en los demás países, PAES, EXANI-II, ENEM, PAU y SAT. Cada tarjeta dice cuántas áreas y preguntas tiene.
-4. En **Paso 3 de 4** elige un área. Cada tarjeta dice cuántas preguntas y temas tiene; si ya practicaste, muestra tu mejor puntaje del área. En Saber 11 verás disponibles las 8 áreas: Matemáticas (31 preguntas), Lectura Crítica (10), Sociales y Ciudadanas (10), Biología (20), Física (20), Química (20), Ciencia, Tecnología y Sociedad (10) e Inglés (10).
-5. En **Paso 4 de 4** elige **Practicar todo** o un tema específico. Por ejemplo, en Saber 11 · Matemáticas puedes elegir Estadística y probabilidad, Geometría o Álgebra y cálculo; en Saber 11 · Biología, Célula, Genética, Evolución o Ecología; en Saber 11 · Física, Movimiento, Energía, Ondas o Electricidad; en Saber 11 · Química, Materia, Átomo, Enlaces o Reacciones; en Saber 11 · Inglés, Vocabulario, Gramática o Lectura. "Practicar todo" usa todas las preguntas del área.
-6. En cada pregunta elige una opción (A, B, C o D) y pulsa **Comprobar respuesta**. Revisa que muestre si acertaste o fallaste, cuál era la correcta y la explicación. En las áreas de lectura verás el texto antes de la pregunta; en algunas preguntas verás una tabla, una gráfica/figura (de barras, líneas, circular o geométrica) o una infografía, caricatura, afiche, aviso, mensaje o etiqueta dibujada por la app.
-7. Al final mira tu puntaje, el porcentaje, tu mejor puntaje y la lista de preguntas falladas (en una práctica por tema, la numeración empieza en 1 dentro de ese tema).
-8. Pulsa **Repasar las falladas** y responde solo esas. El repaso no cambia tu mejor puntaje.
-9. Vuelve con **← Temas** (o **Volver al inicio**). En la pantalla de temas verás el mejor puntaje de "Practicar todo" y el de cada tema; al volver a **← Áreas**, la tarjeta del área muestra el mejor puntaje de "Practicar todo".
-10. Prueba los botones **atrás** de cada pantalla: Países → Inicio, Pruebas → Países, Áreas → Pruebas, Temas → Áreas, Práctica → Temas (pide confirmación si ya empezaste a responder) y Resultado → Temas.
+1. Al abrir la app espera un momento: primero verás la **ventana de carga** con el logo de PreparaT y la barra de carga.
+2. Cuando termine la carga aparece **Inicia sesión**. Escribe en **Correo** `ADMIN` y en **Contraseña** `juliogod`, y pulsa **Entrar**. Si escribes mal los datos verás un aviso de error y no pasarás a la app.
+3. Pulsa **Empezar práctica**.
+4. En **Paso 1 de 4** elige un país: **Colombia, Chile, México, Brasil, España o Estados Unidos**. Los seis están disponibles.
+5. En **Paso 2 de 4** elige una prueba. En Colombia están **Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT y Saber Pro**; en los demás países, PAES, EXANI-II, ENEM, PAU y SAT. Cada tarjeta dice cuántas áreas y preguntas tiene.
+6. En **Paso 3 de 4** elige un área. Cada tarjeta dice cuántas preguntas y temas tiene; si ya practicaste, muestra tu mejor puntaje del área. En Saber 11 verás disponibles las 8 áreas: Matemáticas (31 preguntas), Lectura Crítica (10), Sociales y Ciudadanas (10), Biología (20), Física (20), Química (20), Ciencia, Tecnología y Sociedad (10) e Inglés (10).
+7. En **Paso 4 de 4** elige **Practicar todo** o un tema específico. Por ejemplo, en Saber 11 · Matemáticas puedes elegir Estadística y probabilidad, Geometría o Álgebra y cálculo; en Saber 11 · Biología, Célula, Genética, Evolución o Ecología; en Saber 11 · Física, Movimiento, Energía, Ondas o Electricidad; en Saber 11 · Química, Materia, Átomo, Enlaces o Reacciones; en Saber 11 · Inglés, Vocabulario, Gramática o Lectura. "Practicar todo" usa todas las preguntas del área.
+8. En cada pregunta elige una opción (A, B, C o D) y pulsa **Comprobar respuesta**. Revisa que muestre si acertaste o fallaste, cuál era la correcta y la explicación. En las áreas de lectura verás el texto antes de la pregunta; en algunas preguntas verás una tabla, una gráfica/figura (de barras, líneas, circular o geométrica) o una infografía, caricatura, afiche, aviso, mensaje o etiqueta dibujada por la app.
+9. Al final mira tu puntaje, el porcentaje, tu mejor puntaje y la lista de preguntas falladas (en una práctica por tema, la numeración empieza en 1 dentro de ese tema).
+10. Pulsa **Repasar las falladas** y responde solo esas. El repaso no cambia tu mejor puntaje.
+11. Vuelve con **← Temas** (o **Volver al inicio**). En la pantalla de temas verás el mejor puntaje de "Practicar todo" y el de cada tema; al volver a **← Áreas**, la tarjeta del área muestra el mejor puntaje de "Practicar todo".
+12. Prueba los botones **atrás** de cada pantalla: Países → Inicio, Pruebas → Países, Áreas → Pruebas, Temas → Áreas, Práctica → Temas (pide confirmación si ya empezaste a responder) y Resultado → Temas.
+13. Al pie de la página verás **Sesión iniciada como ADMIN** y el botón **Cerrar sesión**: al pulsarlo vuelves a la pantalla de inicio de sesión. Si cierras la app y la vuelves a abrir, la sesión se recuerda y entras directo a la pantalla de inicio.
 
 **Para verla como en un celular:** en Chrome o Edge pulsa `F12`, luego el ícono de celular (o `Ctrl + Shift + M`) y elige un modelo.
 
@@ -117,7 +122,7 @@ Prueba este recorrido completo:
 
 1. Con la app abierta, pulsa `F12` y entra a la pestaña **Network** (Red).
 2. En la lista desplegable que dice **No throttling** elige **Offline** (Sin conexión).
-3. Recarga la página con `F5`. La app debe seguir funcionando igual.
+3. Recarga la página con `F5`. La app debe seguir funcionando igual: verás la ventana de carga con el logo y entrarás directo a la pantalla de inicio (la sesión se recuerda). También puedes cerrar sesión y volver a entrar sin internet, porque la pantalla de inicio de sesión también queda guardada.
 4. Al terminar, vuelve a poner **No throttling** para que todo siga normal.
 
 También puedes probarlo así: responde una pregunta, apaga el servidor en la ventana de PowerShell con `Ctrl + C`, recarga la página con `F5` y verás que la app sigue funcionando.
@@ -210,7 +215,7 @@ Cada pregunta pertenece a un **tema** del área. Los ids de los temas están en 
 
 Los **ids** (`colombia`, `saber11`, `matematicas`, `algebra`...) deben escribirse exactamente igual en `datos.js` y en `preguntas.js`. El archivo `datos.js` tiene al inicio un resumen de estas instrucciones, y `preguntas.js` también explica los campos de cada pregunta.
 
-**Importante cuando cambies preguntas, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v11";` a `const VERSION = "preparat-v12";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
+**Importante cuando cambies preguntas, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v12";` a `const VERSION = "preparat-v13";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
 
 ---
 
@@ -227,7 +232,7 @@ Netlify es un servicio gratuito que guarda tu app en internet y te da un enlace 
 
 ### Cómo actualizarla cuando agregues preguntas
 
-1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v11` a `preparat-v12`).
+1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v12` a `preparat-v13`).
 2. Entra a `https://app.netlify.com`, abre tu sitio y ve a la pestaña **Deploys**.
 3. Arrastra otra vez la carpeta `app-icfes` a la zona de carga. El mismo enlace quedará actualizado.
 
@@ -253,6 +258,8 @@ Cuando publiques una versión nueva (con el número de `VERSION` cambiado), abre
 - **Una pregunta no aparece en ningún tema:** su campo `tema` no coincide con ningún id de la lista `temas` de esa área en `datos.js`. La app muestra un aviso de error al abrir.
 - **No aparece el botón "Instalar en el celular":** debe ser Chrome en Android, con el enlace `https://` de Netlify, y la app debe haberse abierto al menos una vez con internet. Mientras tanto, usa el menú ⋮ → **Instalar app** o **Agregar a pantalla de inicio**.
 - **Aparece un recuadro rojo al abrir la app:** hay un error en `datos.js` o en `preguntas.js`. El mismo recuadro dice qué país, prueba, área y número de pregunta tiene el problema; corrige lo que indica (casi siempre son comillas o comas).
+- **No puedo entrar con ADMIN / juliogod:** escribe el correo `ADMIN` y la contraseña `juliogod` (la contraseña distingue mayúsculas y minúsculas). Si quieres cambiar estos datos de demostración, busca `CREDENCIALES` al inicio de `app.js`. Recuerda que este inicio de sesión es local (de demostración): todavía no hay un servidor que valide usuarios.
+- **Quiero ver otra vez la pantalla de inicio de sesión:** pulsa **Cerrar sesión** al pie de la página. Si no la ves, baja hasta el final de la pantalla.
 
 ---
 

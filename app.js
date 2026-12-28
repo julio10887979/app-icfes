@@ -15,6 +15,14 @@
   const ID_PRACTICAR_TODO = "todos";
   const PREFIERE_MENOS_MOVIMIENTO = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Inicio de sesión de demostración (por ahora local, sin servidor)
+  const CLAVE_SESION = "preparat-sesion";
+  const CREDENCIALES = { correo: "ADMIN", clave: "juliogod" };
+
+  // La ventana de carga se ve al abrir la app (y también sin internet)
+  const DURACION_CARGA = 1200;
+  const DURACION_SALIDA_CARGA = 280;
+
   // ---------- Ayudantes para escribir en la página ----------
 
   const $ = (id) => document.getElementById(id);
@@ -155,6 +163,7 @@
   // ---------- Partes de la página que vamos a usar ----------
 
   const pantallas = {
+    login: $("pantalla-login"),
     inicio: $("pantalla-inicio"),
     paises: $("pantalla-paises"),
     pruebas: $("pantalla-pruebas"),
@@ -165,6 +174,18 @@
   };
 
   const el = {
+    // Ventana de carga e inicio de sesión
+    pantallaCarga: $("pantalla-carga"),
+    formLogin: $("form-login"),
+    tituloLogin: $("titulo-login"),
+    loginCorreo: $("login-correo"),
+    loginClave: $("login-clave"),
+    loginError: $("login-error"),
+    btnEntrar: $("btn-entrar"),
+    sesionPie: $("sesion-pie"),
+    sesionCorreo: $("sesion-correo"),
+    btnCerrarSesion: $("btn-cerrar-sesion"),
+
     // Inicio
     btnEmpezar: $("btn-empezar"),
     btnInstalar: $("btn-instalar"),
@@ -244,6 +265,7 @@
 
   let estado = estadoVacio();
   let eventoInstalacion = null;
+  let sesionActual = null;
 
   function paisActual() {
     return buscarPais(estado.paisId);
@@ -2180,6 +2202,149 @@
     });
   }
 
+  // ---------- Ventana de carga e inicio de sesión ----------
+
+  function leerSesion() {
+    try {
+      const guardado = JSON.parse(window.localStorage.getItem(CLAVE_SESION) || "null");
+      if (guardado && typeof guardado.correo === "string" && guardado.correo.trim() !== "") {
+        return { correo: guardado.correo.trim() };
+      }
+    } catch (error) {
+      // Si el navegador no permite leer, se pedirá iniciar sesión de nuevo.
+    }
+    return null;
+  }
+
+  function guardarSesion(correo) {
+    sesionActual = { correo: correo };
+    try {
+      window.localStorage.setItem(CLAVE_SESION, JSON.stringify({ correo: correo }));
+    } catch (error) {
+      // Sin almacenamiento, la sesión dura solo mientras la app está abierta.
+    }
+  }
+
+  function borrarSesion() {
+    sesionActual = null;
+    try {
+      window.localStorage.removeItem(CLAVE_SESION);
+    } catch (error) {
+      // Nada que borrar.
+    }
+  }
+
+  function actualizarSesionPie() {
+    const activa = !!sesionActual;
+    el.sesionPie.classList.toggle("oculto", !activa);
+    el.sesionCorreo.textContent = activa ? sesionActual.correo : "";
+  }
+
+  function mostrarErrorLogin(mensaje, campo) {
+    el.loginError.textContent = mensaje;
+    el.loginError.classList.toggle("oculto", !mensaje);
+    el.loginCorreo.classList.toggle("campo-error", campo === "correo");
+    el.loginClave.classList.toggle("campo-error", campo === "clave");
+    el.loginCorreo.setAttribute("aria-invalid", campo === "correo" ? "true" : "false");
+    el.loginClave.setAttribute("aria-invalid", campo === "clave" ? "true" : "false");
+  }
+
+  function limpiarErrorLogin() {
+    mostrarErrorLogin("", null);
+  }
+
+  function credencialesValidas(correo, clave) {
+    return (
+      correo.trim().toLowerCase() === CREDENCIALES.correo.toLowerCase() &&
+      clave.trim() === CREDENCIALES.clave
+    );
+  }
+
+  function irALogin() {
+    limpiarErrorLogin();
+    el.loginClave.value = "";
+    actualizarSesionPie();
+    mostrarPantalla("login");
+    enfocar("titulo-login");
+  }
+
+  function alEnviarLogin(evento) {
+    if (evento) evento.preventDefault();
+    const correo = el.loginCorreo.value.trim();
+    const clave = el.loginClave.value.trim();
+
+    if (!correo && !clave) {
+      mostrarErrorLogin("Escribe tu correo y tu contraseña.", "correo");
+      enfocar("login-correo");
+      return;
+    }
+    if (!correo) {
+      mostrarErrorLogin("Escribe tu correo.", "correo");
+      enfocar("login-correo");
+      return;
+    }
+    if (!clave) {
+      mostrarErrorLogin("Escribe tu contraseña.", "clave");
+      enfocar("login-clave");
+      return;
+    }
+    if (!credencialesValidas(correo, clave)) {
+      mostrarErrorLogin("Correo o contraseña incorrectos. Revisa los datos e inténtalo de nuevo.", "clave");
+      el.loginClave.focus();
+      el.loginClave.select();
+      return;
+    }
+
+    guardarSesion(CREDENCIALES.correo);
+    limpiarErrorLogin();
+    el.loginClave.value = "";
+    estado = estadoVacio();
+    actualizarSesionPie();
+    mostrarPantalla("inicio");
+    enfocar("btn-empezar");
+  }
+
+  function cerrarSesion() {
+    borrarSesion();
+    estado = estadoVacio();
+    irALogin();
+  }
+
+  function conectarEventosSesion() {
+    el.formLogin.addEventListener("submit", alEnviarLogin);
+    [el.loginCorreo, el.loginClave].forEach(function (campo) {
+      campo.addEventListener("input", function () {
+        if (!el.loginError.classList.contains("oculto")) limpiarErrorLogin();
+      });
+    });
+    el.btnCerrarSesion.addEventListener("click", cerrarSesion);
+  }
+
+  function finalizarCarga() {
+    document.body.classList.remove("con-carga");
+    el.pantallaCarga.classList.add("carga-saliendo");
+    window.setTimeout(function () {
+      el.pantallaCarga.classList.add("oculto");
+      el.pantallaCarga.classList.remove("carga-saliendo");
+      el.pantallaCarga.setAttribute("aria-hidden", "true");
+      sesionActual = leerSesion();
+      actualizarSesionPie();
+      if (sesionActual) {
+        estado = estadoVacio();
+        mostrarPantalla("inicio");
+      } else {
+        irALogin();
+      }
+    }, PREFIERE_MENOS_MOVIMIENTO ? 0 : DURACION_SALIDA_CARGA);
+  }
+
+  function iniciarCarga() {
+    document.body.classList.add("con-carga");
+    el.pantallaCarga.classList.remove("oculto", "carga-saliendo");
+    el.pantallaCarga.removeAttribute("aria-hidden");
+    window.setTimeout(finalizarCarga, DURACION_CARGA);
+  }
+
   // ---------- Conectar botones y eventos ----------
 
   function conectarEventos() {
@@ -2254,8 +2419,10 @@
       conectarEventos();
     }
 
+    conectarEventosSesion();
     prepararInstalacion();
     registrarServiceWorker();
+    iniciarCarga();
   }
 
   iniciar();

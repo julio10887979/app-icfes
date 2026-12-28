@@ -16,7 +16,7 @@
    pregunta indica a cuál TEMA del área pertenece con el campo
    "tema" (el id del tema que está en datos.js).
 
-   CONTENIDO ACTUAL (edición preparat-v11)
+   CONTENIDO ACTUAL (edición preparat-v12)
    --------------------------------------
    - Colombia: Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT
      y Saber Pro.

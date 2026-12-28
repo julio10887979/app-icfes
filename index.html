@@ -20,12 +20,49 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <!-- ================= VENTANA DE CARGA ================= -->
+  <div id="pantalla-carga" class="pantalla-carga" role="status" aria-live="polite">
+    <div class="carga-contenido">
+      <div class="carga-logo-marco">
+        <img class="carga-logo" src="logo.svg" alt="Logo de PreparaT" width="112" height="112">
+      </div>
+      <p class="carga-nombre">PreparaT</p>
+      <p class="carga-texto">Cargando tu práctica…</p>
+      <div class="carga-barra" aria-hidden="true"><span class="carga-barra-relleno"></span></div>
+    </div>
+  </div>
+
   <div class="app">
 
     <main id="contenido">
 
+      <!-- ================= INICIAR SESIÓN ================= -->
+      <section id="pantalla-login" class="pantalla oculto" aria-labelledby="titulo-login">
+        <div class="hero hero-login">
+          <img class="hero-icono" src="logo.svg" alt="Logo de PreparaT" width="96" height="96">
+          <p class="etiqueta">Bienvenido a PreparaT</p>
+          <h1 id="titulo-login" class="titulo-login" tabindex="-1">Inicia sesión</h1>
+          <p class="subtitulo">Entra con tu correo para empezar a practicar</p>
+        </div>
+
+        <div class="tarjeta tarjeta-login">
+          <form id="form-login" class="form-login" novalidate>
+            <div class="campo">
+              <label class="campo-etiqueta" for="login-correo">Correo</label>
+              <input id="login-correo" class="campo-entrada" name="correo" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Escribe tu correo" aria-describedby="login-error" required>
+            </div>
+            <div class="campo">
+              <label class="campo-etiqueta" for="login-clave">Contraseña</label>
+              <input id="login-clave" class="campo-entrada" name="clave" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" aria-describedby="login-error" required>
+            </div>
+            <div id="login-error" class="aviso-error oculto" role="alert"></div>
+            <button id="btn-entrar" class="boton boton-primario boton-grande" type="submit">Entrar</button>
+          </form>
+        </div>
+      </section>
+
       <!-- ================= PANTALLA DE INICIO ================= -->
-      <section id="pantalla-inicio" class="pantalla" aria-labelledby="titulo-app">
+      <section id="pantalla-inicio" class="pantalla oculto" aria-labelledby="titulo-app">
         <div class="hero">
           <img class="hero-icono" src="logo.svg" alt="Logo de PreparaT" width="96" height="96">
           <p class="etiqueta">Pruebas de estado y admisión</p>
@@ -208,6 +245,10 @@
 
     <footer class="pie">
       <p>Hecha para practicar antes de tu examen · Funciona sin internet</p>
+      <p id="sesion-pie" class="pie-sesion oculto">
+        <span>Sesión iniciada como <strong id="sesion-correo"></strong></span>
+        <button id="btn-cerrar-sesion" class="boton-texto boton-cerrar-sesion" type="button">Cerrar sesión</button>
+      </p>
     </footer>
 
   </div>
