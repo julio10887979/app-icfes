@@ -6,7 +6,9 @@ App para practicar exámenes de forma sencilla desde el celular. El estudiante e
 
 > **Ventana de carga e inicio de sesión (demostración):** al abrir la app aparece una ventana de carga con el logo de PreparaT y, al terminar, la pantalla **Inicia sesión**. Por ahora el acceso es solo por correo y es local (de demostración): correo **ADMIN** y contraseña **juliogod**. La sesión se recuerda en el dispositivo; para volver a la pantalla de inicio de sesión, pulsa **Cerrar sesión** al pie de la página. Cuando la app tenga un servidor real, este acceso se reemplazará por un inicio de sesión seguro.
 
-**Contenido de hoy (edición `preparat-v12`):** 6 países, 11 pruebas y **311 preguntas originales** de selección múltiple con explicación. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
+> **Videos recomendados de YouTube:** cada tema tiene un video de YouTube elegido para ayudar a entenderlo. En **Paso 4 de 4** aparece debajo de cada tema el enlace **¿No entiendes? Mira este video en YouTube**, y dentro de la práctica aparece el video del tema de la pregunta actual. El video se abre en otra pestaña en YouTube y **necesita internet**; las preguntas, explicaciones y el resto de la app siguen funcionando sin conexión.
+
+**Contenido de hoy (edición `preparat-v13`):** 6 países, 11 pruebas, **311 preguntas originales** de selección múltiple con explicación y **96 videos recomendados** para todos los temas del catálogo. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
 
 | País | Prueba | Áreas (preguntas) |
 |---|---|---|
@@ -54,6 +56,7 @@ Las preguntas son originales de práctica (no son exámenes oficiales) y son una
 | `app.js` | El cerebro: ventana de carga, inicio de sesión local, país → prueba → área → tema, corrige, cuenta el puntaje y arma el repaso. |
 | `datos.js` | **El catálogo:** qué países, pruebas, áreas y temas se pueden elegir y en qué orden. |
 | `preguntas.js` | **Las 311 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
+| `videos.js` | **Los 96 videos recomendados de YouTube**, uno por cada tema del catálogo. Aquí se cambia el video de un tema. |
 | `manifest.json` | La ficha de la app (nombre, ícono, colores) para que el celular la instale. |
 | `sw.js` | La memoria sin internet: guarda una copia de la app en el dispositivo. |
 | `logo.svg` | El logo de PreparaT que se muestra en la pantalla de inicio. |
@@ -108,8 +111,8 @@ Prueba este recorrido completo:
 4. En **Paso 1 de 4** elige un país: **Colombia, Chile, México, Brasil, España o Estados Unidos**. Los seis están disponibles.
 5. En **Paso 2 de 4** elige una prueba. En Colombia están **Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT y Saber Pro**; en los demás países, PAES, EXANI-II, ENEM, PAU y SAT. Cada tarjeta dice cuántas áreas y preguntas tiene.
 6. En **Paso 3 de 4** elige un área. Cada tarjeta dice cuántas preguntas y temas tiene; si ya practicaste, muestra tu mejor puntaje del área. En Saber 11 verás disponibles las 8 áreas: Matemáticas (31 preguntas), Lectura Crítica (10), Sociales y Ciudadanas (10), Biología (20), Física (20), Química (20), Ciencia, Tecnología y Sociedad (10) e Inglés (10).
-7. En **Paso 4 de 4** elige **Practicar todo** o un tema específico. Por ejemplo, en Saber 11 · Matemáticas puedes elegir Estadística y probabilidad, Geometría o Álgebra y cálculo; en Saber 11 · Biología, Célula, Genética, Evolución o Ecología; en Saber 11 · Física, Movimiento, Energía, Ondas o Electricidad; en Saber 11 · Química, Materia, Átomo, Enlaces o Reacciones; en Saber 11 · Inglés, Vocabulario, Gramática o Lectura. "Practicar todo" usa todas las preguntas del área.
-8. En cada pregunta elige una opción (A, B, C o D) y pulsa **Comprobar respuesta**. Revisa que muestre si acertaste o fallaste, cuál era la correcta y la explicación. En las áreas de lectura verás el texto antes de la pregunta; en algunas preguntas verás una tabla, una gráfica/figura (de barras, líneas, circular o geométrica) o una infografía, caricatura, afiche, aviso, mensaje o etiqueta dibujada por la app.
+7. En **Paso 4 de 4** elige **Practicar todo** o un tema específico. Por ejemplo, en Saber 11 · Matemáticas puedes elegir Estadística y probabilidad, Geometría o Álgebra y cálculo; en Saber 11 · Biología, Célula, Genética, Evolución o Ecología; en Saber 11 · Física, Movimiento, Energía, Ondas o Electricidad; en Saber 11 · Química, Materia, Átomo, Enlaces o Reacciones; en Saber 11 · Inglés, Vocabulario, Gramática o Lectura. "Practicar todo" usa todas las preguntas del área. Debajo de cada tema verás su video recomendado de YouTube; si un tema no lo entiendes, pulsa ese enlace (se abre en otra pestaña y necesita internet).
+8. En cada pregunta elige una opción (A, B, C o D) y pulsa **Comprobar respuesta**. Revisa que muestre si acertaste o fallaste, cuál era la correcta y la explicación. En las áreas de lectura verás el texto antes de la pregunta; en algunas preguntas verás una tabla, una gráfica/figura (de barras, líneas, circular o geométrica) o una infografía, caricatura, afiche, aviso, mensaje o etiqueta dibujada por la app. Si el tema de la pregunta tiene video, también verás su enlace de YouTube debajo de la barra de progreso.
 9. Al final mira tu puntaje, el porcentaje, tu mejor puntaje y la lista de preguntas falladas (en una práctica por tema, la numeración empieza en 1 dentro de ese tema).
 10. Pulsa **Repasar las falladas** y responde solo esas. El repaso no cambia tu mejor puntaje.
 11. Vuelve con **← Temas** (o **Volver al inicio**). En la pantalla de temas verás el mejor puntaje de "Practicar todo" y el de cada tema; al volver a **← Áreas**, la tarjeta del área muestra el mejor puntaje de "Practicar todo".
@@ -126,6 +129,8 @@ Prueba este recorrido completo:
 4. Al terminar, vuelve a poner **No throttling** para que todo siga normal.
 
 También puedes probarlo así: responde una pregunta, apaga el servidor en la ventana de PowerShell con `Ctrl + C`, recarga la página con `F5` y verás que la app sigue funcionando.
+
+> **Videos sin internet:** los enlaces de YouTube se ven y se pueden pulsar, pero el video solo se reproduce si tienes conexión. La app no descarga los videos para uso sin conexión.
 
 > **Nota:** si haces doble clic en `index.html` la app se abre, pero el modo sin internet y la instalación solo funcionan con `http://localhost:8000` o con una dirección `https://` (como la de Netlify).
 
@@ -188,6 +193,21 @@ Cada pregunta pertenece a un **tema** del área. Los ids de los temas están en 
 2. En `preguntas.js`, escribe `tema: "probabilidad"` en las preguntas que pertenezcan a ese tema.
 3. Guarda y recarga. La tarjeta del tema aparecerá sola en la pantalla de temas (si todavía no tiene preguntas, aparecerá deshabilitada con "Próximamente"). No hay que tocar `app.js` ni `index.html`.
 
+### Para cambiar o agregar un video recomendado de YouTube
+
+Todos los videos viven en `videos.js`, dentro de `VIDEOS_TEMA`. La clave tiene la forma `"areaId/temaId"` (por ejemplo `"matematicas/algebra"` o `"biologia/celula"`) y cada entrada se ve así:
+
+```
+"matematicas/algebra": { id: "sicLZegG2eY", titulo: "Entiende todo el álgebra en solo 13 minutos", canal: "Aula FICMA", duracion: "13:18" },
+```
+
+- `id` es el código de 11 caracteres del video en YouTube (lo que va después de `watch?v=` en su enlace). Debe tener exactamente 11 caracteres.
+- `titulo` y `canal` son el nombre real del video y del canal en YouTube; se muestran en el enlace.
+- `duracion` es opcional (por ejemplo `"8:06"` o `"1:02:10"`). Si no la sabes, puedes quitarla.
+- Para cambiar un video, reemplaza `id`, `titulo`, `canal` y `duracion` por los del nuevo video. El enlace se abre en otra pestaña de YouTube y necesita internet.
+- Si un tema no tiene entrada en `videos.js`, la app sigue funcionando y simplemente no muestra enlace de video para ese tema.
+- Después de cambiar `videos.js`, recuerda subir `VERSION` en `sw.js` (por ejemplo de `preparat-v13` a `preparat-v14`).
+
 ### Para desbloquear otra área (por ejemplo, Colombia · Saber 11 · Filosofía)
 
 1. Si el área no existe en `AREAS` dentro de `datos.js`, agrégala con su nombre y su sigla.
@@ -215,7 +235,7 @@ Cada pregunta pertenece a un **tema** del área. Los ids de los temas están en 
 
 Los **ids** (`colombia`, `saber11`, `matematicas`, `algebra`...) deben escribirse exactamente igual en `datos.js` y en `preguntas.js`. El archivo `datos.js` tiene al inicio un resumen de estas instrucciones, y `preguntas.js` también explica los campos de cada pregunta.
 
-**Importante cuando cambies preguntas, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v12";` a `const VERSION = "preparat-v13";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
+**Importante cuando cambies preguntas, videos, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v13";` a `const VERSION = "preparat-v14";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
 
 ---
 
@@ -232,7 +252,7 @@ Netlify es un servicio gratuito que guarda tu app en internet y te da un enlace 
 
 ### Cómo actualizarla cuando agregues preguntas
 
-1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v12` a `preparat-v13`).
+1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v13` a `preparat-v14`).
 2. Entra a `https://app.netlify.com`, abre tu sitio y ve a la pestaña **Deploys**.
 3. Arrastra otra vez la carpeta `app-icfes` a la zona de carga. El mismo enlace quedará actualizado.
 
@@ -260,6 +280,7 @@ Cuando publiques una versión nueva (con el número de `VERSION` cambiado), abre
 - **Aparece un recuadro rojo al abrir la app:** hay un error en `datos.js` o en `preguntas.js`. El mismo recuadro dice qué país, prueba, área y número de pregunta tiene el problema; corrige lo que indica (casi siempre son comillas o comas).
 - **No puedo entrar con ADMIN / juliogod:** escribe el correo `ADMIN` y la contraseña `juliogod` (la contraseña distingue mayúsculas y minúsculas). Si quieres cambiar estos datos de demostración, busca `CREDENCIALES` al inicio de `app.js`. Recuerda que este inicio de sesión es local (de demostración): todavía no hay un servidor que valide usuarios.
 - **Quiero ver otra vez la pantalla de inicio de sesión:** pulsa **Cerrar sesión** al pie de la página. Si no la ves, baja hasta el final de la pantalla.
+- **No aparece el enlace del video de un tema:** revisa que en `videos.js` exista una entrada con la clave exacta `"areaId/temaId"` y que su `id` tenga 11 caracteres. También puede faltar internet: el enlace se ve, pero YouTube necesita conexión para reproducir el video.
 
 ---
 

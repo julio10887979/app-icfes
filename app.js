@@ -160,6 +160,87 @@
     return catalogo().some(function (pais) { return paisDisponible(pais); });
   }
 
+  // ---------- Videos recomendados por tema (videos.js) ----------
+  // Cada tema puede tener un video de YouTube en VIDEOS_TEMA con la clave
+  // "areaId/temaId". Si videos.js falta o un enlace está mal escrito, la app
+  // sigue funcionando igual y simplemente no muestra ese video.
+
+  const PATRON_ID_YOUTUBE = /^[A-Za-z0-9_-]{11}$/;
+  const PATRON_DURACION = /^\d{1,2}:\d{2}(?::\d{2})?$/;
+  const NS_SVG = "http://www.w3.org/2000/svg";
+
+  function videosTema() {
+    const videos = typeof VIDEOS_TEMA !== "undefined" ? VIDEOS_TEMA : null;
+    return videos && typeof videos === "object" && !Array.isArray(videos) ? videos : {};
+  }
+
+  function videoDeTema(areaId, temaId) {
+    if (!areaId || !temaId) return null;
+    const videos = videosTema();
+    const clave = String(areaId) + "/" + String(temaId);
+    if (!Object.prototype.hasOwnProperty.call(videos, clave)) return null;
+
+    const video = videos[clave];
+    if (!video || typeof video !== "object") return null;
+    if (typeof video.id !== "string" || !PATRON_ID_YOUTUBE.test(video.id)) return null;
+
+    const duracion = typeof video.duracion === "string" && PATRON_DURACION.test(video.duracion.trim())
+      ? video.duracion.trim()
+      : "";
+
+    return {
+      id: video.id,
+      titulo: typeof video.titulo === "string" ? video.titulo.trim() : "",
+      canal: typeof video.canal === "string" ? video.canal.trim() : "",
+      duracion: duracion
+    };
+  }
+
+  function crearIconoVideo() {
+    const icono = crear("span", "video-tema-icono");
+    icono.setAttribute("aria-hidden", "true");
+    const svg = document.createElementNS(NS_SVG, "svg");
+    svg.setAttribute("class", "video-tema-svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("focusable", "false");
+    const triangulo = document.createElementNS(NS_SVG, "path");
+    triangulo.setAttribute("d", "M8 5v14l11-7z");
+    triangulo.setAttribute("fill", "currentColor");
+    svg.appendChild(triangulo);
+    icono.appendChild(svg);
+    return icono;
+  }
+
+  function crearEnlaceVideo(video, nombre, enPractica) {
+    const enlace = crear("a", "video-tema" + (enPractica ? " video-practica" : ""));
+    enlace.href = "https://www.youtube.com/watch?v=" + video.id;
+    enlace.target = "_blank";
+    enlace.rel = "noopener noreferrer";
+    enlace.dataset.videoId = video.id;
+
+    const descripcion = ["Ver video en YouTube para entender " + (nombre || "este tema")];
+    if (video.titulo) descripcion.push(": " + video.titulo);
+    if (video.canal) descripcion.push(" (" + video.canal + ")");
+    descripcion.push(". Se abre en una pestaña nueva y necesita internet.");
+    enlace.setAttribute("aria-label", descripcion.join(""));
+
+    const bloque = crear("span", "video-tema-bloque");
+    bloque.appendChild(crear("span", "video-tema-etiqueta", "¿No entiendes? Mira este video en YouTube"));
+    if (video.titulo) bloque.appendChild(crear("span", "video-tema-titulo", video.titulo));
+
+    const meta = [];
+    if (video.canal) meta.push(video.canal);
+    if (video.duracion) meta.push(video.duracion);
+    meta.push("Se abre en YouTube · necesita internet");
+    bloque.appendChild(crear("span", "video-tema-canal", meta.join(" · ")));
+
+    const flecha = crear("span", "video-tema-flecha", "↗");
+    flecha.setAttribute("aria-hidden", "true");
+
+    enlace.append(crearIconoVideo(), bloque, flecha);
+    return enlace;
+  }
+
   // ---------- Partes de la página que vamos a usar ----------
 
   const pantallas = {
@@ -215,6 +296,7 @@
     contextoPractica: $("contexto-practica"),
     barraProgreso: $("barra-progreso"),
     progresoRelleno: $("progreso-relleno"),
+    contenedorVideo: $("contenedor-video"),
     etiquetaTema: $("etiqueta-tema"),
     etiquetaDificultad: $("etiqueta-dificultad"),
     contenedorTexto: $("contenedor-texto"),
@@ -1531,7 +1613,7 @@
 
     el.tituloTemas.textContent = "¿Qué tema quieres practicar?";
     if (el.ayudaTemas) {
-      el.ayudaTemas.textContent = "Elige un tema para responder solo sus preguntas, o «Practicar todo» para responder todas las preguntas del área.";
+      el.ayudaTemas.textContent = "Elige un tema para responder solo sus preguntas, o «Practicar todo» para responder todas las preguntas del área. Si un tema no lo entiendes, pulsa su video recomendado de YouTube (se abre en otra pestaña y necesitas internet).";
     }
 
     // Primera opción: practicar todas las preguntas del área.
@@ -1572,16 +1654,24 @@
         }
       }
 
-      el.listaTemas.appendChild(
-        crearTarjetaOpcion({
-          id: tema.id,
-          sigla: String(i + 1),
-          nombre: tema.nombre || tema.id,
-          detalle: detalle,
-          disponible: disponible,
-          alElegir: function () { elegirTema(tema.id); }
-        })
-      );
+      const tarjeta = crearTarjetaOpcion({
+        id: tema.id,
+        sigla: String(i + 1),
+        nombre: tema.nombre || tema.id,
+        detalle: detalle,
+        disponible: disponible,
+        alElegir: function () { elegirTema(tema.id); }
+      });
+
+      // Debajo de cada tema, un enlace aparte con su video recomendado de YouTube.
+      const video = videoDeTema(estado.areaId, tema.id);
+      if (video) {
+        const opcion = crear("div", "opcion-con-video");
+        opcion.append(tarjeta, crearEnlaceVideo(video, tema.nombre || tema.id, false));
+        el.listaTemas.appendChild(opcion);
+      } else {
+        el.listaTemas.appendChild(tarjeta);
+      }
     });
   }
 
@@ -1705,6 +1795,18 @@
     el.barraProgreso.setAttribute("aria-valuemax", String(totalRonda));
     el.barraProgreso.setAttribute("aria-valuenow", String(ronda.posicion + 1));
     el.progresoRelleno.style.width = (((ronda.posicion + 1) / totalRonda) * 100) + "%";
+
+    // Video recomendado para el tema de esta pregunta (si hay uno en videos.js)
+    if (el.contenedorVideo) {
+      const video = videoDeTema(estado.areaId, pregunta.tema);
+      el.contenedorVideo.replaceChildren();
+      if (video) {
+        el.contenedorVideo.appendChild(crearEnlaceVideo(video, nombreTemaActual(pregunta.tema), true));
+        el.contenedorVideo.classList.remove("oculto");
+      } else {
+        el.contenedorVideo.classList.add("oculto");
+      }
+    }
 
     // Etiquetas de tema y dificultad
     el.etiquetaTema.textContent = temaPregunta(pregunta);

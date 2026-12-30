@@ -152,7 +152,7 @@
         <div class="encabezado-paso">
           <p class="etiqueta">Tema</p>
           <h2 id="titulo-temas" class="titulo-pantalla" tabindex="-1">¿Qué tema quieres practicar?</h2>
-          <p id="ayuda-temas" class="texto-ayuda">Elige un tema para responder solo sus preguntas, o «Practicar todo» para responder todas las preguntas del área.</p>
+          <p id="ayuda-temas" class="texto-ayuda">Elige un tema para responder solo sus preguntas, o «Practicar todo» para responder todas las preguntas del área. Si un tema no lo entiendes, pulsa su video recomendado de YouTube (se abre en otra pestaña y necesitas internet).</p>
         </div>
 
         <div id="lista-temas" class="lista-opciones"></div>
@@ -170,6 +170,8 @@
         <div id="barra-progreso" class="barra-progreso" role="progressbar" aria-label="Avance de la práctica" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
           <div id="progreso-relleno" class="progreso-relleno"></div>
         </div>
+
+        <div id="contenedor-video" class="contenedor-video oculto"></div>
 
         <div class="tarjeta tarjeta-pregunta">
           <div class="etiquetas-pregunta">
@@ -253,9 +255,10 @@
 
   </div>
 
-  <!-- El orden importa: primero el catálogo, luego las preguntas y al final el cerebro -->
+  <!-- El orden importa: primero el catálogo, luego las preguntas, luego los videos y al final el cerebro -->
   <script src="datos.js"></script>
   <script src="preguntas.js"></script>
+  <script src="videos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
