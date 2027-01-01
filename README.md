@@ -8,14 +8,14 @@ App para practicar exámenes de forma sencilla desde el celular. El estudiante e
 
 > **Videos recomendados de YouTube:** cada tema tiene un video de YouTube elegido para ayudar a entenderlo. En **Paso 4 de 4** aparece debajo de cada tema el enlace **¿No entiendes? Mira este video en YouTube**, y dentro de la práctica aparece el video del tema de la pregunta actual. El video se abre en otra pestaña en YouTube y **necesita internet**; las preguntas, explicaciones y el resto de la app siguen funcionando sin conexión.
 
-**Contenido de hoy (edición `preparat-v13`):** 6 países, 11 pruebas, **311 preguntas originales** de selección múltiple con explicación y **96 videos recomendados** para todos los temas del catálogo. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
+**Contenido de hoy (edición `preparat-v14`):** 6 países, 11 pruebas, **580 preguntas originales** de selección múltiple con explicación y **96 videos recomendados** para todos los temas del catálogo. **Todas las áreas de Saber 11 tienen 50 preguntas** (400 en total) y las demás áreas tienen 5 preguntas. **Todas las preguntas tienen 4 opciones (A, B, C y D)** y una sola respuesta correcta. Se quitaron los ejercicios de escritura.
 
 | País | Prueba | Áreas (preguntas) |
 |---|---|---|
 | Colombia | Saber 3° | Lenguaje (5), Matemáticas (5) |
 | Colombia | Saber 5° | Lenguaje (5), Matemáticas (5), Ciencias Naturales (5), Competencias Ciudadanas (5) |
 | Colombia | Saber 9° | Lenguaje (5), Matemáticas (5), Ciencias Naturales (5), Competencias Ciudadanas (5) |
-| Colombia | Saber 11 | Matemáticas (31), Lectura Crítica (10), Sociales y Ciudadanas (10), Biología (20), Física (20), Química (20), Ciencia, Tecnología y Sociedad (10), Inglés (10) |
+| Colombia | Saber 11 | Matemáticas (50), Lectura Crítica (50), Sociales y Ciudadanas (50), Biología (50), Física (50), Química (50), Ciencia, Tecnología y Sociedad (50), Inglés (50) |
 | Colombia | Saber TyT | Razonamiento Cuantitativo (5), Lectura Crítica (5), Competencias Ciudadanas (5), Inglés (5) |
 | Colombia | Saber Pro | Razonamiento Cuantitativo (5), Lectura Crítica (5), Competencias Ciudadanas (5), Inglés (5) |
 | Chile | PAES | Competencia Lectora (5), Matemática 1 (5), Matemática 2 (5), Ciencias (5), Historia y Ciencias Sociales (5) |
@@ -33,17 +33,17 @@ Cada área tiene sus propios **temas** (3 o 4, según la prueba) y se puede prac
 - **España (PAU):** las materias comunes (Lengua Castellana, Historia y Lengua Extranjera, en inglés) y una muestra de materias de modalidad (Matemáticas II, Historia de la Filosofía y Biología).
 - **Estados Unidos (SAT):** Reading and Writing (con sus 4 dominios oficiales) y Math (Álgebra, Advanced Math, Problem-Solving and Data Analysis, Geometry and Trigonometry). Las preguntas van en **inglés** y la explicación en español.
 
-Las preguntas son originales de práctica (no son exámenes oficiales) y son una **muestra de 5 por área** (31 en Matemáticas, 10 en Lectura Crítica, 10 en Sociales y Ciudadanas, 10 en Ciencia, Tecnología y Sociedad, 20 en Biología, Física y Química y 10 en Inglés de Saber 11) para estudiar por temas, no un examen completo de la duración real.
+Las preguntas son originales de práctica (no son exámenes oficiales). **Cada área de Saber 11 tiene 50 preguntas** (400 en total) y las demás áreas tienen una **muestra de 5 preguntas** para estudiar por temas; no es un examen completo de la duración real.
 
-**Saber 11 · Lectura Crítica:** 10 preguntas organizadas en Comprensión, Inferencia y Argumentos. Siguen los tres procesos oficiales de la prueba (identificar información local, relacionar e interpretar, y evaluar y reflexionar) y combinan textos continuos con textos discontinuos: infografía, caricatura, afiche publicitario y etiqueta de producto.
+**Saber 11 · Lectura Crítica:** 50 preguntas organizadas en Comprensión (16), Inferencia (19) y Argumentos (15). Siguen los tres procesos oficiales de la prueba (identificar información local, relacionar e interpretar, y evaluar y reflexionar). La mayoría de las preguntas nuevas usan **textos largos originales** (cuentos breves, fragmentos históricos, problemáticas sociales, ambientales y científicas, columnas de opinión y casos cotidianos) que obligan a **pensar e inferir**; además conserva los textos discontinuos: infografía, caricatura, afiche publicitario y etiqueta de producto.
 
-**Saber 11 · Sociales y Ciudadanas:** 10 preguntas organizadas en Historia, Geografía y Constitución. Siguen las tres competencias oficiales de la prueba (Pensamiento social 30 %, Interpretación y análisis de perspectivas 40 % y Pensamiento reflexivo y sistémico 30 %) y combinan textos continuos con una tabla, una línea de tiempo y dos infografías.
+**Saber 11 · Sociales y Ciudadanas:** 50 preguntas organizadas en Historia (16), Geografía (16) y Constitución (18). Siguen las tres competencias oficiales de la prueba (Pensamiento social, Interpretación y análisis de perspectivas y Pensamiento reflexivo y sistémico), con situaciones y casos para analizar, y conservan una tabla, una línea de tiempo y dos infografías.
 
-**Saber 11 · Inglés:** 10 preguntas organizadas en Vocabulario (2), Gramática (3) y Lectura (5). Siguen las siete partes oficiales de la prueba (conocimiento lexical, pragmático, comunicativo y gramatical, y comprensión de lectura literal e inferencial) y combinan textos continuos con una tabla, un aviso, una conversación por mensajes y un afiche.
+**Saber 11 · Inglés:** 50 preguntas organizadas en Vocabulario (16), Gramática (17) y Lectura (17). Siguen las siete partes oficiales de la prueba (conocimiento lexical, pragmático, comunicativo y gramatical, y comprensión de lectura literal e inferencial), con textos en inglés y explicaciones en español; conservan una tabla, un aviso, una conversación por mensajes y un afiche.
 
-**Saber 11 · Ciencias Naturales:** se divide en **Biología** (Célula, Genética, Evolución y Ecología; 20 preguntas), **Física** (Movimiento, Energía, Ondas y Electricidad; 20 preguntas), **Química** (Materia, Átomo, Enlaces y Reacciones; 20 preguntas) y **Ciencia, Tecnología y Sociedad (CTS)** (10 preguntas sobre transgénicos, deforestación, efecto invernadero, tratamiento de basuras, explotación de recursos y eficiencia energética; evalúa las competencias oficiales de Uso comprensivo, Explicación de fenómenos e Indagación).
+**Saber 11 · Ciencias Naturales:** se divide en **Biología** (Célula, Genética, Evolución y Ecología; 13, 13, 12 y 12 preguntas; 50 en total), **Física** (Movimiento, Energía, Ondas y Electricidad; 13, 13, 12 y 12 preguntas; 50 en total), **Química** (Materia, Átomo, Enlaces y Reacciones; 13, 13, 12 y 12 preguntas; 50 en total) y **Ciencia, Tecnología y Sociedad (CTS)** (50 preguntas sobre ciencia, tecnología, ambiente, salud, energía, biotecnología y decisiones informadas; evalúa las competencias oficiales de Uso comprensivo, Explicación de fenómenos e Indagación).
 
-**Tablas, gráficas y figuras:** las preguntas de Saber 11 pueden incluir una tabla (`tabla`) o una gráfica, figura o infografía (`visual`) dibujada por la propia app con HTML y SVG, sin imágenes de internet. Así funcionan sin conexión y se leen bien en el celular. Cada recurso es necesario para responder y sus datos coinciden con la respuesta correcta y la explicación. Matemáticas ya incluye 11 preguntas nuevas con tabla, gráficas de barras, líneas y circular, y figuras geométricas: 12 de sus 31 preguntas tienen tabla, gráfica o figura (cerca de 4 de cada 10). Lectura Crítica incluye 4 de sus 10 preguntas con textos discontinuos (infografía, caricatura, afiche y etiqueta; 40 %): tres infografías en HTML y una caricatura en SVG. Sociales y Ciudadanas incluye 4 de sus 10 preguntas con recurso (40 %): una tabla sobre las ramas del poder público, una línea de tiempo en SVG y dos infografías en HTML (los pisos térmicos y las voces de un conflicto socioambiental). Ciencia, Tecnología y Sociedad incluye 4 de sus 10 preguntas con tabla, gráfica de barras, esquema y gráfica de líneas (40 %). Inglés incluye 4 de sus 10 preguntas con recurso (40 %): una tabla con el horario de clubes y tres infografías en HTML (un aviso sobre un corte de agua, una conversación por mensajes y un afiche de limpieza del barrio). Las demás áreas irán sumando recursos poco a poco.
+**Tablas, gráficas y figuras:** las preguntas de Saber 11 pueden incluir una tabla (`tabla`) o una gráfica, figura o infografía (`visual`) dibujada por la propia app con HTML y SVG, sin imágenes de internet. Así funcionan sin conexión y se leen bien en el celular. Cada recurso es necesario para responder y sus datos coinciden con la respuesta correcta y la explicación. Matemáticas incluye 12 de sus 50 preguntas con tabla, gráfica o figura (4 con tabla y 8 con gráficas o figuras SVG). Lectura Crítica incluye 4 de sus 50 preguntas con textos discontinuos (tres infografías en HTML y una caricatura en SVG). Sociales y Ciudadanas incluye 4 de sus 50 preguntas con recurso (una tabla sobre las ramas del poder público, una línea de tiempo en SVG y dos infografías en HTML). Ciencia, Tecnología y Sociedad incluye 4 de sus 50 preguntas con tabla, gráfica de barras, esquema y gráfica de líneas. Inglés incluye 4 de sus 50 preguntas con recurso (una tabla con el horario de clubes y tres infografías en HTML: un aviso, una conversación por mensajes y un afiche). Biología, Física y Química incluyen 8 de sus 50 preguntas con tabla cada una. Las demás áreas irán sumando recursos poco a poco.
 
 ---
 
@@ -55,7 +55,7 @@ Las preguntas son originales de práctica (no son exámenes oficiales) y son una
 | `estilos.css` | Los colores, tamaños y la apariencia (incluida la ventana de carga). |
 | `app.js` | El cerebro: ventana de carga, inicio de sesión local, país → prueba → área → tema, corrige, cuenta el puntaje y arma el repaso. |
 | `datos.js` | **El catálogo:** qué países, pruebas, áreas y temas se pueden elegir y en qué orden. |
-| `preguntas.js` | **Las 311 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
+| `preguntas.js` | **Las 580 preguntas.** Aquí se agregan o cambian preguntas para cualquier país, prueba, área o tema. |
 | `videos.js` | **Los 96 videos recomendados de YouTube**, uno por cada tema del catálogo. Aquí se cambia el video de un tema. |
 | `manifest.json` | La ficha de la app (nombre, ícono, colores) para que el celular la instale. |
 | `sw.js` | La memoria sin internet: guarda una copia de la app en el dispositivo. |
@@ -110,7 +110,7 @@ Prueba este recorrido completo:
 3. Pulsa **Empezar práctica**.
 4. En **Paso 1 de 4** elige un país: **Colombia, Chile, México, Brasil, España o Estados Unidos**. Los seis están disponibles.
 5. En **Paso 2 de 4** elige una prueba. En Colombia están **Saber 3°, Saber 5°, Saber 9°, Saber 11, Saber TyT y Saber Pro**; en los demás países, PAES, EXANI-II, ENEM, PAU y SAT. Cada tarjeta dice cuántas áreas y preguntas tiene.
-6. En **Paso 3 de 4** elige un área. Cada tarjeta dice cuántas preguntas y temas tiene; si ya practicaste, muestra tu mejor puntaje del área. En Saber 11 verás disponibles las 8 áreas: Matemáticas (31 preguntas), Lectura Crítica (10), Sociales y Ciudadanas (10), Biología (20), Física (20), Química (20), Ciencia, Tecnología y Sociedad (10) e Inglés (10).
+6. En **Paso 3 de 4** elige un área. Cada tarjeta dice cuántas preguntas y temas tiene; si ya practicaste, muestra tu mejor puntaje del área. En Saber 11 verás disponibles las 8 áreas con **50 preguntas cada una**: Matemáticas, Lectura Crítica, Sociales y Ciudadanas, Biología, Física, Química, Ciencia, Tecnología y Sociedad e Inglés.
 7. En **Paso 4 de 4** elige **Practicar todo** o un tema específico. Por ejemplo, en Saber 11 · Matemáticas puedes elegir Estadística y probabilidad, Geometría o Álgebra y cálculo; en Saber 11 · Biología, Célula, Genética, Evolución o Ecología; en Saber 11 · Física, Movimiento, Energía, Ondas o Electricidad; en Saber 11 · Química, Materia, Átomo, Enlaces o Reacciones; en Saber 11 · Inglés, Vocabulario, Gramática o Lectura. "Practicar todo" usa todas las preguntas del área. Debajo de cada tema verás su video recomendado de YouTube; si un tema no lo entiendes, pulsa ese enlace (se abre en otra pestaña y necesita internet).
 8. En cada pregunta elige una opción (A, B, C o D) y pulsa **Comprobar respuesta**. Revisa que muestre si acertaste o fallaste, cuál era la correcta y la explicación. En las áreas de lectura verás el texto antes de la pregunta; en algunas preguntas verás una tabla, una gráfica/figura (de barras, líneas, circular o geométrica) o una infografía, caricatura, afiche, aviso, mensaje o etiqueta dibujada por la app. Si el tema de la pregunta tiene video, también verás su enlace de YouTube debajo de la barra de progreso.
 9. Al final mira tu puntaje, el porcentaje, tu mejor puntaje y la lista de preguntas falladas (en una práctica por tema, la numeración empieza en 1 dentro de ese tema).
@@ -206,7 +206,7 @@ Todos los videos viven en `videos.js`, dentro de `VIDEOS_TEMA`. La clave tiene l
 - `duracion` es opcional (por ejemplo `"8:06"` o `"1:02:10"`). Si no la sabes, puedes quitarla.
 - Para cambiar un video, reemplaza `id`, `titulo`, `canal` y `duracion` por los del nuevo video. El enlace se abre en otra pestaña de YouTube y necesita internet.
 - Si un tema no tiene entrada en `videos.js`, la app sigue funcionando y simplemente no muestra enlace de video para ese tema.
-- Después de cambiar `videos.js`, recuerda subir `VERSION` en `sw.js` (por ejemplo de `preparat-v13` a `preparat-v14`).
+- Después de cambiar `videos.js`, recuerda subir `VERSION` en `sw.js` (por ejemplo de `preparat-v14` a `preparat-v15`).
 
 ### Para desbloquear otra área (por ejemplo, Colombia · Saber 11 · Filosofía)
 
@@ -235,7 +235,7 @@ Todos los videos viven en `videos.js`, dentro de `VIDEOS_TEMA`. La clave tiene l
 
 Los **ids** (`colombia`, `saber11`, `matematicas`, `algebra`...) deben escribirse exactamente igual en `datos.js` y en `preguntas.js`. El archivo `datos.js` tiene al inicio un resumen de estas instrucciones, y `preguntas.js` también explica los campos de cada pregunta.
 
-**Importante cuando cambies preguntas, videos, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v13";` a `const VERSION = "preparat-v14";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
+**Importante cuando cambies preguntas, videos, el catálogo o la app:** abre `sw.js` con el Bloc de notas y sube la línea de versión, por ejemplo de `const VERSION = "preparat-v14";` a `const VERSION = "preparat-v15";`. Piensa en ese número como la "edición" de la app: si no lo cambias, los celulares que ya la tienen instalada seguirán mostrando la versión anterior.
 
 ---
 
@@ -252,7 +252,7 @@ Netlify es un servicio gratuito que guarda tu app en internet y te da un enlace 
 
 ### Cómo actualizarla cuando agregues preguntas
 
-1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v13` a `preparat-v14`).
+1. Recuerda subir el número de `VERSION` en `sw.js` (por ejemplo de `preparat-v14` a `preparat-v15`).
 2. Entra a `https://app.netlify.com`, abre tu sitio y ve a la pestaña **Deploys**.
 3. Arrastra otra vez la carpeta `app-icfes` a la zona de carga. El mismo enlace quedará actualizado.
 
